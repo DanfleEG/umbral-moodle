@@ -44,3 +44,7 @@ python3 -m http.server 8907 --bind 127.0.0.1 --directory maquetas
 - **Fuentes:** Chakra Petch, Rajdhani, Orbitron, Oxanium y Share Tech Mono, con licencia SIL OFL 1.1 (`extension/fuentes/OFL-*.txt`).
 
 Umbral no está afiliada a la UNALM, a Moodle ni a los titulares de las obras que inspiran los temas.
+
+## Licencia
+
+Código con licencia [MIT](LICENSE). Las fuentes conservan la suya, SIL OFL 1.1.
