@@ -18,11 +18,21 @@ Las imágenes usan datos ficticios. Estado: primera versión, todavía sin publi
 
 En Firefox: `about:debugging#/runtime/this-firefox` → «Cargar complemento temporal…» → `extension/manifest.json`. Se quita al cerrar el navegador.
 
-«Ver original» devuelve la página del aula. No envía tus datos a ningún servidor propio: la copia de tus cursos se queda en tu navegador. YouTube solo se carga si pulsas reproducir. La extensión solo lee: las entregas se hacen en el formulario de Moodle.
+[Política de privacidad](PRIVACIDAD.md). «Ver original» devuelve la página del aula. No envía tus datos a ningún servidor propio: la copia de tus cursos se queda en tu navegador. YouTube solo se carga si pulsas reproducir. La extensión solo lee: las entregas se hacen en el formulario de Moodle.
+
+## Arquitectura
+
+![Arquitectura de Umbral: Moodle entrega HTML y JSON a datos.js, dentro de la extensión; leer.js limpia el HTML y chrome.storage.local guarda una copia. arranque.js decide según la página y pantallas.js dibuja inicio, curso y tarea, o pone un marco a otras páginas. El acceso y los intentos de cuestionario quedan sin cambios. YouTube solo se carga al pulsar reproducir.](docs/arquitectura/umbral.png)
+
+La fuente es `docs/arquitectura/umbral.html`, hecha con [stack-diagram](https://github.com/caru-ini/stack-diagram).
 
 ## Pruebas
 
 `node pruebas/correr.mjs [leer|datos|pantallas|musica|arranque|capturas]`, contra un aula falsa con páginas anonimizadas. Necesita node 22 y el Chromium sin ventana de Playwright (u otro en `UMBRAL_NAVEGADOR`).
+
+## Paquete para la tienda
+
+`node tienda/empaquetar.mjs` crea el ZIP. Esa versión llama Estela y Neón a los temas y no permite ocultar el vídeo. Los textos están en [tienda/ficha.md](tienda/ficha.md).
 
 ## Maquetas
 

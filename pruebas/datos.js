@@ -34,6 +34,34 @@
     igual(cambios, []);
   });
 
+  prueba('La primera lectura avisa curso a curso y agrupa los cambios en una petición', async () => {
+    await datos.borrar();
+    await servidor.reiniciar();
+    const avances = [];
+    const final = await datos.inicio(parte => avances.push(parte));
+    igual(avances.map(a => a.parcial), [{ leidos: 1, total: 3 }, { leidos: 2, total: 3 }]);
+    igual(avances[0].entregas.length, 2);
+    igual(final.parcial, undefined);
+    const pedidos = await servidor.pedidos();
+    igual(pedidos.filter(p => p.startsWith('/lib/ajax/service.php')).length, 2);
+    igual(pedidos.filter(p => p.startsWith('/course/view.php')), ['/course/view.php?id=3', '/course/view.php?id=2', '/course/view.php?id=1']);
+  });
+
+  prueba('Si un curso falla en la petición agrupada, los demás se leen igual', async () => {
+    await datos.borrar();
+    await servidor.reiniciar();
+    await servidor.romper(2);
+    try {
+      const { grupos } = await datos.inicio();
+      const cursos = grupos.flatMap(g => g.cursos);
+      igual(cursos.map(c => [c.id, !!c.error]).sort((a, b) => a[0] - b[0]), [[1, false], [2, true], [3, false]]);
+      igual((await servidor.pedidos()).filter(p => p.startsWith('/lib/ajax/service.php')).length, 3);
+    } finally {
+      await servidor.reiniciar();
+      await datos.borrar();
+    }
+  });
+
   prueba('El panel cached permanece disponible si caduca la sesión durante el refresco', async () => {
     await datos.borrar();
     await servidor.reiniciar();

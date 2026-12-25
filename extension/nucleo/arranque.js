@@ -59,7 +59,7 @@
     const limite = setTimeout(() => { if (mio === turno) falla(new Error('el aula tarda demasiado')); }, ruta.nombre === 'inicio' ? 60000 : pintada ? 12000 : 4000);
     try {
       U.pantallas.pintar(raiz, ruta, null);
-      pintar(await (ruta.nombre === 'inicio' ? U.datos.inicio((d) => { try { pintar(d); } catch (e) { falla(e); } }) : U.datos[ruta.nombre](ruta.id)));
+      pintar(await (ruta.nombre === 'inicio' ? U.datos.inicio((d) => { clearTimeout(limite); try { pintar(d); } catch (e) { falla(e); } }) : U.datos[ruta.nombre](ruta.id)));
     } catch (e) { if (mio === turno) falla(e); } finally { clearTimeout(limite); }
   }
 

@@ -4,6 +4,7 @@
   const dia = 86400;
   const ahora = () => Date.now() / 1000;
   const urlOriginal = new URL(location.href);
+  let panelOriginal = /^\/my\/(index\.php)?$/.test(urlOriginal.pathname);
   let cursoOriginal = urlOriginal.pathname === '/course/view.php' ? Number(urlOriginal.searchParams.get('id')) : null;
 
   class SesionCaducada extends Error {
@@ -57,22 +58,30 @@
     });
   }
 
-  function servicio(sesion, methodname, args) {
+  // Varias llamadas en una sola petición. Moodle se detiene en la primera que falla: las siguientes no vienen en la respuesta.
+  function lote(sesion, llamadas) {
     return peticion('/lib/ajax/service.php?sesskey=' + encodeURIComponent(sesion.sesskey), {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify([{ index: 0, methodname, args }])
+      body: JSON.stringify(llamadas.map(([methodname, args], index) => ({ index, methodname, args })))
     }, async respuesta => {
-      const lote = await respuesta.json();
-      const resultado = Array.isArray(lote) ? lote[0] : lote;
-      if (resultado?.error) {
-        const codigo = resultado.exception?.errorcode ?? resultado.errorcode;
-        if (codigo === 'servicerequireslogin' || codigo === 'invalidsesskey') throw new SesionCaducada();
-        throw new Error('No se pudo consultar un servicio del aula.');
-      }
-      if (!resultado?.data) throw new Error('Respuesta incompleta del aula.');
-      return resultado.data;
+      const resultados = await respuesta.json();
+      if (Array.isArray(resultados)) return resultados;
+      dato(resultados); // un error general llega suelto
+      throw new Error('Respuesta incompleta del aula.');
     });
   }
+
+  function dato(resultado) {
+    if (resultado?.error) {
+      const codigo = resultado.exception?.errorcode ?? resultado.errorcode;
+      if (codigo === 'servicerequireslogin' || codigo === 'invalidsesskey') throw new SesionCaducada();
+      throw new Error('No se pudo consultar un servicio del aula.');
+    }
+    if (!resultado?.data) throw new Error('Respuesta incompleta del aula.');
+    return resultado.data;
+  }
+
+  const servicio = async (sesion, metodo, args) => dato((await lote(sesion, [[metodo, args]]))[0]);
 
   const rutaCurso = id => '/course/view.php?id=' + id;
   function idValido(id) {
@@ -181,20 +190,38 @@
     ));
   }
 
-  async function cambioCurso(sesion, base, anterior, doc = null) {
+  const pedirCambios = (id, anterior) => ['core_course_get_updates_since', { courseid: id, since: Math.floor(anterior?.leido ?? 0) }];
+
+  // Un pedido por curso, resueltos con una sola petición. Si uno falla, los que quedaron sin respuesta se piden aparte.
+  function cambiosJuntos(sesion, cursos, copia) {
+    const pedidos = cursos.map(({ id }) => pedirCambios(id, copia?.cursos[id]));
+    const juntos = lote(sesion, pedidos).catch(error => {
+      if (error instanceof SesionCaducada) throw error;
+      return [];
+    });
+    return pedidos.map(async (pedido, i) => {
+      const resultado = (await juntos)[i];
+      return resultado ? dato(resultado) : servicio(sesion, ...pedido);
+    });
+  }
+
+  async function cambioCurso(sesion, base, anterior, doc = null, pedido = servicio(sesion, ...pedirCambios(base.id, anterior))) {
     const revision = ahora();
-    const desde = Math.floor(anterior?.leido ?? 0);
+    // Sin copia hace falta la página pase lo que pase: se pide ya, sin esperar a los cambios.
+    const adelantada = !doc && !anterior?.secciones ? pagina(rutaCurso(base.id), sesion) : null;
+    adelantada?.catch(() => {}); // el fallo se atiende abajo, al esperarla
     let cambios;
     let error = false;
     try {
-      cambios = await servicio(sesion, 'core_course_get_updates_since', { courseid: base.id, since: desde });
+      cambios = await pedido;
     } catch (fallo) {
       if (fallo instanceof SesionCaducada) throw fallo;
       error = true;
     }
 
     try {
-      if (!doc && (!anterior?.secciones || (cambios && huboCambios(cambios, anterior)))) {
+      if (adelantada) doc = (await adelantada).doc;
+      else if (!doc && cambios && huboCambios(cambios, anterior)) {
         doc = (await pagina(rutaCurso(base.id), sesion)).doc;
       }
     } catch (fallo) {
@@ -250,10 +277,12 @@
     });
   }
 
-  async function actualizarInicio(sesion, copia, panel) {
+  async function actualizarInicio(sesion, copia, panel, alAvanzar) {
     const revision = ahora();
     const version = versionCopia;
-    const doc = panel?.doc ?? (await pagina('/my/', sesion)).doc;
+    const abierta = panelOriginal && leer.sesion(document) ? document : null; // la página cargada ya es el panel
+    panelOriginal = false;
+    const doc = panel?.doc ?? abierta ?? (await pagina('/my/', sesion)).doc;
     const cursos = leer.cursos(doc);
     const calendario = servicio(sesion, 'core_calendar_get_action_events_by_timesort', {
       timesortfrom: Math.floor(revision - 30 * dia), limitnum: 20
@@ -261,13 +290,29 @@
       if (error instanceof SesionCaducada) throw error;
       return null;
     });
-    const [eventos, registros] = await Promise.all([
-      calendario,
-      Promise.all(cursos.map(curso => cambioCurso(sesion, curso, copia?.cursos[curso.id])))
-    ]);
-    const cambios = Object.fromEntries(registros.map(r => [r.curso.id, r]));
-    const entregas = eventos ? entregasDe(eventos.events ?? [], cambios) : copia?.panel?.entregas ?? [];
-    return guardarComo(sesion.usuario, cambios, { ids: cursos.map(c => c.id), entregas, revision }, version);
+    const ids = cursos.map(c => c.id);
+    const cambios = {};
+    const entregasCon = eventos => eventos ? entregasDe(eventos.events ?? [], cambios) : copia?.panel?.entregas ?? [];
+    // Los de identificador más alto son los más nuevos: van primero.
+    const orden = [...cursos].sort((a, b) => b.id - a.id);
+    const lecturas = [];
+    for (let i = 0; i < orden.length; i += 5) {
+      const grupo = orden.slice(i, i + 5);
+      const pedidos = cambiosJuntos(sesion, grupo, copia);
+      lecturas.push(...grupo.map(async (curso, j) => {
+        const registro = await cambioCurso(sesion, curso, copia?.cursos[curso.id], null, pedidos[j]);
+        cambios[curso.id] = registro;
+        if (!alAvanzar) return;
+        // Se guarda ya: si se cierra la página a medias, la próxima vez sigue desde aquí.
+        guardarComo(sesion.usuario, { [curso.id]: registro }, null, version).catch(() => {});
+        const eventos = await calendario; // sin él, la portada diría que no hay entregas
+        const leidos = Object.keys(cambios).length;
+        if (leidos < ids.length) alAvanzar({ cursos: { ...cambios }, panel: { ids, entregas: entregasCon(eventos) } }, { leidos, total: ids.length });
+      }));
+    }
+    const [eventos] = await Promise.all([calendario, ...lecturas]);
+    const entregas = entregasCon(eventos);
+    return guardarComo(sesion.usuario, cambios, { ids, entregas, revision }, version);
   }
 
   async function inicio(alActualizar) {
@@ -277,7 +322,8 @@
     const copia = await leidoComo(sesion.usuario);
     let refresco = refrescos.get(sesion.usuario);
     if (!refresco) {
-      refresco = actualizarInicio(sesion, copia, panel).finally(() => {
+      const alAvanzar = !copia?.panel && alActualizar ? (parte, parcial) => alActualizar({ ...vista(parte, ahora()), parcial }) : null;
+      refresco = actualizarInicio(sesion, copia, panel, alAvanzar).finally(() => {
         if (refrescos.get(sesion.usuario) === refresco) refrescos.delete(sesion.usuario);
       });
       refrescos.set(sesion.usuario, refresco);

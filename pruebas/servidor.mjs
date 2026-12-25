@@ -15,7 +15,7 @@ const BASE = 1766000000, INICIO = Math.floor(Date.now() / 1000), json = async n 
 
 export async function abrir() {
   const pedidos = [];           // rutas en orden, para igual() y startsWith()
-  let caducada = false, activos = 0, maximo = 0, url;
+  let caducada = false, roto = 0, activos = 0, maximo = 0, url;
   const pag = async n => (await readFile(join(RAIZ, 'pruebas/paginas', n + '.html'), 'utf8')).replaceAll('https://aula.lamolina.edu.pe', url);
 
   const srv = http.createServer(async (req, res) => {
@@ -25,7 +25,8 @@ export async function abrir() {
       if (u.pathname === '/__control') {
         const que = u.searchParams.get('que');
         if (que === 'caducar') caducada = true;
-        if (que === 'reiniciar') { caducada = false; pedidos.length = 0; maximo = 0; }
+        if (que === 'romper') roto = +id;
+        if (que === 'reiniciar') { caducada = false; roto = 0; pedidos.length = 0; maximo = 0; }
         return enviar(JSON.stringify({ pedidos, maximo }), 'application/json');
       }
       const fijo = u.pathname.match(/^\/__(ext|pruebas)\/(.+)$/);
@@ -48,13 +49,15 @@ export async function abrir() {
       if (u.pathname === '/lib/ajax/service.php') {
         const lote = JSON.parse(cuerpo);
         if (caducada) return enviar(JSON.stringify([{ error: true, exception: { errorcode: 'servicerequireslogin', message: 'Sesión caducada' } }]), 'application/json');
-        const salida = await Promise.all(lote.map(async ({ methodname, args }) => {
+        const llamar = async ({ methodname, args }) => {
+          if (roto && args.courseid === roto) return { error: true, exception: { errorcode: 'nopermissions', message: 'Curso roto a propósito' } };
           if (methodname === 'core_course_get_updates_since')
             return { error: false, data: JSON.parse(await json('cambios.json'))[args.courseid] ?? { instances: [], warnings: [] } };
           if (methodname === 'core_calendar_get_action_events_by_timesort')
             return { error: false, data: JSON.parse((await json('eventos.json')).replaceAll('https://aula.lamolina.edu.pe', url)) };
           return { error: true, exception: { errorcode: 'servicenotavailable', message: methodname } };
-        }));
+        }, salida = [];
+        for (const pedida of lote) { salida.push(await llamar(pedida)); if (salida.at(-1).error) break; } // como Moodle: se detiene en el primer fallo
         return enviar(JSON.stringify(salida), 'application/json');
       }
       if (caducada) { res.writeHead(303, { location: '/login/index.php' }); return res.end(); }

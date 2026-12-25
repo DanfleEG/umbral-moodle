@@ -11,7 +11,7 @@
     async pagina(nombre) { const r = await fetch(`/__pruebas/paginas/${nombre}.html`); if (!r.ok) throw new Error('no existe la página ' + nombre); return new DOMParser().parseFromString(await r.text(), 'text/html'); },
     esperar: ms => new Promise(r => setTimeout(r, ms)),
     // servidor.pedidos() y servidor.maximo() (peticiones simultáneas) son asíncronos
-    servidor: { pedidos: async () => (await control('')).pedidos, maximo: async () => (await control('')).maximo, reiniciar: () => control('reiniciar'), caducar: () => control('caducar') },
+    servidor: { pedidos: async () => (await control('')).pedidos, maximo: async () => (await control('')).maximo, reiniciar: () => control('reiniciar'), caducar: () => control('caducar'), romper: id => control('romper&id=' + id) },
     cargar: src => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = () => ok(); s.onerror = () => mal(new Error('no carga ' + src)); document.head.append(s); }),
     async ejecutar() {
       const r = [];

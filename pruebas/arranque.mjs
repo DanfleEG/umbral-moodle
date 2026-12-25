@@ -88,6 +88,14 @@ export default async ({ prueba, igual, pestana, srv, CHROME_FALSO, ORDEN, existe
     await p.evaluar('history.back()'); await p.hasta(`!!${R}.querySelector('.archivo')`);
     igual(p.errores, []); await p.cerrar();
   });
+  prueba('la primera carga pinta por partes sin reiniciar el fondo', async () => {
+    const p = await abrir('/my/', `{ const real = Umbral.datos.inicio; Umbral.datos.inicio = (f) => real((d) => { f(d);
+      if (d.parcial) { const r = ${R}; (globalThis.vistas ??= []).push([d.parcial.leidos, r.querySelector('.cursos [role=status]')?.textContent, r.querySelector('canvas.motos')]); } }); }`);
+    await p.hasta(`${listo} && !${R}.querySelector('.cursos [role=status]') && !!${R}.querySelector('.course')`, 8000);
+    igual(await p.evaluar(`vistas.map((v) => [v[0], v[1]])`), [[1, 'Leyendo tus cursos: 1 de 3'], [2, 'Leyendo tus cursos: 2 de 3']]);
+    igual(await p.evaluar(`vistas.every((v) => v[2] && v[2] === ${R}.querySelector('canvas.motos'))`), true);
+    igual(p.errores, []); await p.cerrar();
+  });
   prueba('Ctrl + clic no se intercepta', async () => {
     const p = await abrir('/my/'); await p.hasta(listo, 8000);
     igual(await p.evaluar(`(() => { const a = ${R}.querySelector('a[href*="/course/view.php"]'), e = new MouseEvent('click', { bubbles: true, composed: true, cancelable: true, ctrlKey: true });

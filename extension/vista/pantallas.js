@@ -188,7 +188,7 @@
       enlace(tareaUrl(proxima.cmid), 'btn primary flex', 'Ver tarea', icono('next'))));
   }
 
-  function subidas(lista) {
+  function subidas(lista, parcial) {
     const subir = nodo('section', 'wrap subidas recent');
     const pagina = nodo('div', 'latest');
     pagina.setAttribute('aria-live', 'polite');
@@ -212,7 +212,7 @@
     if (lista.length) {
       subir.append(pagina);
       mostrar(0);
-    } else subir.append(nodo('p', 'vacio', 'Sin subidas recientes.'));
+    } else subir.append(nodo('p', 'vacio', parcial ? 'Buscando lo último…' : 'Sin subidas recientes.'));
     return subir;
   }
 
@@ -255,7 +255,11 @@
     const activos = datos.grupos.filter(grupo => grupo.activo);
     const anteriores = datos.grupos.filter(grupo => !grupo.activo);
     cursos.append(...activos.map(grupo => filaCurso(grupo, futuras, ultimas)));
-    if (!activos.length) cursos.append(nodo('p', 'vacio', 'Sin cursos con actividad reciente.'));
+    if (datos.parcial) {
+      const avance = nodo('p', 'resumen', `Leyendo tus cursos: ${datos.parcial.leidos} de ${datos.parcial.total}`);
+      avance.setAttribute('role', 'status');
+      cursos.append(avance);
+    } else if (!activos.length) cursos.append(nodo('p', 'vacio', 'Sin cursos con actividad reciente.'));
     if (anteriores.length) cursos.append(nodo('details', '',
       nodo('summary', 'flex', icono('archive'), 'Sin actividad reciente', icono('down')),
       anteriores.map(grupo => filaCurso(grupo, futuras, ultimas))));
@@ -276,7 +280,7 @@
     const futuras = datos.entregas.filter(item => !item.vencida && fechaValida(item.limite))
       .sort((a, b) => a.limite - b.limite);
     const recientes = [...datos.subidas].sort((a, b) => b.fecha - a.fecha);
-    return [portada(futuras[0]), subidas(recientes), seccionInicio(datos, futuras)];
+    return { proxima: futuras[0], resto: [subidas(recientes, datos.parcial), seccionInicio(datos, futuras)] };
   }
 
   function carpeta(elemento, subida) {
@@ -422,16 +426,27 @@
 
   function pintar(raiz, ruta, datos) {
     const estado = estados.get(raiz) || montar(raiz);
-    pararFondo(estado);
     const { main, irInicio } = estado;
     const esInicio = ruta.nombre === 'inicio';
+    const nuevo = esInicio && datos ? pintarInicio(datos) : null;
+    const clave = nuevo && JSON.stringify(nuevo.proxima ?? null);
+    if (nuevo && estado.clave === clave) {
+      // Misma portada: se cambia solo lo de abajo, para no reiniciar el fondo ni quitarle el foco a quien ya está usando la página.
+      const [portadaActual, ...resto] = main.children;
+      if (datos.parcial && resto.some(parte => parte.contains(raiz.activeElement))) return;
+      resto.forEach(parte => parte.remove());
+      portadaActual.after(...nuevo.resto);
+      return;
+    }
+    estado.clave = clave;
+    pararFondo(estado);
     main.classList.toggle('inner', !esInicio);
     main.classList.toggle('marco', ruta.nombre === 'pagina');
     main.classList.toggle('is-task', ruta.nombre === 'tarea');
     if (esInicio) irInicio.setAttribute('aria-current', 'page');
     else irInicio.removeAttribute('aria-current');
     if (datos == null) main.replaceChildren(cielo(nodo('p', 'cargando', esInicio ? 'Leyendo tus cursos… La primera vez puede tardar medio minuto.' : 'Cargando…')));
-    else if (esInicio) main.replaceChildren(...pintarInicio(datos));
+    else if (esInicio) main.replaceChildren(portada(nuevo.proxima), ...nuevo.resto);
     else if (ruta.nombre === 'curso') main.replaceChildren(...pintarCurso(datos));
     else if (ruta.nombre === 'pagina') main.replaceChildren(...pintarPagina(datos));
     else main.replaceChildren(...pintarTarea(datos));
