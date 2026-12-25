@@ -7,11 +7,11 @@ export default async ({ prueba, igual, pestana, srv, CHROME_FALSO, ORDEN, existe
   let codigo = CHROME_FALSO;
   for (const f of ORDEN) if (await existe('extension/' + f)) codigo += ';\n' + await readFile(join(RAIZ, 'extension', f), 'utf8');
   if (destino) await mkdir(destino, { recursive: true });
-  for (const [ancho, alto] of [[1440, 1000], [390, 844]]) for (const [nombre, ruta] of [['inicio', '/my/'], ['curso', '/course/view.php?id=1'], ['tarea', '/mod/assign/view.php?id=9'], ['calificada', '/mod/assign/view.php?id=10'],
+  for (const [ancho, alto] of [[1440, 1000], [390, 844]]) for (const [nombre, ruta] of [['inicio', '/my/'], ['curso', '/course/view.php?id=1'], ['practica', '/course/view.php?id=2'], ['tarea', '/mod/assign/view.php?id=9'], ['calificada', '/mod/assign/view.php?id=10'],
     ['foro', '/mod/forum/view.php?id=4'], ['debate', '/mod/forum/discuss.php?d=1'], ['cuestionario', '/mod/quiz/view.php?id=9'], ['entrega', '/mod/assign/view.php?id=9&action=editsubmission']])
     prueba(`${nombre} a ${ancho} px`, async () => {
       const p = await pestana({ ancho, alto });
-      await p.antes(`{ const ya = () => { ${codigo} }; document.documentElement ? ya() : new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); ya(); } }).observe(document, { childList: true }); }`);
+      await p.antes(`if (top === window) { const ya = () => { ${codigo} }; document.documentElement ? ya() : new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); ya(); } }).observe(document, { childList: true }); }`);
       await p.ir(srv.url + ruta);
       const R = `document.querySelector('umbral-app').shadowRoot`;
       for (let i = 0; i < 100 && !await p.evaluar(`!!document.querySelector('umbral-app')?.shadowRoot.querySelector('.hero h1')`); i++) await new Promise((r) => setTimeout(r, 80));

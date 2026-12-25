@@ -16,6 +16,15 @@
     igual(leer.codigo('YY0001'), { codigo: null, modalidad: null, aula: null });
   });
 
+  prueba('Marca los textos con programa o campos, y solo esos', async () => {
+    const elementos = leer.secciones(await pagina('curso-p')).flatMap(s => s.elementos);
+    const con = elementos.filter(e => e.interactivo);
+    igual(con.length > 0 && con.every(e => e.tipo === 'label'), true);
+    igual(con.some(e => /<(script|input|button)/i.test(e.html)), false);
+    const [seccion] = leer.secciones(documento('<li class="section" id="section-1"><div class="content"><div class="summary"><iframe src="https://ejemplo.org/"></iframe></div></div></li>'));
+    igual(seccion.interactivo, true);
+  });
+
   prueba('Las secciones conservan todas las actividades y omiten solo las vacías', async () => {
     const doc = await pagina('curso-t');
     const secciones = leer.secciones(doc);

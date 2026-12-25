@@ -78,14 +78,14 @@
   conRaiz('Un curso con solo el foro informa que no tiene materiales', raiz => {
     U.pantallas.pintar(raiz, ruta('curso'), curso([foro]));
     igual(texto(raiz, '.materiales').includes('Sin materiales todavía'), true);
-    igual(raiz.querySelectorAll('.archivo').length, 1);
+    igual(raiz.querySelectorAll('.archivo:not([hidden])').length, 1);
     igual(texto(raiz, '.archivo').includes('Avisos'), true);
   });
 
   conRaiz('El curso conserva todos los tipos y combina búsqueda y filtro', raiz => {
     const elementos = [foro, pdf, desconocido, label, asignacion, carpeta];
     U.pantallas.pintar(raiz, ruta('curso'), curso(elementos));
-    igual(raiz.querySelectorAll('.archivo').length, elementos.length);
+    igual(raiz.querySelectorAll('.archivo:not([hidden])').length, elementos.length);
     igual([...raiz.querySelectorAll('.pestanas a')].map(a => a.textContent), ['Teoría 0101', 'Práctica 0102']);
     igual(raiz.querySelector('.pestanas [aria-current]').getAttribute('href'), '/course/view.php?id=5');
     igual(texto(raiz, '.texto-profesor'), 'Revisen los datos.');
@@ -97,12 +97,12 @@
     const buscar = raiz.querySelector('.buscador');
     buscar.value = 'sesion 2';
     buscar.dispatchEvent(new Event('input'));
-    igual(raiz.querySelectorAll('.archivo').length, 1);
+    igual(raiz.querySelectorAll('.archivo:not([hidden])').length, 1);
     const filtro = raiz.querySelector('.tools select');
     igual([...filtro.options].map(opcion => opcion.value).includes('XLSX'), false);
     filtro.value = 'FORO';
     filtro.dispatchEvent(new Event('change'));
-    igual(raiz.querySelectorAll('.archivo').length, 0);
+    igual(raiz.querySelectorAll('.archivo:not([hidden])').length, 0);
   });
 
   conRaiz('Los nombres se muestran literalmente y las instrucciones se limpian', raiz => {

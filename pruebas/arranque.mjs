@@ -8,7 +8,7 @@ export default async ({ prueba, igual, pestana, srv, CHROME_FALSO, ORDEN, existe
   async function abrir(ruta, extra = '') {
     const p = await pestana();
     const cuerpo = guiones.map(([f, c]) => (f === 'nucleo/arranque.js' ? extra + ';\n' : '') + c).join('\n;');
-    await p.antes(`if (location.origin === '${srv.url}') { ${CHROME_FALSO}
+    await p.antes(`if (top === window && location.origin === '${srv.url}') { ${CHROME_FALSO}
       const ya = () => { ${cuerpo} };
       document.documentElement ? ya() : new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); ya(); } }).observe(document, { childList: true }); }`);
     await p.ir(srv.url + ruta);
@@ -86,6 +86,21 @@ export default async ({ prueba, igual, pestana, srv, CHROME_FALSO, ORDEN, existe
     igual(await p.evaluar(`window.marco === ${R}.querySelector('.rep iframe') && window.marco.isConnected`), true);
     await p.evaluar(`Umbral.cambiarTema('ciudad')`); igual(await lienzos(), 0);
     await p.evaluar('history.back()'); await p.hasta(`!!${R}.querySelector('.archivo')`);
+    igual(p.errores, []); await p.cerrar();
+  });
+  prueba('el módulo de notas del profesor funciona dentro del curso y resiste el buscador', async () => {
+    const p = await abrir('/my/'); await p.hasta(listo, 8000);
+    await p.evaluar(`(Umbral.ir('/course/view.php?id=2'), 0)`); // sin recargar: la página de debajo es otra
+    const M = `[...${R}.querySelectorAll('.interactivo iframe')].find((m) => m.contentDocument?.querySelector('[data-umbral-centro] #codigoPC1'))`;
+    await p.hasta(`!!${R}.querySelector('.interactivo iframe')`);
+    await p.evaluar(`(${R}.querySelectorAll('.interactivo iframe').forEach((m) => { m.loading = 'eager'; }), 0)`);
+    await p.hasta(`!!${M}`);
+    igual(await p.evaluar(`(() => { const d = ${M}.contentDocument; d.querySelector('#codigoPC1').value = 'demo'; d.querySelector('#consultarPC1').click(); return d.querySelector('#mensajePC1').textContent; })()`), 'Nota de ejemplo: 15');
+    await new Promise((r) => setTimeout(r, 200)); // el alto sigue al contenido
+    igual(await p.evaluar(`(() => { const m = ${M}, d = m.contentDocument; return [getComputedStyle(d.querySelector('#page-header')).display, d.documentElement.scrollHeight <= m.clientHeight + 1, m.clientHeight > 100]; })()`), ['none', true, true]);
+    await p.evaluar(`(() => { const c = ${R}.querySelector('.buscador'); for (const v of ['zzz', '']) { c.value = v; c.dispatchEvent(new Event('input')); } })()`);
+    await new Promise((r) => setTimeout(r, 300));
+    igual(await p.evaluar(`${M}?.contentDocument.querySelector('#mensajePC1').textContent`), 'Nota de ejemplo: 15');
     igual(p.errores, []); await p.cerrar();
   });
   prueba('la primera carga pinta por partes sin reiniciar el fondo', async () => {

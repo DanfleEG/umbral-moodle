@@ -91,6 +91,9 @@
     return Object.hasOwn(iconos, clave) ? iconos[clave] : 'ARCHIVO';
   }
 
+  // Con programa, campos o vídeos incrustados, el HTML limpio no basta: hay que mostrar el original.
+  const esInteractivo = nodo => !!nodo?.querySelector('script,iframe,form,input:not([type=hidden]),select,textarea,button,video,audio,object,embed,canvas,[onclick]');
+
   function elemento(li) {
     const tipo = [...li.classList].find(clase => clase.startsWith('modtype_'))?.slice(8) ??
       [...li.classList].find(clase => clase !== 'activity' && clase !== 'dimmed') ?? 'actividad';
@@ -101,23 +104,25 @@
     const rotulo = li.querySelector('.instancename')?.cloneNode(true);
     rotulo?.querySelectorAll('.accesshide').forEach(nodo => nodo.remove());
     const nombre = tipo === 'label' ? '' : texto(rotulo ?? a);
-    const html = tipo === 'label' ? limpiar(li.querySelector('.contentwithoutlink')?.innerHTML ?? '') : null;
+    const contenido = tipo === 'label' ? li.querySelector('.contentwithoutlink') : null;
+    const html = tipo === 'label' ? limpiar(contenido?.innerHTML ?? '') : null;
     return {
       cmid: numero(li.id.match(/^module-(\d+)$/)?.[1]) ?? numero(url?.searchParams.get('id')),
       tipo, nombre, url: url ? a.getAttribute('href') : null,
-      etiqueta: etiqueta(tipo, icono, nombre), html
+      etiqueta: etiqueta(tipo, icono, nombre), html, ...(esInteractivo(contenido) && { interactivo: true })
     };
   }
 
   function secciones(doc) {
     return [...doc.querySelectorAll('li.section[id^="section-"]')].flatMap(li => {
       const elementos = [...li.querySelectorAll('li.activity')].map(elemento);
-      const resumen = limpiar(li.querySelector(':scope > .content > .summary')?.innerHTML ?? '').trim();
-      if (!elementos.length && !/<img\b/i.test(resumen) &&
+      const original = li.querySelector(':scope > .content > .summary');
+      const resumen = limpiar(original?.innerHTML ?? '').trim(), interactivo = esInteractivo(original);
+      if (!elementos.length && !interactivo && !/<img\b/i.test(resumen) &&
           !resumen.replace(/<[^>]*>|&nbsp;|&#160;/gi, '').trim()) return [];
       const nombre = texto(li.querySelector(':scope > .sectionname, :scope > .content > .sectionname')) ||
         li.getAttribute('aria-label') || '';
-      return [{ id: li.id, nombre, resumen, elementos }];
+      return [{ id: li.id, nombre, resumen, elementos, ...(interactivo && { interactivo }) }];
     });
   }
 

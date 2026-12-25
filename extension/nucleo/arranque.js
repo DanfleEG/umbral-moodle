@@ -95,10 +95,7 @@
   // Oculta lo que rodea a #region-main sin mover nada: formularios, editores y diálogos siguen siendo los de Moodle.
   async function enmarcar() {
     const centro = document.querySelector('#region-main'), datos = U.leer.pagina(document);
-    for (let n = centro; n !== document.body; n = n.parentElement) {
-      if (n !== centro) n.dataset.umbralPaso = '';
-      for (const h of n.parentElement.children) if (h !== n && !h.matches('script,style,link,[role=alert],[role=dialog]')) h.dataset.umbralOculto = '';
-    }
+    U.pantallas.aislar(centro);
     if (datos.encabezado) datos.encabezado.dataset.umbralOculto = ''; // ya va de título en la portada
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = chrome.runtime.getURL('temas/pagina.css');
     const lista = new Promise((ok, mal) => { l.onload = ok; l.onerror = () => mal(new Error('no se cargó el estilo')); });

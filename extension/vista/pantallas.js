@@ -116,6 +116,50 @@
     return contenido;
   }
 
+  // Marca lo que rodea a un nodo, hasta <body>, para ocultarlo con CSS sin mover nada.
+  function aislar(centro) {
+    const { body } = centro.ownerDocument;
+    for (let n = centro; n !== body; n = n.parentElement) {
+      if (n !== centro) n.setAttribute('data-umbral-paso', '');
+      for (const h of n.parentElement.children) if (h !== n && !h.matches('script,style,link,[role=alert],[role=dialog]')) h.setAttribute('data-umbral-oculto', '');
+    }
+  }
+
+  // Módulos con programa propio (consultas de notas, vídeos…): la página original en un marco que solo deja ver ese trozo.
+  // Así corren tal como los hizo el profesor y no se mezclan con Umbral.
+  function original(cursoId, selector, html) {
+    const marco = nodo('iframe', 'marco-original');
+    marco.title = 'Contenido interactivo del curso';
+    marco.loading = 'lazy';
+    marco.src = cursoUrl(cursoId);
+    const aviso = nodo('p', 'muted', 'Cargando contenido interactivo…');
+    aviso.setAttribute('role', 'status');
+    const caja = nodo('div', 'interactivo', aviso, marco);
+    marco.addEventListener('load', () => {
+      const doc = marco.contentDocument, centro = doc?.querySelector(selector);
+      if (!centro) {
+        caja.replaceChildren(instrucciones(html), nodo('p', 'aviso', 'Esta parte solo funciona en la página del aula.'),
+          boton('download', 'Ver original', () => U.original?.()));
+        return;
+      }
+      const estilo = doc.createElement('style');
+      estilo.textContent = `[data-umbral-oculto]{display:none!important}
+        [data-umbral-paso]{display:block!important;float:none!important;position:static!important;width:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+        html,body{margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;height:auto!important;background:#fff!important}
+        [data-umbral-centro]{display:flow-root!important;margin:0!important;padding:16px!important;overflow-x:auto}`;
+      const base = doc.createElement('base');
+      base.target = '_top'; // sus enlaces abren la página entera, no dentro del marco
+      doc.head.append(estilo, base);
+      centro.setAttribute('data-umbral-centro', '');
+      aislar(centro);
+      const medir = () => { marco.style.height = Math.ceil(centro.getBoundingClientRect().height) + 'px'; };
+      new ResizeObserver(medir).observe(centro);
+      medir();
+      aviso.remove();
+    });
+    return caja;
+  }
+
   function montar(raiz) {
     const marca = enlace(inicio, 'marca brand', icono('marca'), 'Umbral');
     const irInicio = enlace(inicio, '', 'Inicio');
@@ -312,7 +356,10 @@
     return detalle;
   }
 
-  function filaArchivo(elemento, fechas) {
+  function filaArchivo(elemento, fechas, cursoId) {
+    if (elemento.interactivo && elemento.cmid != null) {
+      return nodo('li', 'archivo texto-profesor', original(cursoId, `#module-${elemento.cmid} .contentwithoutlink`, elemento.html));
+    }
     if (elemento.tipo === 'label') {
       return nodo('li', 'archivo texto-profesor', instrucciones(elemento.html || elemento.nombre)); // con sus enlaces
     }
@@ -327,23 +374,35 @@
       subida, abrirArchivo(elemento, accion));
   }
 
-  function filtrar(secciones, fechas, campo, selector, resultados, anuncio) {
+  // Se crea todo una vez y el buscador oculta lo que no coincide: así no se recargan los módulos ni se cierran las carpetas.
+  function listar(secciones, fechas, cursoId) {
+    return secciones.map(seccion => {
+      const filas = seccion.elementos.map(elemento => ({
+        fila: filaArchivo(elemento, fechas, cursoId), tipo: tipo(elemento),
+        nombre: normal(elemento.tipo === 'label' ? soloTexto(elemento.html) || elemento.nombre : elemento.nombre)
+      }));
+      const resumen = seccion.interactivo ? original(cursoId, `#${seccion.id} > .content > .summary`, seccion.resumen) :
+        seccion.resumen ? instrucciones(seccion.resumen) : null;
+      return { filas, parte: nodo('section', 'seccion', nodo('h3', 'week', seccion.nombre),
+        resumen ? nodo('div', 'resumen', resumen) : null,
+        filas.length ? nodo('ul', 'lista-archivos', filas.map(({ fila }) => fila)) : null) };
+    });
+  }
+
+  function filtrar(lista, campo, selector, vacio, anuncio) {
     const consulta = normal(campo.value.trim());
+    const filtrando = Boolean(consulta || selector.value);
     let total = 0;
-    const visibles = [];
-    for (const seccion of secciones) {
-      const elementos = seccion.elementos.filter(elemento => {
-        const nombre = elemento.tipo === 'label' ? soloTexto(elemento.html) || elemento.nombre : elemento.nombre;
-        return (!selector.value || tipo(elemento) === selector.value) && normal(nombre).includes(consulta);
-      });
-      if (!elementos.length && (consulta || selector.value)) continue;
-      total += elementos.length;
-      visibles.push(nodo('section', 'seccion', nodo('h3', 'week', seccion.nombre),
-        seccion.resumen ? nodo('div', 'resumen', instrucciones(seccion.resumen)) : null,
-        elementos.length ? nodo('ul', 'lista-archivos', elementos.map(elemento => filaArchivo(elemento, fechas))) : null));
+    for (const { filas, parte } of lista) {
+      let visibles = 0;
+      for (const { fila, tipo, nombre } of filas) {
+        fila.hidden = Boolean(selector.value && tipo !== selector.value) || !nombre.includes(consulta);
+        if (!fila.hidden) visibles++;
+      }
+      parte.hidden = filtrando && !visibles;
+      total += visibles;
     }
-    resultados.replaceChildren(...visibles);
-    if (!total && (consulta || selector.value)) resultados.append(nodo('p', 'vacio', 'No se encontraron materiales.'));
+    vacio.hidden = !filtrando || total > 0;
     anuncio.textContent = total + (total === 1 ? ' elemento' : ' elementos');
   }
 
@@ -368,7 +427,9 @@
     const selector = nodo('select', '', nodo('option', '', 'Todos los tipos'), tipos.map(etiqueta => nodo('option', '', etiqueta)));
     selector.options[0].value = '';
     selector.setAttribute('aria-label', 'Filtrar por tipo');
-    const resultados = nodo('div', 'resultados');
+    const lista = listar(secciones, fechas, curso.id);
+    const vacio = nodo('p', 'vacio', 'No se encontraron materiales.');
+    const resultados = nodo('div', 'resultados', lista.map(({ parte }) => parte), vacio);
     const anuncio = nodo('p', 'sr');
     anuncio.setAttribute('role', 'status');
     const herramientas = nodo('div', 'tools flex', nodo('label', 'search flex', icono('search'), campo), selector);
@@ -383,7 +444,7 @@
       enlace(tareaUrl(entrega.cmid), 'ribbon panel exige flex', icono('calendar'),
         nodo('span', 'mono', fechaTexto(entrega.limite)), nodo('strong', '', entrega.nombre), icono('next')))));
     panel.append(resultados, anuncio);
-    const buscar = () => filtrar(secciones, fechas, campo, selector, resultados, anuncio);
+    const buscar = () => filtrar(lista, campo, selector, vacio, anuncio);
     campo.addEventListener('input', buscar);
     selector.addEventListener('change', buscar);
     buscar();
@@ -460,5 +521,5 @@
     }
   }
 
-  U.pantallas = { pintar, fondo };
+  U.pantallas = { pintar, fondo, aislar };
 })();

@@ -31,10 +31,11 @@
 </div>
 <div>
 <input id="codigoPC1" type="password">
-<button type="button">
+<button type="button" id="consultarPC1" onclick="verPC1()">
         Material de
       </button>
 </div>
+<script>function verPC1() { var ok = document.getElementById('codigoPC1').value === 'demo'; document.getElementById('mensajePC1').textContent = ok ? 'Nota de ejemplo: 15' : 'Código no válido'; }</script>
 <div id="mensajePC1">
 </div>
 <div id="resultadoPC1">
