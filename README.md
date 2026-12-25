@@ -2,13 +2,19 @@
 
 Extensión con estilo cyberpunk para el [aula virtual de la UNALM](https://aula.lamolina.edu.pe). Proyecto estudiantil, no oficial.
 
-Muestra primero lo que importa (la próxima entrega, lo último que subieron y tus cursos) y trae dos temas con música. En foros, cuestionarios y demás páginas pone su cabecera y su estilo alrededor del contenido de Moodle.
+Muestra primero lo que importa (la próxima entrega, lo último que subieron y tus cursos) y trae dos temas con música. En el acceso, foros, cuestionarios y demás páginas pone su cabecera y su estilo alrededor del contenido de Moodle.
 
 | Tron | Cyberpunk |
 |---|---|
 | ![Inicio de Umbral con el tema Tron: motos de luz sobre una rejilla oscura](docs/imagenes/tron.png) | ![Inicio de Umbral con el tema Cyberpunk: amarillo, con una ciudad cyberpunk](docs/imagenes/cyberpunk.png) |
 
 Las imágenes usan datos ficticios. Estado: primera versión, todavía sin publicar en la Chrome Web Store.
+
+## Arquitectura
+
+![Arquitectura de Umbral: Moodle entrega HTML y JSON a datos.js, dentro de la extensión; leer.js limpia el HTML y chrome.storage.local guarda una copia. arranque.js decide según la página y pantallas.js dibuja inicio, curso y tarea, o pone un marco a otras páginas. Los intentos de cuestionario quedan sin cambios. YouTube solo se carga al pulsar reproducir.](docs/arquitectura/umbral.png)
+
+La fuente es `docs/arquitectura/umbral.html`, hecha con [stack-diagram](https://github.com/caru-ini/stack-diagram).
 
 ## Instalar la extensión
 
@@ -19,12 +25,6 @@ Las imágenes usan datos ficticios. Estado: primera versión, todavía sin publi
 En Firefox: `about:debugging#/runtime/this-firefox` → «Cargar complemento temporal…» → `extension/manifest.json`. Se quita al cerrar el navegador.
 
 [Política de privacidad](PRIVACIDAD.md). «Ver original» devuelve la página del aula. No envía tus datos a ningún servidor propio: la copia de tus cursos se queda en tu navegador. YouTube solo se carga si pulsas reproducir. La extensión solo lee: las entregas se hacen en el formulario de Moodle.
-
-## Arquitectura
-
-![Arquitectura de Umbral: Moodle entrega HTML y JSON a datos.js, dentro de la extensión; leer.js limpia el HTML y chrome.storage.local guarda una copia. arranque.js decide según la página y pantallas.js dibuja inicio, curso y tarea, o pone un marco a otras páginas. El acceso y los intentos de cuestionario quedan sin cambios. YouTube solo se carga al pulsar reproducir.](docs/arquitectura/umbral.png)
-
-La fuente es `docs/arquitectura/umbral.html`, hecha con [stack-diagram](https://github.com/caru-ini/stack-diagram).
 
 ## Pruebas
 

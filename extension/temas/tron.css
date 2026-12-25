@@ -14,8 +14,10 @@
   background:linear-gradient(90deg,#fff 0 24%,transparent 24% 25%,#2f7f80 25% 76%,transparent 76% 77%,var(--orange) 77% 94%,transparent 94% 95%,var(--orange) 95%);
 }
 :host([data-tema="tron"]) .marca-icono { filter:drop-shadow(0 0 4px #40dbd5a0); }
-:host([data-tema="tron"]) :is(.navegacion a, .preferencias button, .tema) { border-radius:99px; }
-:host([data-tema="tron"]) :is(.navegacion a, .original):hover { background:#1d4c4f; }
+:host([data-tema="tron"]) :is(.navegacion a, .preferencias button, .tema, .entrar, .cuenta summary) { border-radius:99px; }
+:host([data-tema="tron"]) .cuenta ul { border-radius:14px; border-color:#2f7f80; }
+:host([data-tema="tron"]) .cuenta li a { border-radius:9px; }
+:host([data-tema="tron"]) :is(.navegacion a, .original, .entrar, .cuenta summary, .cuenta li a):hover { background:#1d4c4f; }
 :host([data-tema="tron"]) .navegacion [aria-current] {
   background:#fff; color:#020709; box-shadow:0 0 18px #5fe3dc80;
 }

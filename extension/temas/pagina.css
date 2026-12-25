@@ -68,6 +68,28 @@ html.umbral-marco #region-main {
   & :is(.editor_atto_toolbar,.fp-toolbar,.fp-btn-add,.fp-btn-mkdir) { background-color:#dfe9e8!important; color:#111!important; }
   & :is(.filemanager-container,.fp-content,.dndupload-message) { border-color:var(--borde)!important; }
 }
+/* Acceso: el formulario de Moodle, tal cual, sobre el fondo. */
+html.umbral-acceso #page-login-index #region-main {
+  width:100%!important; margin:0!important; padding:30px!important;
+  & :is(.loginbox,.loginpanel,.loginsub,.loginform,.form-label,.form-input,.rememberpass,.forgetpass,.desc) { float:none!important; width:auto!important; max-width:none!important; margin:0!important; padding:0!important; border:0!important; text-align:left!important; }
+  & :is(.clearer,.signuppanel) { display:none!important; }
+  & label { color:var(--texto)!important; display:inline; margin:0; font-size:16px; font-weight:600; }
+  & .form-label { margin:0 0 6px!important; }
+  & .form-input { margin:0 0 18px!important; }
+  & .form-input input { display:block; width:100%!important; min-height:48px; margin:0!important; font-size:17px; }
+  & .rememberpass { display:flex; align-items:center; gap:10px; }
+  & .rememberpass input { width:20px; height:20px; margin:0; accent-color:var(--accion); }
+  & #loginbtn { display:block; float:none!important; width:100%!important; min-height:50px; margin:22px 0 18px!important; font-size:18px; }
+  & .desc { margin-top:12px!important; color:var(--suave)!important; font-size:14px; }
+  & :is(.loginerrors,.error) { margin-bottom:14px; color:var(--accion)!important; font-weight:600; }
+}
+@media (min-width:901px) {
+  html.umbral-acceso > body {
+    position:absolute; top:76px; right:max(64px,calc((100% - 1296px)/2)); width:430px!important; min-height:max(620px,calc(100vh - 76px))!important;
+    box-sizing:border-box; display:grid!important; align-content:center; padding:20px 0 110px!important;
+  }
+}
+@media (max-width:900px) { html.umbral-acceso #page-login-index #region-main { width:calc(100% - 34px)!important; max-width:480px; margin:20px auto 0!important; padding:22px!important; } }
 /* Los diálogos de Moodle (selector de archivos, confirmaciones) van aparte y conservan su aspecto claro. */
 html.umbral-marco > body > :is(.moodle-dialogue-base,.yui3-widget,.file-picker) { color:#222; color-scheme:light; }
 @media (max-width:1120px) { html.umbral-marco #region-main { width:calc(100% - 78px)!important; } }

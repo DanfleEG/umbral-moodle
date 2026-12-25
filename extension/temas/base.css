@@ -42,18 +42,29 @@ svg { display:block; flex:none; }
 .marca { display:flex; align-items:center; flex:none; gap:12px; font:650 1.3rem/1 Orbitron, system-ui, sans-serif; letter-spacing:.17em; text-transform:uppercase; }
 .marca-icono { width:30px; height:30px; }
 .navegacion { display:flex; align-items:center; gap:4px; margin-left:auto; }
-.navegacion a, .preferencias button, .tema {
+.navegacion a, .preferencias button, .tema, .entrar {
   display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:5px 14px;
   font:700 1.1rem/1.2 var(--small); white-space:nowrap;
 }
-.preferencias { gap:5px; }
-.preferencias button, .tema { border:1px solid var(--edge); }
+.preferencias { gap:5px; margin-left:auto; }
+.navegacion + .preferencias { margin-left:0; }
+.preferencias button, .tema, .entrar { border:1px solid var(--edge); }
+.cuenta { position:relative; }
+.cuenta summary { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:5px 14px; border:1px solid var(--edge); font:700 1.1rem/1.2 var(--small); white-space:nowrap; }
+.cuenta summary .icon { width:16px; height:16px; }
+.cuenta ul { position:absolute; z-index:1; top:calc(100% + 8px); right:0; min-width:220px; padding:6px; background:#0b0f10; color:#fff; border:1px solid var(--edge); }
+.cuenta li a { display:flex; align-items:center; min-height:44px; padding:5px 14px; font:600 1.1rem/1.2 var(--small); }
+.cuenta li:last-child { margin-top:6px; padding-top:6px; border-top:1px solid var(--line); }
 .cielo { position:relative; isolation:isolate; overflow:hidden; }
 .cielo::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; }
 .hero { position:relative; min-height:576px; padding-block:75px 85px; }
 .inner .hero { min-height:300px; padding-block:50px 45px; }
 .headline { width:min(67%, 820px); margin-block:22px 20px; font:700 clamp(55px,7.3vw,108px)/.83 var(--small); letter-spacing:-.035em; }
 .inner .headline { font-size:clamp(51px,6vw,93px); }
+.acceso .hero { display:flex; flex-direction:column; align-items:start; justify-content:center; min-height:max(620px, calc(100vh - 76px)); padding-bottom:130px; }
+.acceso .portada { width:calc(100% - 490px); } /* el resto es para el formulario, ver pagina.css */
+.acceso .portada .headline { width:100%; font-size:clamp(52px,7vw,104px); }
+.acceso .portada p { max-width:36ch; font-size:1.1rem; }
 .lead, .count { flex-wrap:wrap; }
 .lead a { font-weight:600; }
 .lead .icon, .course-link .icon { width:16px; height:16px; }
@@ -154,10 +165,13 @@ dd { font-size:1.12rem; white-space:pre-line; }
 }
 @media (max-width:900px) {
   .wrap { width:calc(100% - 52px); }
-  .barra { padding-inline:26px; }
+  .barra { padding:8px 26px; flex-wrap:wrap; }
+  .navegacion + .preferencias { margin-left:auto; }
   .columns { grid-template-columns:minmax(0, 1fr); }
   .task-layout aside { grid-row:1; }
   .headline { width:76%; }
+  .acceso .hero { min-height:0; padding-block:28px 72px; }
+  .acceso .portada { width:100%; }
   .latest { gap:10px; }
   .upload { padding-inline:10px; }
 }
@@ -166,8 +180,8 @@ dd { font-size:1.12rem; white-space:pre-line; }
   .barra { position:relative; flex-wrap:wrap; justify-content:space-between; padding:12px 17px 13px; gap:8px; }
   .marca { font-size:1.08rem; letter-spacing:.12em; gap:7px; }
   .marca-icono { width:24px; height:24px; }
-  .preferencias { margin-left:auto; }
-  .preferencias button, .tema { padding:5px 8px; min-height:40px; }
+  .preferencias { flex:1 0 100%; flex-wrap:wrap; justify-content:flex-end; }
+  .preferencias button, .tema, .entrar, .cuenta summary { padding:5px 8px; min-height:40px; }
   .navegacion { order:2; justify-content:space-between; margin:0; flex:1 0 100%; }
   .navegacion a { font-size:1rem; padding-inline:9px; }
   .hero { min-height:0; padding-block:28px 228px; }

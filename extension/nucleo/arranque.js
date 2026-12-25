@@ -5,7 +5,7 @@
   const ORIGINAL = 'umbral-original';      // sessionStorage: dirección que se pidió ver sin Umbral
   const cargada = location.href;           // la página que hay debajo; pushState no la cambia
   const html = document.documentElement;
-  let app, raiz, volver, tema = 'tron', turno = 0, pintada = false, marco = false;
+  let app, raiz, volver, tema = 'tron', turno = 0, pintada = false, marco = false, publica = false;
 
   U.ruta = (direccion) => {
     const u = new URL(direccion, location.origin), id = Number(u.searchParams.get('id'));
@@ -19,8 +19,8 @@
     return null;
   };
   // Las demás páginas del aula se quedan donde están y Umbral les pone cabecera y estilo.
-  // Fuera: acceso, administración, archivos sueltos y el intento de un cuestionario, donde un tropiezo cuesta nota.
-  const enmarcable = (direccion) => !/^\/(login|admin|lib|pluginfile\.php|draftfile\.php|mod\/quiz\/(attempt|summary|startattempt|processattempt)\.php)/.test(new URL(direccion).pathname);
+  // Fuera: cerrar sesión, cambio de contraseña, administración, archivos sueltos y el intento de un cuestionario, donde un tropiezo cuesta nota.
+  const enmarcable = (direccion) => !/^\/(login\/(?!(index|forgot_password)\.php|$)|admin|lib|pluginfile\.php|draftfile\.php|mod\/quiz\/(attempt|summary|startattempt|processattempt)\.php)/.test(new URL(direccion).pathname);
   const DISENOS = ['incourse', 'standard', 'report', 'course', 'coursecategory', 'frontpage', 'mypublic', 'mydashboard', 'base', 'admin'].map((d) => 'pagelayout-' + d);
   U.tema = () => tema;
   U.cambiarTema = (t) => {
@@ -94,9 +94,11 @@
 
   // Oculta lo que rodea a #region-main sin mover nada: formularios, editores y diálogos siguen siendo los de Moodle.
   async function enmarcar() {
-    const centro = document.querySelector('#region-main'), datos = U.leer.pagina(document);
+    const centro = document.querySelector('#region-main'), { id } = document.body;
+    const datos = { ...U.leer.pagina(document), publica, acceso: id === 'page-login-index', portada: id === 'page-site-index' };
     U.pantallas.aislar(centro);
-    if (datos.encabezado) datos.encabezado.dataset.umbralOculto = ''; // ya va de título en la portada
+    html.classList.toggle('umbral-acceso', datos.acceso);
+    if (datos.encabezado && !datos.portada) datos.encabezado.dataset.umbralOculto = ''; // ya va de título en la portada
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = chrome.runtime.getURL('temas/pagina.css');
     const lista = new Promise((ok, mal) => { l.onload = ok; l.onerror = () => mal(new Error('no se cargó el estilo')); });
     document.head.append(l); await lista;
@@ -115,7 +117,7 @@
   }
 
   (async () => {
-    const cubierta = U.ruta(cargada);
+    let cubierta = U.ruta(cargada);
     const pedida = sessionStorage[ORIGINAL] === cargada;
     if (!pedida) sessionStorage.removeItem(ORIGINAL);
     const oculto = document.createElement('style');
@@ -128,9 +130,10 @@
     const guardado = chrome.storage.local.get('tema');
     if (document.readyState === 'loading') await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
     const clases = document.body.classList;
-    if (clases.contains('notloggedin')) { html.classList.remove('umbral', 'umbral-espera'); await U.datos?.borrar(); return; }
-    marco = !cubierta && enmarcable(cargada) && !!document.querySelector('#region-main') && DISENOS.some((d) => clases.contains(d));
-    if (!(cubierta || marco) || clases.contains('editing') || !U.leer?.sesion(document)) { html.classList.remove('umbral', 'umbral-espera'); return; }
+    publica = clases.contains('notloggedin');
+    if (publica) { cubierta = null; await U.datos?.borrar(); } // sin sesión no hay cursos que redibujar: la portada y el acceso van con marco
+    marco = !cubierta && enmarcable(cargada) && !!document.querySelector('#region-main') && [...DISENOS, 'pagelayout-login'].some((d) => clases.contains(d));
+    if (!(cubierta || marco) || clases.contains('editing') || !(publica || U.leer?.sesion(document))) { html.classList.remove('umbral', 'umbral-espera'); return; }
     ({ tema = 'tron' } = await guardado);
     if (pedida) U.original(); else await empezar();
     html.classList.remove('umbral-espera');

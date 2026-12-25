@@ -60,6 +60,7 @@ export async function abrir() {
         for (const pedida of lote) { salida.push(await llamar(pedida)); if (salida.at(-1).error) break; } // como Moodle: se detiene en el primer fallo
         return enviar(JSON.stringify(salida), 'application/json');
       }
+      if (caducada && u.pathname === '/') return enviar(await pag('portada-publica'));
       if (caducada) { res.writeHead(303, { location: '/login/index.php' }); return res.end(); }
       if (u.pathname === '/') return enviar(await pag('portada'));
       if (u.pathname === '/my/') return enviar(await pag('panel'));
@@ -73,5 +74,5 @@ export async function abrir() {
   });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   url = `http://127.0.0.1:${srv.address().port}`;
-  return { url, pedidos, caducar: () => { caducada = true; }, cerrar: () => { srv.closeAllConnections(); srv.close(); } };
+  return { url, pedidos, caducar: () => { caducada = true; }, reanudar: () => { caducada = false; }, cerrar: () => { srv.closeAllConnections(); srv.close(); } };
 }

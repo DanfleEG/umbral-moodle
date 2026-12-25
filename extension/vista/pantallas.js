@@ -3,6 +3,7 @@
   const U = globalThis.Umbral ??= {};
   const estados = new WeakMap();
   const inicio = '/my/';
+  const ingreso = '/login/index.php';
   const cursoUrl = id => '/course/view.php?id=' + encodeURIComponent(id);
   const tareaUrl = id => '/mod/assign/view.php?id=' + encodeURIComponent(id);
   const formato = new Intl.DateTimeFormat('es-PE', {
@@ -160,7 +161,25 @@
     return caja;
   }
 
-  function montar(raiz) {
+  // Las páginas personales del menú de Moodle 3.3. Salir usa el enlace de la propia página, que lleva la clave de la sesión;
+  // sin ella, Moodle pide confirmar.
+  function cuenta(raiz) {
+    const salir = document.querySelector('a[href*="/login/logout.php"]')?.href ?? '/login/logout.php';
+    const menu = nodo('details', 'cuenta', nodo('summary', '', 'Mi cuenta', icono('down')),
+      nodo('ul', '', [['Perfil', '/user/profile.php'], ['Calificaciones', '/grade/report/overview/index.php'], ['Mensajes', '/message/index.php'],
+        ['Calendario', '/calendar/view.php?view=month'], ['Archivos privados', '/user/files.php'], ['Preferencias', '/user/preferences.php'],
+        ['Cerrar sesión', salir]].map(([texto, url]) => nodo('li', '', enlace(url, '', texto)))));
+    menu.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.firstChild.focus();
+    });
+    // composedPath: fuera del shadow DOM, el destino del clic siempre parece <umbral-app>.
+    raiz.ownerDocument.addEventListener('click', e => { if (!e.composedPath().includes(menu)) menu.open = false; });
+    return menu;
+  }
+
+  function montar(raiz, publica) {
     const marca = enlace(inicio, 'marca brand', icono('marca'), 'Umbral');
     const irInicio = enlace(inicio, '', 'Inicio');
     const nav = nodo('nav', 'navegacion', irInicio,
@@ -172,7 +191,8 @@
     tema.setAttribute('aria-label', 'Tema visual');
     tema.addEventListener('change', () => U.cambiarTema?.(tema.value));
     const original = boton('original', 'Ver original', () => U.original?.());
-    const barra = nodo('header', 'barra', marca, nav, nodo('div', 'preferencias flex', tema, original));
+    const barra = nodo('header', 'barra', marca, publica ? null : nav,
+      nodo('div', 'preferencias flex', tema, original, publica ? enlace(ingreso, 'entrar', 'Entrar') : cuenta(raiz)));
     const main = nodo('main', 'contenido');
     main.tabIndex = -1;
     const salto = boton('skip', 'Saltar al contenido', () => main.focus());
@@ -480,13 +500,17 @@
         titulo('Instrucciones'), instrucciones(tarea.instrucciones), adjuntos('Archivos adjuntos', tarea.adjuntos)), estado)];
   }
 
-  function pintarPagina({ titulo, tipo, curso }) {
+  function pintarPagina({ titulo, tipo, curso, publica, acceso, portada }) {
+    if (acceso) return [cielo(nodo('div', 'portada', etiqueta('Aula virtual UNALM'), nodo('h1', 'headline', 'Entra a tu aula'),
+      nodo('p', '', 'Usa tu cuenta de siempre. Tu contraseña va directo al aula: Umbral no la lee ni la guarda.')))];
+    if (publica && portada) return [cielo(nodo('div', 'portada', etiqueta('Universidad Nacional Agraria La Molina'), nodo('h1', 'headline', 'Aula virtual'),
+      enlace(ingreso, 'btn primary flex', 'Entrar', icono('next'))))];
     return [cielo(curso ? enlace(cursoUrl(curso.id), 'back flex', icono('back'), curso.nombre) : enlace(inicio, 'back flex', icono('back'), 'Inicio'),
       nodo('h1', 'headline' + (titulo.length > 45 ? ' largo' : ''), titulo), tipo ? nodo('p', 'tag mono', tipo) : null)];
   }
 
   function pintar(raiz, ruta, datos) {
-    const estado = estados.get(raiz) || montar(raiz);
+    const estado = estados.get(raiz) || montar(raiz, datos?.publica);
     const { main, irInicio } = estado;
     const esInicio = ruta.nombre === 'inicio';
     const nuevo = esInicio && datos ? pintarInicio(datos) : null;
@@ -501,7 +525,9 @@
     }
     estado.clave = clave;
     pararFondo(estado);
-    main.classList.toggle('inner', !esInicio);
+    const grande = esInicio || datos?.acceso || (datos?.publica && datos.portada);
+    main.classList.toggle('inner', !grande);
+    main.classList.toggle('acceso', !!datos?.acceso);
     main.classList.toggle('marco', ruta.nombre === 'pagina');
     main.classList.toggle('is-task', ruta.nombre === 'tarea');
     if (esInicio) irInicio.setAttribute('aria-current', 'page');

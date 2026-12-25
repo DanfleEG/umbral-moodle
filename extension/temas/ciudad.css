@@ -21,13 +21,16 @@
     background:#000; color:white; gap:0; padding:2px;
     clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
   }
-  & :is(.navegacion a,.original,.tema) { font:700 15px/1.25 Chakra,sans-serif; text-transform:uppercase; border-color:#000; }
+  & :is(.navegacion a,.original,.tema,.entrar,.cuenta summary) { font:700 15px/1.25 Chakra,sans-serif; text-transform:uppercase; border-color:#000; }
   & .navegacion a { flex:auto; padding-inline:clamp(16px,2vw,32px); }
   & .navegacion a:first-child { clip-path:polygon(13px 0,100% 0,100% 100%,0 100%,0 13px); }
   & .navegacion [aria-current] { color:#000; background:var(--amarillo); }
   & .navegacion a:is(:hover,:focus-visible) { color:#000; background:var(--cian); outline-offset:-5px; outline-color:#000; }
   & .tema { color-scheme:light; }
-  & :is(.original,.tema):hover { background:#000; color:var(--amarillo); }
+  & :is(.original,.tema,.entrar,.cuenta summary):hover, & .cuenta[open] summary { background:#000; color:var(--amarillo); }
+  & .cuenta ul { background:#000; border:0; border-left:5px solid var(--cian); }
+  & .cuenta li a { font:600 16px/1.25 Chakra,sans-serif; }
+  & .cuenta li a:is(:hover,:focus-visible) { background:var(--cian); color:#000; outline-offset:-5px; outline-color:#000; }
   & .tema option { background:#fff; color:#000; }
   & .skip { color:white; }
 
@@ -41,6 +44,8 @@
   }
   & .hero { display:flex; flex-direction:column; align-items:start; justify-content:center; min-height:clamp(455px,39vw,685px); padding-block:48px 76px; }
   & .portada { width:49%; }
+  @media (min-width:901px) { & .acceso .hero { min-height:max(620px,calc(100vh - 76px)); } }
+  & .acceso .portada p { font-weight:600; }
   & .lead { gap:12px 20px; }
   & .lead a { font-size:18px; font-weight:700; }
   & :is(.flag,.tag,.cargando) {
@@ -195,7 +200,7 @@
   @media (min-width:741px) and (max-width:960px) {
     & .barra { gap:10px; }
     & .marca { font-size:23px; }
-    & :is(.navegacion a,.preferencias button,.tema) { padding-inline:10px; font-size:14px; }
+    & :is(.navegacion a,.preferencias button,.tema,.entrar,.cuenta summary) { padding-inline:10px; font-size:14px; }
     & .count .icon { display:none; }
     & .count strong { font-size:23px; }
     & .count time { font-size:17px; }
@@ -204,8 +209,8 @@
   @media (max-width:740px) {
     & .barra { gap:14px 4px; }
     & .marca { font-size:21px; }
-    & :is(.navegacion a,.tema,.original) { font-size:14px; padding-inline:7px; }
-    & .preferencias { gap:4px; flex-wrap:wrap; }
+    & :is(.navegacion a,.tema,.original,.entrar,.cuenta summary) { font-size:14px; padding-inline:7px; }
+    & .preferencias { gap:4px; }
     & .cielo { background-size:min(100%,530px) auto,26px 26px; }
     & .hero { min-height:0; padding-block:18px min(55vw,292px); }
     & .portada { width:100%; }

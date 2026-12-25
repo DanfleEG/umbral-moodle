@@ -8,6 +8,8 @@ Umbral cambia el aspecto del aula virtual de la UNALM (https://aula.lamolina.edu
 
 Con la sesión que ya abriste en el aula, lee tus cursos, sus materiales, tus entregas y, cuando abres una tarea, su estado, calificación y comentarios. Lo usa solo para mostrártelo.
 
+En la página de acceso cambia el aspecto, pero el formulario sigue siendo el del aula: Umbral no lee tu usuario ni tu contraseña.
+
 ## Qué guarda, y dónde
 
 En tu navegador (`chrome.storage.local`), nunca en un servidor nuestro:

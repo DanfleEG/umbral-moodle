@@ -117,6 +117,27 @@ export default async ({ prueba, igual, pestana, srv, CHROME_FALSO, ORDEN, existe
       let frenado; addEventListener('click', (x) => { frenado = x.defaultPrevented; x.preventDefault(); }, { once: true }); a.dispatchEvent(e); return frenado; })()`), false);
     await p.cerrar();
   });
+  prueba('Mi cuenta: abre, se cierra con Escape o un clic fuera, y cierra la sesión', async () => {
+    const p = await abrir('/my/'); await p.hasta(listo, 8000);
+    const M = `${R}.querySelector('.cuenta')`, abierto = () => p.evaluar(`${M}.open`), pulsar = () => p.evaluar(`${M}.querySelector('summary').click()`);
+    await pulsar(); igual(await abierto(), true);
+    await p.evaluar(`${M}.querySelector('a').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`); igual(await abierto(), false);
+    await pulsar(); await p.evaluar(`${R}.querySelector('.hero').click()`); igual(await abierto(), false);
+    igual(await p.evaluar(`[...${M}.querySelectorAll('a')].map((a) => a.textContent)`), ['Perfil', 'Calificaciones', 'Mensajes', 'Calendario', 'Archivos privados', 'Preferencias', 'Cerrar sesión']);
+    await pulsar(); await p.evaluar(`${M}.querySelector('li:last-child a').click()`);
+    await p.hasta(`location.pathname === '/login/logout.php' && !!new URLSearchParams(location.search).get('sesskey')`);
+    igual(p.errores, []); await p.cerrar();
+  });
+  prueba('sin sesión: el acceso conserva el formulario de Moodle y la portada invita a entrar', async () => {
+    const p = await abrir('/login/index.php');
+    await p.evaluar(`chrome.storage.local.set({ 'datos:7': { viejo: 1 } })`); await p.ir(srv.url + '/login/index.php'); await p.hasta(listo);
+    igual(await p.evaluar(`(() => { const f = document.querySelector('form#login'); f.username.value = 'demo'; f.password.value = 'x'; return [f.isConnected, f.method, new URL(f.action).pathname, new FormData(f).get('password'), f.logintoken.value, f.querySelector('#loginbtn').getClientRects().length]; })()`), [true, 'post', '/login/index.php', 'x', 'clavefalsa', 1]);
+    igual(await p.evaluar(`chrome.storage.local.get('datos:7')`), {}); igual(await p.evaluar(`!!${R}.querySelector('.cuenta, .navegacion')`), false);
+    await p.evaluar('Umbral.original()'); igual(await p.visible('umbral-app'), false); igual(await p.visible('#loginbtn'), true);
+    srv.caducar(); await p.ir(srv.url + '/'); await p.hasta(listo);
+    igual(await p.evaluar(`${R}.querySelector('.hero .btn').pathname`), '/login/index.php'); igual(await p.visible('.categoryname'), true); igual(await p.visible('#block-region-side-pre'), false);
+    igual(p.errores, []); await p.cerrar(); srv.reanudar();
+  });
   prueba('sesión caducada: va a la página de ingreso', async () => {
     const p = await abrir('/my/'); await p.hasta(listo, 8000);
     srv.caducar(); await p.evaluar(`(Umbral.ir('/course/view.php?id=3'), 0)`); await p.hasta(`location.pathname === '/login/index.php'`);
