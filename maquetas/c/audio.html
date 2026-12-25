@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Música ambiental</title>
+<style>
+:root{color-scheme:dark;background:#111219;color:#f7f4fa;font:16px/1.55 system-ui,sans-serif;--acento:#a9f2e1;--borde:#6c677c}
+*{box-sizing:border-box}body{margin:0}main{width:min(580px,calc(100% - 32px));margin:clamp(28px,9vw,90px) auto}h1{font-size:clamp(32px,7vw,48px);margin:0 0 6px;line-height:1.05}p{margin:0 0 14px;color:#dfdbe7}fieldset{margin:21px 0 17px;padding:12px 14px;border:1px solid var(--borde)}legend{font-weight:700;padding:0 5px}.fuentes{display:grid;gap:9px}.fuentes label{display:flex;gap:8px;align-items:center;min-height:32px}.fuentes input{accent-color:var(--acento)}.archivo{display:grid;justify-items:start;gap:5px;margin-bottom:20px}.archivo input{max-width:100%}.archivo label{font-weight:700}.controles{display:flex;align-items:end;gap:10px 20px;flex-wrap:wrap}.controles>div{display:grid;gap:4px;flex:1;min-width:min(180px,100%)}button,input{font:inherit}button{border:1px solid var(--acento);min-height:44px;min-width:116px;color:#10211e;background:var(--acento);padding:7px 12px;font-weight:700;cursor:pointer}button:disabled{opacity:.64;cursor:default}input[type=range]{margin:0;width:100%;min-height:28px;accent-color:var(--acento)}:focus-visible{outline:3px solid #ffdd8b;outline-offset:4px}#estado{margin-top:17px;overflow-wrap:anywhere}
+</style>
+<script src="./audio.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Música ambiental</h1>
+  <p>Elige una fuente y abre un archivo de audio. La reproducción es en bucle y el archivo permanece en tu dispositivo.</p>
+  <fieldset>
+    <legend>Fuente de audio</legend>
+    <div class="fuentes">
+      <label><input type="radio" name="tema" value="red" checked> Red</label>
+      <label><input type="radio" name="tema" value="ciudad"> Ciudad</label>
+      <label><input type="radio" name="tema" value="local"> Usar mi propia canción</label>
+    </div>
+  </fieldset>
+  <div class="archivo">
+    <label id="etiqueta" for="archivo">Archivo para Red</label>
+    <input type="file" id="archivo" accept="audio/*,.flac,.m4a,.opus">
+  </div>
+  <div class="controles">
+    <button id="reproducir" type="button" disabled>Reproducir</button>
+    <div>
+      <label for="volumen">Volumen <output id="porcentaje" for="volumen">35 %</output></label>
+      <input type="range" id="volumen" min="0" max="100" value="35">
+    </div>
+  </div>
+  <p id="estado" role="status">Selecciona un archivo de audio para Red.</p>
+</main>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  "use strict";
+  const nombres = { red:"Red", ciudad:"Ciudad", local:"Mi propia canción" };
+  const disponibles = new Map();
+  const cargas = new Map();
+  const archivo = document.getElementById("archivo");
+  const etiqueta = document.getElementById("etiqueta");
+  const boton = document.getElementById("reproducir");
+  const estado = document.getElementById("estado");
+  const volumen = document.getElementById("volumen");
+  const porcentaje = document.getElementById("porcentaje");
+  let tema = "red";
+  let turno = 0;
+  let ocupado = false;
+
+  function actualizar(mensaje) {
+    boton.textContent = Ambiente.activo ? "Pausar" : "Reproducir";
+    boton.disabled = ocupado || !disponibles.has(tema);
+    estado.textContent = mensaje;
+  }
+
+  function elegir(nuevo) {
+    turno++;
+    Ambiente.detener();
+    tema = nuevo;
+    ocupado = cargas.has(tema);
+    archivo.value = "";
+    etiqueta.textContent = tema === "local" ? "Tu archivo de audio" : "Archivo para " + nombres[tema];
+    if (ocupado) actualizar("Leyendo el archivo local…");
+    else actualizar(disponibles.has(tema) ? disponibles.get(tema) + " listo para reproducir." :
+      "Selecciona un archivo de audio para " + nombres[tema] + ".");
+  }
+
+  document.querySelectorAll('input[name="tema"]').forEach(opcion => {
+    opcion.addEventListener("change", () => elegir(opcion.value));
+  });
+
+  archivo.addEventListener("change", async () => {
+    const elegido = archivo.files[0];
+    if (!elegido) return;
+    Ambiente.detener();
+    const destino = tema;
+    const seleccion = ++turno;
+    cargas.set(destino, seleccion);
+    ocupado = true;
+    disponibles.delete(destino);
+    actualizar("Leyendo el archivo local…");
+    let mensaje;
+    try {
+      await Ambiente.cargar(destino, elegido);
+      if (cargas.get(destino) !== seleccion) return;
+      disponibles.set(destino, elegido.name);
+      mensaje = elegido.name + " listo para reproducir.";
+    } catch (error) {
+      if (cargas.get(destino) !== seleccion) return;
+      mensaje = error.message;
+    }
+    cargas.delete(destino);
+    if (destino === tema) {
+      ocupado = false;
+      actualizar(mensaje);
+    }
+  });
+
+  boton.addEventListener("click", async () => {
+    if (Ambiente.activo) {
+      Ambiente.detener(true);
+      actualizar("En pausa.");
+      return;
+    }
+    const intento = ++turno;
+    ocupado = true;
+    actualizar("Preparando la reproducción…");
+    let mensaje;
+    try {
+      const reproduciendo = await Ambiente.iniciar(tema);
+      mensaje = reproduciendo ? "En bucle: " + disponibles.get(tema) : "Reproducción cancelada.";
+    } catch (error) {
+      mensaje = error.message;
+    }
+    if (intento === turno) {
+      ocupado = false;
+      actualizar(mensaje);
+    }
+  });
+
+  volumen.addEventListener("input", () => {
+    Ambiente.volumen(Number(volumen.value) / 100);
+    porcentaje.value = volumen.value + " %";
+  });
+});
+</script>
+</body>
+</html>

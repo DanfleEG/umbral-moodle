@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Línea del ciclo · Moodle</title>
+<style>
+:root{color-scheme:dark;--ink:#101115;--panel:#16171d;--raised:#1e2027;--line:#373943;--text:#f4f3ed;--muted:#b5b7c1;--pink:#ff5b9e;--cyan:#62f1ec;--yellow:#f4da72;--violet:#bba5ff;--green:#aee985;--mono:ui-monospace,"Cascadia Mono","Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--text);font:15px/1.45 var(--sans)}a{color:inherit}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0}button:disabled{cursor:default;opacity:.48}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--text);outline-offset:3px}h1,h2,h3,p{margin:0}ul,ol{margin:0;padding:0;list-style:none}[hidden]{display:none!important}
+.wrap{width:min(1320px,calc(100% - 96px));margin-inline:auto}.mono,.eyebrow,.tag,dt{font-family:var(--mono);font-size:14px}.eyebrow,.tag{text-transform:uppercase;letter-spacing:.075em}.muted{color:var(--muted)}.skip{position:fixed;top:8px;left:12px;z-index:3;padding:10px;background:var(--cyan);color:var(--ink);transform:translateY(-150%)}.skip:focus{transform:none}
+.top{border-bottom:1px solid var(--line);background:#14151a}.top .wrap{height:66px;display:flex;align-items:center;gap:38px}.brand{font-size:15px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--cyan);color:var(--cyan);font:700 16px var(--mono)}.nav{align-self:stretch;display:flex;gap:24px}.nav a{position:relative;display:grid;place-items:center;text-decoration:none;color:var(--muted);font-weight:650;padding-inline:3px}.nav a[aria-current="page"]{color:var(--text)}.nav a[aria-current="page"]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--cyan)}.student{margin-left:auto;display:flex;align-items:center;gap:9px;color:var(--muted)}.avatar{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);font-family:var(--mono);color:var(--text)}
+main{padding-bottom:60px}.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px;padding:31px 0 25px}.hero .eyebrow,.accent{color:var(--cyan)}.hero h1,.page-heading h1{font-size:clamp(44px,6.3vw,92px);font-weight:950;line-height:.88;letter-spacing:-.075em;text-transform:uppercase;margin:10px 0 13px}.hero p{color:var(--muted)}.hero-week{width:clamp(225px,26vw,370px);align-self:stretch;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;position:relative;overflow:hidden;padding:0 15px 4px 18px;border-left:1px solid var(--line)}.hero-week::after{content:"";height:8px;position:absolute;inset:auto 0 0 0;background:repeating-linear-gradient(125deg,var(--pink) 0 3px,transparent 3px 9px);opacity:.64}.week-info{align-self:end;padding-bottom:19px;display:grid;gap:5px;color:var(--muted)}.week-info strong{color:var(--pink)}.week-number{font-size:clamp(100px,12vw,173px);line-height:.84;letter-spacing:-.105em;font-weight:950;color:var(--pink);padding:0 .1em 0 0}
+.panel{border:1px solid var(--line);background:var(--panel)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 17px;border-bottom:1px solid var(--line)}.panel-head h2,.section-head h2{font-size:21px;line-height:1.15;letter-spacing:-.025em}.panel-head h2{display:flex;align-items:center;gap:10px}.section-mark{width:12px;height:12px;display:inline-block;border:2px solid var(--cyan);flex:none;transform:rotate(45deg)}.legend{display:flex;align-items:center;gap:18px;color:var(--muted);flex-wrap:wrap}.key{display:inline-flex;align-items:center;gap:7px}.dot,.diamond{width:9px;height:9px;display:block;border-radius:50%;background:currentColor;flex:none}.diamond{border-radius:0;transform:rotate(45deg);background:transparent;border:1.5px solid currentColor}
+.map{display:grid;grid-template-columns:minmax(234px,1.2fr) repeat(16,minmax(0,.31fr));grid-template-rows:38px repeat(5,33px);padding:6px 16px 8px;position:relative}.map-key{grid-area:1/1;align-self:center;color:var(--muted)}.map-week{grid-area:1/var(--col);font:700 14px var(--mono);color:var(--muted);z-index:1;border:1px solid transparent;padding:0;min-height:32px;align-self:stretch}.map-week:hover,.map-week[aria-pressed="true"]{color:var(--ink);background:var(--pink)}.map-week[aria-current="date"]:not([aria-pressed="true"]){color:var(--pink);border-color:var(--pink)}.selection{grid-area:2/var(--col)/7;z-index:0;background:#ff5b9e16;border-inline:1px solid #ff5b9e56;pointer-events:none}.map-line{grid-area:var(--row)/2/auto/18;align-self:center;height:2px;background:var(--route);opacity:.62}.map-line.empty{height:0;border-top:2px dashed var(--route);background:none;opacity:.64}.map-label{grid-area:var(--row)/1;align-self:center;display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.2;font-weight:650;padding-right:8px;z-index:1}.map-label a{text-decoration:none}.map-label a:hover{text-decoration:underline}.route-swatch{width:14px;height:3px;flex:none;background:var(--route)}.track-tag{color:var(--muted);font:14px var(--mono);white-space:nowrap;margin-left:auto}.station{grid-area:var(--row)/var(--col);z-index:1;color:var(--route);display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:0}.station .dot,.station .diamond{box-shadow:0 0 0 2px var(--panel)}.station .diamond{background:var(--panel)}.station:hover,.station[aria-pressed="true"]{background:#ffffff12}.v-map{display:none}
+.map-foot{padding:9px 17px;border-top:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;color:var(--muted);flex-wrap:wrap}.map-foot strong{color:var(--text);font-weight:600}.map-note{display:flex;align-items:center;gap:8px}.map-note::before{content:"";width:9px;height:9px;background:var(--pink)}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}.section-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.section-head .eyebrow{color:var(--cyan);display:block;margin-bottom:4px}.week-nav{display:flex;gap:6px}.square{border:1px solid var(--line);width:40px;height:40px;font-size:20px;padding:0}.square:hover:not(:disabled),.button:hover{border-color:var(--cyan);color:var(--cyan)}.course-group{padding:12px 17px;border-bottom:1px solid var(--line)}.course-group:last-child{border:0}.course-group h3{display:flex;align-items:center;gap:9px;font-size:15px;margin-bottom:4px}.course-group h3 a:hover{color:var(--route)}.resource,.due-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;min-width:0}.resource+.resource,.due-item+.due-item{border-top:1px solid var(--line)}.resource-main{display:flex;align-items:flex-start;gap:10px;min-width:0}.resource-copy,.due-copy{min-width:0;overflow-wrap:anywhere}.resource-title{font-weight:690;display:block}.resource-meta,.due-copy small{font-size:14px;color:var(--muted);display:block;margin-top:3px}.file-type{color:var(--cyan);font:700 14px var(--mono);border:1px solid var(--line);padding:4px 5px;min-width:56px;text-align:center;flex:none}.file-type.assignment{color:var(--pink)}.button{border:1px solid var(--line);padding:7px 10px;min-height:36px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap;font-weight:650}.primary{background:var(--cyan);border-color:var(--cyan);color:var(--ink)}.primary:hover{background:var(--text);color:var(--ink);border-color:var(--text)}.due-list{padding:0 17px}.due-item{border-left:3px solid var(--route);padding-left:10px;margin-block:8px}.due-copy a{font-weight:700;text-decoration:none}.due-copy a:hover{text-decoration:underline}.due-time{font:14px var(--mono);text-align:right;white-space:nowrap}.urgent{color:var(--pink)}.today{color:var(--cyan);font-weight:650}.mobile-return{display:none}.empty-key::before{content:"";width:13px;border-top:2px dashed var(--green)}.past{margin-top:18px;padding:14px 17px}.past summary{cursor:pointer;font-weight:700}.past ul{margin:10px 0 0 17px;color:var(--muted);display:grid;gap:6px}.empty-copy{padding:18px;color:var(--muted)}
+.page-heading{padding:28px 0 20px}.page-heading h1{font-size:clamp(44px,6vw,83px);overflow-wrap:anywhere;max-width:1100px}.crumb{display:inline-block;margin-bottom:16px;color:var(--muted);text-decoration:none}.crumb:hover{color:var(--cyan)}.course-intro{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted)}.tag{border:1px solid var(--line);color:var(--cyan);padding:4px 7px}.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,260px);gap:12px;padding:15px 17px;border-top:3px solid var(--cyan)}.field{display:grid;gap:5px;font-weight:650}.field input,.field select{width:100%;min-height:42px;background:var(--ink);border:1px solid var(--line);border-radius:0;padding:7px 10px}.filter-count{padding:9px 17px;border-top:1px solid var(--line);color:var(--muted)}.course-timeline{position:relative;margin:20px 0 0 15px;padding-left:29px;border-left:2px solid var(--cyan)}.course-week{position:relative;margin-bottom:12px}.course-week::before{content:"";width:12px;height:12px;position:absolute;left:-36px;top:19px;background:var(--ink);border:2px solid var(--cyan);border-radius:50%}.course-week.current::before{background:var(--cyan)}.course-week summary{display:flex;align-items:center;gap:13px;padding:10px 15px;cursor:pointer;list-style:none}.course-week summary::-webkit-details-marker{display:none}.course-week summary::after{content:"+";margin-left:auto;font:21px var(--mono);color:var(--cyan)}.course-week[open] summary::after{content:"−"}.course-week[open] summary{border-bottom:1px solid var(--line)}.course-week .week-index{font:800 27px var(--mono);color:var(--cyan)}.course-week .date-range{color:var(--muted);font-size:14px}.course-week .resources{padding:0 15px}.task-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px}.task-content,.task-side{padding:17px;border-top:3px solid var(--pink)}.task-content h2,.task-side h2{font-size:22px;margin-bottom:10px}.task-content p+p{margin-top:10px}.task-side dl{margin:0 0 16px;display:grid;gap:10px}.task-side dd{margin:3px 0 0}.task-side dt{color:var(--muted)}.dropzone{display:grid;justify-items:start;gap:9px;background:var(--ink);border:1px dashed var(--cyan);padding:13px}.dropzone.dragging{background:var(--raised);border-style:solid}.dropzone input{max-width:100%;font-size:14px}.dropzone p{overflow-wrap:anywhere}.dropzone button{margin-top:4px}.status{margin-top:9px;color:var(--cyan);overflow-wrap:anywhere}
+@media(max-width:900px){.wrap{width:calc(100% - 48px)}.map{grid-template-columns:minmax(194px,1.2fr) repeat(16,minmax(0,.31fr));padding-inline:10px}.legend{gap:10px}.dashboard{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(max-width:700px){.wrap{width:calc(100% - 32px)}.top .wrap{height:auto;min-height:58px;gap:12px;flex-wrap:wrap;padding-top:11px}.nav{order:3;width:100%;gap:20px;min-height:37px}.nav a{place-items:start center;align-content:center}.hero{padding-top:23px;align-items:start;gap:9px}.hero h1{font-size:clamp(37px,9vw,60px);margin-bottom:9px}.hero p{max-width:29ch}.hero-week{width:auto;min-width:91px;display:flex;flex-direction:column-reverse;align-items:flex-end;justify-content:start;gap:4px;padding:5px 6px 12px 8px;border-left:0}.week-number{font-size:clamp(65px,17vw,125px);line-height:.85}.week-info{align-self:auto;padding:0;text-align:right;line-height:1.2}.week-info span{display:none}.hero-week::after{height:5px}.panel-head{align-items:flex-start;flex-direction:column;gap:9px;padding:12px}.map{display:none}.v-map{display:block;padding:0 10px 9px}.mobile-legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;padding:10px 2px;border-bottom:1px solid var(--line)}.mobile-legend li{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.2}.v-row{display:grid;grid-template-columns:minmax(105px,1.5fr) repeat(5,minmax(0,.52fr));min-height:32px;border-bottom:1px solid #30313a}.v-row.selected{background:#ff5b9e16;box-shadow:inset 0 0 0 1px #ff5b9e56}.v-row .map-week{grid-area:auto;text-align:left;padding-left:5px}.v-row .map-week[aria-current="date"]{font-weight:850}.vertical-track{display:flex;position:relative;align-items:center;justify-content:center;min-width:0}.vertical-track::before{content:"";position:absolute;inset:0 auto;width:2px;background:var(--route);opacity:.65}.vertical-track.empty::before{width:0;background:none;border-left:2px dashed var(--route)}.v-row .station{grid-area:auto;width:100%;height:100%;position:relative}.map-foot{padding-inline:12px}.mobile-return{display:inline-flex;margin:0 12px 12px}.dashboard,.task-grid{grid-template-columns:minmax(0,1fr)}.section-head,.course-group,.due-list,.past{padding-inline:12px}.page-heading{padding-top:18px}.course-timeline{margin-left:7px;padding-left:18px}.course-week::before{left:-25px}.course-week summary{padding-inline:10px;gap:8px}.course-week .resources{padding-inline:10px}}
+@media(max-width:420px){.resource{align-items:flex-start;gap:6px}.resource-main{gap:6px}.file-type{min-width:0;padding-inline:4px}.button{padding-inline:6px}.filters{grid-template-columns:minmax(0,1fr);padding-inline:12px}.week-info strong{letter-spacing:0}.course-week summary{flex-wrap:wrap}.course-week .date-range{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">╱</span>Línea del ciclo</a>
+    <nav class="nav" aria-label="Vistas principales">
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#curso" data-nav="curso">Curso</a>
+      <a href="#tarea" data-nav="tarea" data-task="0">Tarea</a>
+    </nav>
+    <div class="student"><span class="avatar" aria-hidden="true">E</span>Estudiante</div>
+  </div>
+</header>
+<main class="wrap" id="contenido" tabindex="-1">
+  <section id="inicio" aria-labelledby="home-title">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Ciclo académico · 2026-II</div>
+        <h1 id="home-title">Línea del ciclo</h1>
+        <p>Elige una semana para ver sus materiales y entregas.</p>
+      </div>
+      <div class="hero-week" aria-label="Hoy, jueves 15 de octubre de 2026, 20:40. Semana 8">
+        <div class="week-info mono" aria-hidden="true"><strong class="eyebrow">Semana actual</strong><span>Jue 15 oct</span><span>20:40</span></div>
+        <div class="week-number" aria-hidden="true">08</div>
+      </div>
+    </div>
+    <section class="panel" aria-labelledby="map-title">
+      <div class="panel-head">
+        <h2 id="map-title" tabindex="-1"><i class="section-mark" aria-hidden="true"></i> Mapa del ciclo</h2>
+        <div class="legend"><span class="key"><i class="dot" aria-hidden="true"></i> Materiales</span><span class="key"><i class="diamond" aria-hidden="true"></i> Entregas</span></div>
+      </div>
+      <div id="desktop-map" class="map" role="group" aria-label="Mapa horizontal de las 16 semanas"></div>
+      <div id="mobile-map" class="v-map" role="group" aria-label="Mapa vertical de las 16 semanas"></div>
+      <div class="map-foot mono"><span class="map-note">Semana seleccionada <strong id="selected-label">08</strong></span><span class="key empty-key">Sin contenido</span><span>T · Teoría / P · Práctica</span></div>
+    </section>
+    <div class="dashboard">
+      <section class="panel" aria-labelledby="week-title">
+        <div class="section-head">
+          <div><span class="eyebrow" id="week-dates"></span><h2 id="week-title" aria-live="polite" tabindex="-1"></h2></div>
+          <div class="week-nav"><button class="square" id="previous-week" type="button" aria-label="Semana anterior">‹</button><button class="square" id="next-week" type="button" aria-label="Semana siguiente">›</button></div>
+        </div>
+        <div id="week-content"></div>
+        <button class="button mobile-return" id="back-to-map" type="button">↑ Volver al mapa</button>
+      </section>
+      <section class="panel" aria-labelledby="deadlines-title">
+        <div class="section-head"><div><span class="eyebrow">Todos los cursos</span><h2 id="deadlines-title">Calendario de entregas</h2></div></div>
+        <ul class="due-list" id="deadlines"></ul>
+      </section>
+    </div>
+    <details class="panel past"><summary>Ciclos anteriores</summary><ul><li>Taller de Cuento</li><li>Filosofía Antigua</li></ul></details>
+  </section>
+  <section id="curso" aria-labelledby="course-title" hidden>
+    <div class="page-heading">
+      <a class="crumb" href="#inicio">← Mapa del ciclo</a>
+      <div class="eyebrow accent">Ciclo académico · 2026-II</div>
+      <h1 id="course-title">Robótica Aplicada</h1>
+      <p class="course-intro"><span class="tag">T + P</span> Teoría y práctica en una sola línea</p>
+    </div>
+    <section class="panel" aria-label="Búsqueda de materiales">
+      <div class="filters">
+        <label class="field">Buscar materiales<input type="search" id="search" placeholder="Ej. árboles de decisión" autocomplete="off"></label>
+        <label class="field">Tipo de material<select id="type"><option value="">Todos los tipos</option></select></label>
+      </div>
+      <p id="filter-count" class="filter-count" aria-live="polite"></p>
+    </section>
+    <div class="course-timeline" id="course-timeline"></div>
+  </section>
+  <section id="tarea" aria-labelledby="task-title" hidden>
+    <div class="page-heading">
+      <a class="crumb" id="task-back" href="#curso">← Robótica Aplicada</a>
+      <div class="eyebrow accent" id="task-course"></div>
+      <h1 id="task-title"></h1>
+    </div>
+    <div class="task-grid">
+      <section class="panel task-content" aria-labelledby="instructions-title">
+        <h2 id="instructions-title">Instrucciones</h2>
+        <div id="instructions"></div>
+      </section>
+      <section class="panel task-side" aria-labelledby="submission-title">
+        <h2 id="submission-title">Tu entrega</h2>
+        <dl><div><dt>Fecha límite</dt><dd id="task-deadline"></dd></div><div><dt>Estado de entrega</dt><dd id="task-state"></dd></div></dl>
+        <form id="submission" class="dropzone">
+          <label for="file"><strong>Subir archivo</strong></label>
+          <p class="muted">Arrastra un archivo o selecciónalo. La entrega es simulada.</p>
+          <input type="file" id="file">
+          <button type="submit" class="button primary" id="submit-file" disabled>Enviar entrega</button>
+        </form>
+        <p class="status" id="upload-status" role="status"></p>
+      </section>
+    </div>
+  </section>
+  <p class="status" id="download-status" role="status"></p>
+</main>
+<script>
+"use strict";
+
+const currentWeek = 8;
+const today = "2026-10-15";
+const courses = [
+  { name: "Robótica Aplicada", tracks: "T+P", color: "var(--cyan)" },
+  { name: "Astronomía General", tracks: "T+P", color: "var(--pink)" },
+  { name: "Diseño de Ciudades", tracks: "T", color: "var(--yellow)" },
+  { name: "Historia del Cine", tracks: "T", color: "var(--violet)" },
+  { name: "Teoría Musical", tracks: "T+P", color: "var(--green)" }
+];
+
+const materials = [
+  [0,1,"Introducción al aprendizaje automático","PDF","1,2 MB","2026-08-24","T"],
+  [0,1,"Entorno de trabajo en Python","IPYNB","84 KB","2026-08-27","P"],
+  [0,2,"Preparación de datos","PPTX","3,4 MB","2026-08-31","T"],
+  [0,2,"Datos de viviendas","CSV","218 KB","2026-09-03","P"],
+  [0,2,"Limpieza y tratamiento de valores faltantes","IPYNB","196 KB","2026-09-04","P"],
+  [0,3,"Regresión lineal simple y múltiple","PDF","1,6 MB","2026-09-07","T"],
+  [0,3,"Ejercicios de regresión lineal","DOCX","144 KB","2026-09-10","P"],
+  [0,4,"Regresión logística","PPTX","2,8 MB","2026-09-14","T"],
+  [0,4,"Clasificación de clientes","IPYNB","310 KB","2026-09-17","P"],
+  [0,4,"Datos para clasificación","Carpeta","640 KB","2026-09-18","P"],
+  [0,5,"Métricas de clasificación","PDF","968 KB","2026-09-21","T"],
+  [0,5,"Matriz de confusión y curva ROC","XLSX","112 KB","2026-09-24","P"],
+  [0,6,"Validación cruzada y selección de modelos","PDF","1,4 MB","2026-09-28","T"],
+  [0,6,"Comparación de modelos con validación cruzada","IPYNB","233 KB","2026-10-01","P"],
+  [0,7,"Regularización Ridge y Lasso","PPTX","2,1 MB","2026-10-05","T"],
+  [0,7,"Guía de regularización","DOCX","126 KB","2026-10-08","P"],
+  [0,7,"Datos de consumo eléctrico","CSV","322 KB","2026-10-09","P"],
+  [0,8,"Árboles de decisión","PDF","1,8 MB","2026-10-12","T"],
+  [0,8,"Práctica de árboles de decisión","IPYNB","264 KB","2026-10-14","P"],
+  [0,8,"Datos de la práctica de árboles","CSV","156 KB","2026-10-15","P"],
+  [1,2,"Distribuciones muestrales","PDF","820 KB","2026-09-01","T"],
+  [1,4,"Simulación del teorema central del límite","IPYNB","203 KB","2026-09-17","P"],
+  [1,6,"Estimación puntual","PPTX","1,7 MB","2026-09-29","T"],
+  [1,8,"Sesgo y consistencia","PDF","924 KB","2026-10-13","T"],
+  [2,1,"Misión, visión y objetivos","PDF","712 KB","2026-08-25","T"],
+  [2,5,"Análisis del entorno","PPTX","2,4 MB","2026-09-22","T"],
+  [2,8,"Plantilla de matriz FODA","DOCX","96 KB","2026-10-14","T"],
+  [3,3,"Elementos del balance general","PDF","1,1 MB","2026-09-09","T"],
+  [3,6,"Ejemplo de flujo de caja","XLSX","175 KB","2026-09-30","T"],
+  [3,8,"Lectura sobre estados financieros","PDF","740 KB","2026-10-12","T"]
+].map(([course, week, name, type, size, date, track], id) => ({ id, course, week, name, type, size, date, track }));
+
+const tasks = [
+  { course:0, week:8, name:"Trabajo encargado 2", date:"2026-10-16", time:"23:59", short:"Mañana, 23:59", instructions:[
+    "Entrena un árbol de decisión con los datos de la práctica de la semana 8. Separa los datos en conjuntos de entrenamiento y prueba, y compara dos profundidades del árbol.",
+    "Incluye en tu cuaderno de Jupyter el código, la matriz de confusión y una breve explicación de qué modelo elegirías. Sube el cuaderno en formato IPYNB."
+  ] },
+  { course:1, week:9, name:"Propiedades de estimadores", date:"2026-10-19", time:"18:00", short:"Lun 19 oct, 18:00", instructions:[
+    "Compara el sesgo y la varianza de los dos estimadores presentados en clase. Entrega en PDF tus cálculos y una interpretación breve."
+  ] },
+  { course:2, week:9, name:"Matriz FODA", date:"2026-10-23", time:"23:59", short:"Vie 23 oct, 23:59", instructions:[
+    "Completa la plantilla de la semana 8 para la organización elegida en clase. Justifica cada elemento de la matriz y sube el documento."
+  ] },
+  { course:3, week:8, name:"Control de lectura", date:"2026-10-15", time:"18:00", short:"Ya entregado", submitted:true, instructions:[
+    "Resume la lectura sobre estados financieros y explica qué información aporta el balance general. Presenta tu respuesta en un solo archivo."
+  ] }
+];
+
+const byId = id => document.getElementById(id);
+const pad = number => String(number).padStart(2, "0");
+const normalized = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const months = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const days = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const parseDate = date => new Date(date + "T12:00:00Z");
+const shortDate = date => date.getUTCDate() + " " + months[date.getUTCMonth()];
+const weekNumbers = Array.from({ length:16 }, (_, index) => index + 1);
+const findMaterials = (course, week) => materials.filter(item => item.course === course && item.week === week);
+const findTasks = (course, week) => tasks.filter(item => item.course === course && item.week === week);
+let selectedWeek = currentWeek;
+let selectedTask = 0;
+let selectedFile = null;
+let visiblePage = "";
+
+function weekRange(week) {
+  const monday = new Date(Date.UTC(2026, 7, 24 + (week - 1) * 7, 12));
+  const sunday = new Date(Date.UTC(2026, 7, 30 + (week - 1) * 7, 12));
+  const start = monday.getUTCMonth() === sunday.getUTCMonth() ? monday.getUTCDate() : shortDate(monday);
+  return start + "–" + shortDate(sunday);
+}
+
+function weekButton(week, mobile = false) {
+  const label = mobile ? pad(week) + (week === currentWeek ? " · Hoy" : "") : pad(week);
+  const current = week === currentWeek ? ' aria-current="date"' : "";
+  return '<button type="button" class="map-week" style="--col:' + (week + 1) +
+    '" data-week="' + week + '" aria-label="Semana ' + week + ', ' + weekRange(week) +
+    '" aria-pressed="false"' + current + '>' + label + '</button>';
+}
+
+function station(course, index, week) {
+  const resources = findMaterials(index, week).length;
+  const deliveries = findTasks(index, week).length;
+  if (!resources && !deliveries) return "";
+  const label = [resources && (resources === 1 ? "1 material" : resources + " materiales"),
+    deliveries && (deliveries === 1 ? "1 entrega" : deliveries + " entregas")].filter(Boolean).join(" y ");
+  return '<button type="button" class="station" style="--route:' + course.color + ';--row:' + (index + 2) +
+    ';--col:' + (week + 1) + '" data-week="' + week + '" aria-pressed="false" aria-label="' + course.name +
+    ', semana ' + week + ', ' + label + '">' +
+    (resources ? '<i class="dot" aria-hidden="true"></i>' : "") +
+    (deliveries ? '<i class="diamond" aria-hidden="true"></i>' : "") + '</button>';
+}
+
+function courseLabel(course, index) {
+  return index === 0 ? '<a href="#curso">' + course.name + '</a>' : course.name;
+}
+
+function renderMaps() {
+  const rows = courses.map((course, index) => {
+    const style = ' style="--route:' + course.color + ';--row:' + (index + 2) + '"';
+    return '<div class="map-line' + (index === 4 ? ' empty' : '') + '"' + style + ' aria-hidden="true"></div>' +
+      '<div class="map-label"' + style + '><i class="route-swatch" aria-hidden="true"></i>' +
+      courseLabel(course, index) + '<span class="track-tag">' + course.tracks + '</span></div>';
+  }).join("");
+  const desktopStations = weekNumbers.map(week =>
+    courses.map((course, index) => station(course, index, week)).join("")
+  ).join("");
+  byId("desktop-map").innerHTML = '<div class="map-key eyebrow">Cursos / semanas</div>' +
+    '<div id="map-selection" class="selection" aria-hidden="true"></div>' +
+    weekNumbers.map(week => weekButton(week)).join("") + rows + desktopStations;
+
+  const legend = courses.map((course, index) => '<li style="--route:' + course.color +
+    '"><i class="route-swatch" aria-hidden="true"></i>' + courseLabel(course, index) + '</li>').join("");
+  const mobileRows = weekNumbers.map(week => {
+    const tracks = courses.map((course, index) => '<div class="vertical-track' + (index === 4 ? ' empty' : '') +
+      '" style="--route:' + course.color + '">' + station(course, index, week) + '</div>').join("");
+    return '<div class="v-row" data-map-row="' + week + '">' + weekButton(week, true) + tracks + '</div>';
+  }).join("");
+  byId("mobile-map").innerHTML = '<ul class="mobile-legend" aria-label="Líneas por color">' +
+    legend + '</ul>' + mobileRows;
+}
+
+function resourceRow(item) {
+  return '<li class="resource"><div class="resource-main"><span class="file-type">' + item.type +
+    '</span><div class="resource-copy"><span class="resource-title">' + item.name +
+    '</span><span class="resource-meta">' + item.size + ' · <time datetime="' + item.date + '">' +
+    shortDate(parseDate(item.date)) + '</time> · ' + (item.track === "T" ? "Teoría" : "Práctica") +
+    (item.date === today ? ' · <span class="today">Subido hoy</span>' : '') +
+    '</span></div></div><button type="button" class="button" data-download="' + item.id +
+    '" aria-label="Descargar ' + item.name + '">Descargar</button></li>';
+}
+
+function taskRow(task) {
+  const id = tasks.indexOf(task);
+  return '<li class="resource"><div class="resource-main"><span class="file-type assignment">Tarea</span>' +
+    '<div class="resource-copy"><span class="resource-title">' + task.name +
+    '</span><span class="resource-meta">' + (task.submitted ? "Ya entregado" : task.short) +
+    '</span></div></div><a class="button" href="#tarea" data-task="' + id +
+    '" aria-label="Ver tarea: ' + task.name + '">Ver tarea</a></li>';
+}
+
+function renderWeek() {
+  byId("selected-label").textContent = pad(selectedWeek);
+  byId("map-selection").style.setProperty("--col", selectedWeek + 1);
+  document.querySelectorAll("[data-week]").forEach(button => {
+    button.setAttribute("aria-pressed", Number(button.dataset.week) === selectedWeek);
+  });
+  document.querySelectorAll("[data-map-row]").forEach(row => {
+    row.classList.toggle("selected", Number(row.dataset.mapRow) === selectedWeek);
+  });
+  byId("week-title").textContent = "Semana " + selectedWeek;
+  byId("week-dates").textContent = weekRange(selectedWeek);
+  byId("previous-week").disabled = selectedWeek === 1;
+  byId("next-week").disabled = selectedWeek === 16;
+  const groups = courses.map((course, index) => {
+    const items = findMaterials(index, selectedWeek).map(resourceRow).join("") +
+      findTasks(index, selectedWeek).map(taskRow).join("");
+    if (!items) return "";
+    return '<section class="course-group" style="--route:' + course.color +
+      '"><h3><i class="route-swatch" aria-hidden="true"></i>' + courseLabel(course, index) +
+      '</h3><ul>' + items + '</ul></section>';
+  }).join("");
+  byId("week-content").innerHTML = groups || '<p class="empty-copy">No hay materiales ni entregas para esta semana.</p>';
+}
+
+function renderDeadlines() {
+  byId("deadlines").innerHTML = tasks.map((task, index) => {
+    const course = courses[task.course];
+    const due = task.submitted ? "Ya entregado" : task.short;
+    return '<li class="due-item" style="--route:' + course.color +
+      '"><div class="due-copy"><a href="#tarea" data-task="' + index + '">' + task.name +
+      '</a><small>' + course.name + '</small></div><span class="due-time' +
+      (index === 0 && !task.submitted ? ' urgent' : '') + '">' + due + '</span></li>';
+  }).join("");
+}
+
+const openWeeks = new Set(weekNumbers.filter(week => week <= currentWeek));
+
+function renderCourse() {
+  const query = normalized(byId("search").value.trim());
+  const type = byId("type").value;
+  const filtered = Boolean(query || type);
+  const visible = materials.filter(item => item.course === 0 &&
+    (!type || item.type === type) && normalized(item.name).includes(query));
+  byId("filter-count").textContent = visible.length + (visible.length === 1 ? " material" : " materiales");
+  byId("course-timeline").innerHTML = weekNumbers.map(week => {
+    const items = visible.filter(item => item.week === week).map(resourceRow).join("");
+    if (filtered && !items) return "";
+    const deliveries = filtered ? "" : findTasks(0, week).map(taskRow).join("");
+    return '<details class="panel course-week' + (week === currentWeek ? ' current' : '') + '" data-course-week="' +
+      week + '"' + (filtered || openWeeks.has(week) ? ' open' : '') +
+      '><summary><span class="week-index">' + pad(week) + '</span><strong>Semana ' + week +
+      '</strong><span class="date-range">' + weekRange(week) + '</span></summary>' +
+      (items || deliveries ? '<ul class="resources">' + items + deliveries + '</ul>' :
+        '<p class="empty-copy">Aún no hay materiales ni entregas.</p>') + '</details>';
+  }).join("") || '<p class="empty-copy">No se encontraron materiales. Prueba con otro nombre o tipo.</p>';
+}
+
+function renderTask() {
+  const task = tasks[selectedTask];
+  const course = courses[task.course];
+  const date = parseDate(task.date);
+  const back = byId("task-back");
+  back.href = task.course === 0 ? "#curso" : "#inicio";
+  back.textContent = "← " + (task.course === 0 ? course.name : "Mapa del ciclo");
+  byId("task-course").textContent = course.name + " · Semana " + task.week;
+  byId("task-title").textContent = task.name;
+  byId("instructions").innerHTML = task.instructions.map(paragraph => '<p>' + paragraph + '</p>').join("");
+  byId("task-deadline").innerHTML = '<time datetime="' + task.date + 'T' + task.time + '">' +
+    days[date.getUTCDay()] + " " + shortDate(date) + " " + date.getUTCFullYear() + ", " + task.time + "</time>";
+  byId("task-state").textContent = task.submitted ? "Entregado" : "Pendiente";
+  byId("submission").hidden = Boolean(task.submitted);
+  byId("file").value = "";
+  byId("submit-file").disabled = true;
+  byId("upload-status").textContent = task.filename ? "Entrega simulada: " + task.filename : "";
+  selectedFile = null;
+}
+
+function route() {
+  const requested = location.hash.slice(1);
+  if (requested === "contenido") return;
+  const page = ["inicio", "curso", "tarea"].includes(requested) ? requested : "inicio";
+  ["inicio", "curso", "tarea"].forEach(id => byId(id).hidden = id !== page);
+  document.querySelectorAll("[data-nav]").forEach(link => {
+    if (link.dataset.nav === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (page === "tarea") renderTask();
+  if (page !== visiblePage && visiblePage) {
+    window.scrollTo(0, 0);
+    byId("contenido").focus({ preventScroll:true });
+  }
+  visiblePage = page;
+}
+
+function downloadSample(item) {
+  const content = [item.name, courses[item.course].name, "Semana " + item.week,
+    item.track === "T" ? "Teoría" : "Práctica", item.type + " · " + item.size,
+    "Subido el " + item.date, "", "Ficha de un material ficticio de la maqueta."].join("\n");
+  const url = URL.createObjectURL(new Blob([content], { type:"text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = item.name + " - ficha de muestra.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  byId("download-status").textContent = "Se descargó una ficha de muestra de «" + item.name + "».";
+}
+
+document.addEventListener("click", event => {
+  const control = event.target.closest("[data-week], [data-task], [data-download]");
+  if (!control) return;
+  if ("week" in control.dataset) {
+    selectedWeek = Number(control.dataset.week);
+    renderWeek();
+    if (control.closest("#mobile-map")) byId("week-title").focus();
+  } else if ("task" in control.dataset) {
+    const taskIndex = Number(control.dataset.task);
+    if (location.hash === "#tarea" && taskIndex !== selectedTask) {
+      selectedTask = taskIndex;
+      renderTask();
+    } else {
+      selectedTask = taskIndex;
+    }
+  } else {
+    downloadSample(materials[Number(control.dataset.download)]);
+  }
+});
+
+document.querySelector(".skip").addEventListener("click", event => {
+  event.preventDefault();
+  byId("contenido").focus();
+});
+byId("back-to-map").addEventListener("click", () => {
+  byId("mobile-map").querySelector(".map-week[aria-pressed=true]").focus();
+});
+byId("previous-week").addEventListener("click", () => { selectedWeek--; renderWeek(); });
+byId("next-week").addEventListener("click", () => { selectedWeek++; renderWeek(); });
+byId("search").addEventListener("input", renderCourse);
+byId("type").addEventListener("change", renderCourse);
+byId("course-timeline").addEventListener("toggle", event => {
+  if (byId("search").value.trim() || byId("type").value || !event.target.isConnected) return;
+  const week = Number(event.target.dataset.courseWeek);
+  if (event.target.open) openWeeks.add(week);
+  else openWeeks.delete(week);
+}, true);
+
+function stageFile(file) {
+  selectedFile = file || null;
+  byId("submit-file").disabled = !selectedFile;
+  byId("upload-status").textContent = selectedFile ? "Archivo seleccionado: " + selectedFile.name : "";
+}
+byId("file").addEventListener("change", event => stageFile(event.target.files[0]));
+const submission = byId("submission");
+submission.addEventListener("dragover", event => {
+  event.preventDefault();
+  submission.classList.add("dragging");
+});
+submission.addEventListener("dragleave", event => {
+  if (!submission.contains(event.relatedTarget)) submission.classList.remove("dragging");
+});
+submission.addEventListener("drop", event => {
+  event.preventDefault();
+  submission.classList.remove("dragging");
+  byId("file").value = "";
+  stageFile(event.dataTransfer.files[0]);
+});
+submission.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!selectedFile) return;
+  const task = tasks[selectedTask];
+  task.submitted = true;
+  task.filename = selectedFile.name;
+  renderTask();
+  renderWeek();
+  renderDeadlines();
+  renderCourse();
+  byId("upload-status").setAttribute("tabindex", "-1");
+  byId("upload-status").focus();
+});
+
+const types = [...new Set(materials.filter(item => item.course === 0).map(item => item.type))];
+types.sort((a, b) => a.localeCompare(b, "es")).forEach(type => byId("type").add(new Option(type, type)));
+renderMaps();
+renderWeek();
+renderDeadlines();
+renderCourse();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

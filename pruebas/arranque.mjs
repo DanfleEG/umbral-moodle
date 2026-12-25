@@ -1,0 +1,102 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export default async ({ prueba, igual, pestana, srv, CHROME_FALSO, ORDEN, existe, RAIZ }) => {
+  const guiones = [];
+  for (const f of ORDEN) if (await existe('extension/' + f)) guiones.push([f, await readFile(join(RAIZ, 'extension', f), 'utf8')]);
+  // Los guiones entran como lo haría Chrome en document_start; «extra» se cuela justo antes de arranque.js.
+  async function abrir(ruta, extra = '') {
+    const p = await pestana();
+    const cuerpo = guiones.map(([f, c]) => (f === 'nucleo/arranque.js' ? extra + ';\n' : '') + c).join('\n;');
+    await p.antes(`if (location.origin === '${srv.url}') { ${CHROME_FALSO}
+      const ya = () => { ${cuerpo} };
+      document.documentElement ? ya() : new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); ya(); } }).observe(document, { childList: true }); }`);
+    await p.ir(srv.url + ruta);
+    p.visible = (s) => p.evaluar(`(e => !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0)(document.querySelector('${s}'))`);
+    p.hasta = async (expresion, ms = 6000) => { for (const fin = Date.now() + ms; Date.now() < fin;) { try { if (await p.evaluar(expresion)) return; } catch { /* la página está cambiando */ } await new Promise((r) => setTimeout(r, 50)); } throw new Error('no llegó a cumplirse: ' + expresion); };
+    return p;
+  }
+  const R = `document.querySelector('umbral-app').shadowRoot`;
+  const listo = `document.querySelector('umbral-app')?.shadowRoot.querySelector('.hero h1') && Umbral.listo !== false`;
+
+  prueba('rutas', async () => {
+    const p = await abrir('/login/index.php');
+    const ruta = (r) => p.evaluar(`Umbral.ruta(${JSON.stringify(r)})`);
+    igual(await ruta('/'), { nombre: 'inicio' }); igual(await ruta('/my/'), { nombre: 'inicio' });
+    igual(await ruta('/course/view.php?id=5'), { nombre: 'curso', id: 5 });
+    igual(await ruta('/mod/assign/view.php?id=9'), { nombre: 'tarea', id: 9 });
+    igual(await ruta('/mod/assign/view.php?id=9&action=editsubmission'), null);
+    igual(await ruta('/course/view.php?id=5&edit=on'), null);
+    igual(await ruta('/mod/quiz/view.php?id=9'), null); igual(await ruta('/login/index.php'), null);
+    igual(await ruta('https://ejemplo.org/my/'), null);
+    igual(await p.visible('#region-main'), true);
+    await p.cerrar();
+  });
+  prueba('tapa el original y lo devuelve con el botón', async () => {
+    const p = await abrir('/course/view.php?id=1'); await p.hasta(listo);
+    igual(await p.visible('umbral-app'), true); igual(await p.visible('#region-main'), false);
+    await p.evaluar('Umbral.original()');
+    igual(await p.visible('#region-main'), true); igual(await p.visible('umbral-app'), false);
+    await p.evaluar(`document.querySelector('umbral-volver').shadowRoot.querySelector('button').click()`);
+    await p.hasta(listo); igual(await p.visible('#region-main'), false); igual(p.errores, []);
+    await p.cerrar();
+  });
+  prueba('si la lectura falla, queda el original', async () => {
+    const p = await abrir('/my/', `Umbral.leer.cursos = () => { throw new Error('rota a propósito'); }`);
+    await p.hasta(`!document.documentElement.classList.contains('umbral')`); igual(await p.visible('#region-main'), true);
+    await p.cerrar();
+  });
+  prueba('si no responde, queda el original a los 4 s', async () => {
+    const p = await abrir('/course/view.php?id=1', `Umbral.datos.curso = () => new Promise(() => {})`);
+    await new Promise((r) => setTimeout(r, 4500)); igual(await p.visible('#region-main'), true);
+    await p.cerrar();
+  });
+  prueba('no toca páginas ajenas', async () => {
+    const p = await abrir('/mod/quiz/attempt.php?attempt=9'); await new Promise((r) => setTimeout(r, 200));
+    igual(await p.evaluar(`!!document.querySelector('umbral-app')`), false); igual(await p.visible('#region-main'), true);
+    await p.cerrar();
+  });
+  prueba('las demás páginas van con marco: contenido original, sin lo que lo rodea', async () => {
+    const p = await abrir('/mod/forum/view.php?id=4'); await p.hasta(listo);
+    igual(await p.evaluar(`${R}.querySelector('.hero h1').textContent`), 'Avisos');
+    igual(await p.evaluar(`${R}.querySelector('.hero .back').pathname`), '/course/view.php');
+    igual(await p.visible('#region-main .forumheaderlist'), true); igual(await p.visible('#page-header'), false); igual(await p.visible('#page-footer'), false);
+    igual(await p.evaluar(`document.documentElement.classList.contains('umbral-espera')`), false);
+    await p.evaluar(`location.hash = 'tema'`); await new Promise((r) => setTimeout(r, 200)); igual(await p.visible('#region-main'), true);
+    await p.evaluar('Umbral.original()'); igual(await p.visible('#page-header'), true); igual(await p.visible('umbral-app'), false);
+    await p.evaluar(`document.querySelector('umbral-volver').shadowRoot.querySelector('button').click()`);
+    await p.hasta(`document.documentElement.classList.contains('umbral-marco')`); igual(await p.visible('#page-header'), false); igual(await p.visible('umbral-app'), true);
+    await p.evaluar(`${R}.querySelector('.hero .back').click()`); await p.hasta(`location.pathname === '/course/view.php' && !!${R}.querySelector('.archivo')`);
+    igual(p.errores, []); await p.cerrar();
+  });
+  prueba('el formulario de entrega sigue siendo el de Moodle', async () => {
+    const p = await abrir('/mod/assign/view.php?id=9&action=editsubmission'); await p.hasta(listo);
+    igual(await p.evaluar(`(() => { const f = document.querySelector('#mform1'); f.nota.value = 'hola'; return [f.isConnected, f.method, new FormData(f).get('nota'), f.submitbutton.getClientRects().length]; })()`), [true, 'post', 'hola', 1]);
+    igual(p.errores, []); await p.cerrar();
+  });
+  prueba('de inicio a curso y a tarea: mismo reproductor, un lienzo, y atrás funciona', async () => {
+    const p = await abrir('/my/'); await p.hasta(listo, 8000);
+    await p.evaluar(`(window.marco = ${R}.querySelector('.rep iframe'), 0)`);
+    const lienzos = () => p.evaluar(`${R}.querySelectorAll('canvas.motos').length`);
+    igual(await lienzos(), 1);
+    await p.evaluar(`${R}.querySelector('a[href*="/course/view.php?id="]').click()`);
+    await p.hasta(`location.pathname === '/course/view.php' && !!${R}.querySelector('.archivo')`);
+    igual(await lienzos(), 1);
+    await p.evaluar(`Umbral.ir('/mod/assign/view.php?id=9')`); await p.hasta(`!!${R}.querySelector('.tarea .entregar')`);
+    igual(await p.evaluar(`window.marco === ${R}.querySelector('.rep iframe') && window.marco.isConnected`), true);
+    await p.evaluar(`Umbral.cambiarTema('ciudad')`); igual(await lienzos(), 0);
+    await p.evaluar('history.back()'); await p.hasta(`!!${R}.querySelector('.archivo')`);
+    igual(p.errores, []); await p.cerrar();
+  });
+  prueba('Ctrl + clic no se intercepta', async () => {
+    const p = await abrir('/my/'); await p.hasta(listo, 8000);
+    igual(await p.evaluar(`(() => { const a = ${R}.querySelector('a[href*="/course/view.php"]'), e = new MouseEvent('click', { bubbles: true, composed: true, cancelable: true, ctrlKey: true });
+      let frenado; addEventListener('click', (x) => { frenado = x.defaultPrevented; x.preventDefault(); }, { once: true }); a.dispatchEvent(e); return frenado; })()`), false);
+    await p.cerrar();
+  });
+  prueba('sesión caducada: va a la página de ingreso', async () => {
+    const p = await abrir('/my/'); await p.hasta(listo, 8000);
+    srv.caducar(); await p.evaluar(`(Umbral.ir('/course/view.php?id=3'), 0)`); await p.hasta(`location.pathname === '/login/index.php'`);
+    await p.cerrar();
+  });
+};

@@ -1,0 +1,120 @@
+:host([data-tema="tron"]) {
+  --night:#020709; --glass:#0a181b; --light:#fff; --ice:#a5f6f3; --blue:#35d6e0;
+  --orange:#ffb066; --ember:#ff6a00; --text:#f1f9f7; --muted:#bfd5d4; --line:#2e5054; --edge:#618789;
+  --black-glass:linear-gradient(153deg,#183235 0%,#081316 32%,#03080a 64%,#0d2226 100%);
+  --warm-glass:linear-gradient(144deg,#351b11,#170d09 37%,#080708 72%,#28150e);
+  --available-radius:24px;
+  --demand-cut:polygon(15px 0,calc(100% - 14px) 0,100% 14px,100% 42%,calc(100% - 9px) 50%,100% 58%,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px);
+}
+:host([data-tema="tron"]) .barra {
+  background:linear-gradient(#0a1a1d,#020607); box-shadow:0 10px 26px #000c;
+}
+:host([data-tema="tron"]) .barra::after {
+  content:""; position:absolute; inset:auto 0 0; height:3px;
+  background:linear-gradient(90deg,#fff 0 24%,transparent 24% 25%,#2f7f80 25% 76%,transparent 76% 77%,var(--orange) 77% 94%,transparent 94% 95%,var(--orange) 95%);
+}
+:host([data-tema="tron"]) .marca-icono { filter:drop-shadow(0 0 4px #40dbd5a0); }
+:host([data-tema="tron"]) :is(.navegacion a, .preferencias button, .tema) { border-radius:99px; }
+:host([data-tema="tron"]) :is(.navegacion a, .original):hover { background:#1d4c4f; }
+:host([data-tema="tron"]) .navegacion [aria-current] {
+  background:#fff; color:#020709; box-shadow:0 0 18px #5fe3dc80;
+}
+:host([data-tema="tron"]) .cielo { background:#031114; }
+:host([data-tema="tron"]) .cielo::before {
+  background:linear-gradient(90deg,#010607e0 0,#010607a8 34%,transparent 58%),linear-gradient(#010607d0,transparent 90px);
+}
+:host([data-tema="tron"]) .cielo .motos {
+  position:absolute; inset:0; width:100%; height:100%; z-index:-2; pointer-events:none;
+}
+:host([data-tema="tron"]) .portada .headline { color:#fff; }
+:host([data-tema="tron"]) .flag {
+  color:#fff; background:#13282a; border-radius:99px; box-shadow:inset 5px 0 #fff;
+}
+:host([data-tema="tron"]) .flag::before { border-radius:50%; }
+:host([data-tema="tron"]) .flag.pendiente {
+  color:var(--orange); background:#27120a; border-radius:0; box-shadow:inset 5px 0 var(--ember);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);
+}
+:host([data-tema="tron"]) .flag.pendiente::before { border-radius:0; transform:rotate(45deg); }
+:host([data-tema="tron"]) .count :is(strong, .icon) { color:var(--orange); }
+:host([data-tema="tron"]) .count .mono { color:#f0d1b9; }
+:host([data-tema="tron"]) .count div:last-child { border-left:2px solid #b96433; }
+:host([data-tema="tron"]) .tear { background:#1f5155; }
+:host([data-tema="tron"]) .tear::after {
+  content:""; position:absolute; top:-3px; left:55%; width:35%; height:6px; border-radius:8px;
+  background:linear-gradient(90deg,#fff 0 69%,transparent 69% 74%,#fff 74% 98%,transparent 98%);
+}
+:host([data-tema="tron"]) .btn { --rim:#b3dcda; --fill:var(--black-glass); }
+:host([data-tema="tron"]) .btn::before,
+:host([data-tema="tron"]) .btn::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:99px; background:var(--rim);
+}
+:host([data-tema="tron"]) .btn::after { inset:2px; background:var(--fill); }
+:host([data-tema="tron"]) .btn:hover { --fill:linear-gradient(120deg,#295455,#10282b); }
+:host([data-tema="tron"]) .btn.primary { --rim:var(--ember); --fill:var(--warm-glass); }
+:host([data-tema="tron"]) .btn.primary:hover { --fill:#49240f; }
+:host([data-tema="tron"]) .btn.primary::before,
+:host([data-tema="tron"]) .btn.primary::after {
+  border-radius:0; clip-path:polygon(11px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%,0 11px);
+}
+:host([data-tema="tron"]) .btn.primary::after { inset:3px 3px 3px 6px; }
+:host([data-tema="tron"]) :is(.btn.primary .icon, .assignment.exige .mono, .assignment.exige .icon, .ribbon.exige .icon, .status.exige .icon) { color:var(--orange); }
+:host([data-tema="tron"]) .title::before {
+  border-radius:50%; background:radial-gradient(circle,#fff 0 14%,transparent 16% 40%,#fff 42% 62%,transparent 64%);
+}
+:host([data-tema="tron"]) .entregas .title::before {
+  border-radius:0; background:var(--orange); clip-path:polygon(0 0,50% 53%,100% 0,100% 34%,50% 100%,0 34%);
+}
+:host([data-tema="tron"]) :is(.upload, .tasks, .status.dispone) {
+  background:var(--black-glass); border-radius:var(--available-radius);
+  box-shadow:inset 0 0 0 1px #85c3bf44,0 10px 28px #0009;
+}
+:host([data-tema="tron"]) :is(.upload, .tasks, .status.dispone)::before {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:
+    linear-gradient(90deg,#fff 0 73%,transparent 73% 84%,#fff 84%) 22px 0 / min(35%,144px) 5px no-repeat,
+    linear-gradient(90deg,transparent 0 16%,#fff 16% 100%) calc(100% - 21px) 100% / 26% 3px no-repeat;
+}
+:host([data-tema="tron"]) :is(.meta, .download, .search, .course-link .icon) { color:var(--ice); }
+:host([data-tema="tron"]) .meta b { color:var(--muted); }
+:host([data-tema="tron"]) :is(.download, .pager button, .search, .tools select) { border-radius:99px; }
+:host([data-tema="tron"]) .pager button { background:#102326; }
+:host([data-tema="tron"]) :is(.pager button:not(:disabled), .download):hover { background:#204b4d; }
+:host([data-tema="tron"]) .zona-cursos { background:radial-gradient(ellipse at 86% 0%,#0b3136,transparent 58%),#030b0e; border-top:1px solid var(--line); }
+:host([data-tema="tron"]) :is(.headings, .week) { background:linear-gradient(90deg,#204348,#081a1e); color:#fff; }
+:host([data-tema="tron"]) .headings { border-top:4px solid #fff; border-radius:14px 14px 0 0; }
+:host([data-tema="tron"]) :is(.course, .archivo, summary):hover { background:#133033; }
+:host([data-tema="tron"]) .assignment.exige {
+  margin-block:6px; padding:11px 12px 11px 15px; background:var(--warm-glass);
+  box-shadow:inset 5px 0 var(--ember);
+  clip-path:polygon(0 0,100% 0,100% 41%,calc(100% - 7px) 50%,100% 59%,100% 100%,0 100%);
+}
+:host([data-tema="tron"]) .assignment.vencida { box-shadow:inset 5px 0 #bd886e; }
+:host([data-tema="tron"]) .assignment:hover { background:#432416; }
+:host([data-tema="tron"]) .assignment:focus-visible { box-shadow:inset 0 0 0 3px #fff,inset 8px 0 var(--ember); }
+:host([data-tema="tron"]) .tag { background:#0b2528; border-left:5px solid #fff; border-radius:6px 15px 15px 6px; }
+:host([data-tema="tron"]) .tag.exige {
+  color:var(--orange); background:#271409; border-color:var(--ember); border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%);
+}
+:host([data-tema="tron"]) .pestanas [aria-current] { --rim:#fff; --fill:#fff; color:#021011; }
+:host([data-tema="tron"]) :is(.ribbon.exige, .status.exige)::before {
+  content:""; position:absolute; inset:0; z-index:-1; clip-path:var(--demand-cut); pointer-events:none;
+  background:linear-gradient(90deg,var(--ember) 0 40%,transparent 40% 57%,var(--ember) 57%) 0 0 / 100% 5px no-repeat,
+    linear-gradient(var(--ember),var(--ember)) 0 0 / 5px 100% no-repeat,
+    var(--warm-glass);
+}
+:host([data-tema="tron"]) .ribbon.exige:hover { background:#512e1a; clip-path:var(--demand-cut); }
+:host([data-tema="tron"]) .trail-outline {
+  display:block; position:absolute; z-index:4; inset:0; width:100%; height:100%; pointer-events:none;
+  overflow:visible; opacity:0; transition:opacity .5s ease;
+}
+:host([data-tema="tron"]) .trail-outline.lit { opacity:1; transition-duration:.12s; }
+:host([data-tema="tron"]) .trail-outline path { fill:none; stroke-width:3; stroke-linejoin:miter; }
+:host([data-tema="tron"]) .trail-outline .head { stroke-width:4.5; }
+@media (max-width:740px) {
+  :host([data-tema="tron"]) .cielo::before { background:linear-gradient(#010607d8 0,#01060799 50%,transparent 68%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  :host([data-tema="tron"]) .trail-outline { transition:none; }
+}

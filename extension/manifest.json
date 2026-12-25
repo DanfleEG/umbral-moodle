@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Umbral",
+  "version": "0.1.0",
+  "description": "Otra cara para el aula virtual de la UNALM: entregas, materiales y tareas a la vista. Proyecto estudiantil no oficial.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage"],
+  "icons": { "16": "iconos/16.png", "48": "iconos/48.png", "128": "iconos/128.png" },
+  "content_scripts": [{
+    "matches": ["https://aula.lamolina.edu.pe/*"],
+    "run_at": "document_start",
+    "js": ["nucleo/leer.js", "nucleo/datos.js", "vista/iconos.js", "vista/estelas.js", "vista/motos.js", "vista/musica.js", "vista/pantallas.js", "nucleo/arranque.js"]
+  }],
+  "web_accessible_resources": [{ "resources": ["temas/*", "fuentes/*"], "matches": ["https://aula.lamolina.edu.pe/*"] }]
+}

@@ -1,0 +1,114 @@
+{
+ "events": [
+  {
+   "id": 3,
+   "name": "Tarea 5 está en fecha de entrega",
+   "description": "",
+   "descriptionformat": 1,
+   "groupid": null,
+   "userid": 7,
+   "modulename": "assign",
+   "instance": 3,
+   "eventtype": "due",
+   "timestart": 1760816000,
+   "timesort": 1760816000,
+   "timeduration": 0,
+   "visible": 1,
+   "timemodified": 1766000000,
+   "url": "https://aula.lamolina.edu.pe/mod/assign/view.php?id=120",
+   "icon": {
+    "key": "icon",
+    "component": "assign",
+    "alttext": "Evento de actividad"
+   },
+   "action": {
+    "name": "Agregar entrega",
+    "url": "https://aula.lamolina.edu.pe/mod/assign/view.php?id=120&action=editsubmission",
+    "itemcount": 1,
+    "actionable": false,
+    "showitemcount": false
+   },
+   "course": {
+    "id": 1,
+    "fullname": "Estadística de Ejemplo",
+    "shortname": "XX1234-T-0101",
+    "fullnamedisplay": "Estadística de Ejemplo",
+    "viewurl": "https://aula.lamolina.edu.pe/course/view.php?id=1"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Tarea 2 está en fecha de entrega",
+   "description": "",
+   "descriptionformat": 1,
+   "groupid": null,
+   "userid": 7,
+   "modulename": "assign",
+   "instance": 2,
+   "eventtype": "due",
+   "timestart": 1765308800,
+   "timesort": 1765308800,
+   "timeduration": 0,
+   "visible": 1,
+   "timemodified": 1766000000,
+   "url": "https://aula.lamolina.edu.pe/mod/assign/view.php?id=10",
+   "icon": {
+    "key": "icon",
+    "component": "assign",
+    "alttext": "Evento de actividad"
+   },
+   "action": {
+    "name": "Agregar entrega",
+    "url": "https://aula.lamolina.edu.pe/mod/assign/view.php?id=10&action=editsubmission",
+    "itemcount": 1,
+    "actionable": false,
+    "showitemcount": false
+   },
+   "course": {
+    "id": 1,
+    "fullname": "Estadística de Ejemplo",
+    "shortname": "XX1234-T-0101",
+    "fullnamedisplay": "Estadística de Ejemplo",
+    "viewurl": "https://aula.lamolina.edu.pe/course/view.php?id=1"
+   }
+  },
+  {
+   "id": 1,
+   "name": "Tarea 1 está en fecha de entrega",
+   "description": "",
+   "descriptionformat": 1,
+   "groupid": null,
+   "userid": 7,
+   "modulename": "assign",
+   "instance": 1,
+   "eventtype": "due",
+   "timestart": 1766345600,
+   "timesort": 1766345600,
+   "timeduration": 0,
+   "visible": 1,
+   "timemodified": 1766000000,
+   "url": "https://aula.lamolina.edu.pe/mod/assign/view.php?id=9",
+   "icon": {
+    "key": "icon",
+    "component": "assign",
+    "alttext": "Evento de actividad"
+   },
+   "action": {
+    "name": "Agregar entrega",
+    "url": "https://aula.lamolina.edu.pe/mod/assign/view.php?id=9&action=editsubmission",
+    "itemcount": 1,
+    "actionable": true,
+    "showitemcount": false
+   },
+   "course": {
+    "id": 1,
+    "fullname": "Estadística de Ejemplo",
+    "shortname": "XX1234-T-0101",
+    "fullnamedisplay": "Estadística de Ejemplo",
+    "viewurl": "https://aula.lamolina.edu.pe/course/view.php?id=1"
+   }
+  }
+ ],
+ "firstid": 3,
+ "lastid": 1
+}

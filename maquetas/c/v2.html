@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciudad nocturna · Inicio</title>
+<style>
+@font-face{font-family:Chakra;src:url("../fuentes/chakra-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Chakra;src:url("../fuentes/chakra-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Chakra;src:url("../fuentes/chakra-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Orbitron;src:url("../fuentes/orbitron.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Oxanium;src:url("../fuentes/oxanium.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Rajdhani;src:url("../fuentes/rajdhani-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Rajdhani;src:url("../fuentes/rajdhani-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Rajdhani;src:url("../fuentes/rajdhani-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Share;src:url("../fuentes/sharetechmono.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--ink:#10091d;--violet:#1b0b3b;--night:#240f47;--green:#39ff14;--pink:#ff2e97;--cyan:#66fbfa;--yellow:#fff169;--white:#fcf4ff;--muted:#d8c3e5;--rule:#6b4c86;--mono:Share,ui-monospace,monospace;--headline:Rajdhani,system-ui,sans-serif;--cut:polygon(20px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 20px)}
+*{box-sizing:border-box}body{margin:0;background:var(--violet);color:var(--white);font:16px/1.5 Chakra,system-ui,sans-serif}a{color:inherit}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none}button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}h1,h2,h3,p,ul,dl,dd{margin:0}ul{list-style:none;padding:0}[hidden]{display:none!important}.shell{width:min(1280px,calc(100% - 112px));margin-inline:auto}.mono{font-family:var(--mono);letter-spacing:.045em}.muted{color:var(--muted)}.skip{position:fixed;z-index:8;top:8px;left:8px;background:var(--yellow);color:var(--ink);padding:9px;transform:translateY(-180%)}.skip:focus{transform:none}
+.top{position:relative;background:#130823;border-bottom:1px solid #b4489b;z-index:2}.top-inner{min-height:73px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);flex:none;font:800 19px/.94 Oxanium,system-ui,sans-serif;letter-spacing:.015em;text-transform:uppercase}.brand svg{width:34px;height:34px}.main-nav{display:flex;align-items:stretch;gap:3px;min-width:0}.main-nav a{font:700 17px/1 Chakra,sans-serif;padding:11px 20px;text-decoration:none;position:relative;isolation:isolate;white-space:nowrap}.main-nav a::before{position:absolute;content:"";inset:0;z-index:-1;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);background:#271242}.main-nav a[aria-current="page"]{color:var(--ink)}.main-nav a[aria-current="page"]::before{background:var(--green)}.main-nav a:hover:not([aria-current="page"]){color:var(--cyan)}.identity{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--muted)}.identity svg{width:18px;height:18px;color:var(--pink)}.identity .cycle{border-left:1px solid var(--rule);padding-left:10px;margin-left:4px;color:var(--cyan);font-size:14px}
+.city-hero{position:relative;isolation:isolate;min-height:615px;background:#210e44}.city-frame{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}.city-frame>svg{display:block;position:absolute;inset:-1.8%;width:103.6%;height:103.6%;transform:translate(var(--pan-x,0px),var(--pan-y,0px));transition:transform .55s ease-out}.city-hero::after,.sub-hero::after{position:absolute;content:"";inset:auto 0 -1px;height:17px;background:var(--green);clip-path:polygon(0 40%,9% 40%,10% 0,22% 0,23% 40%,63% 40%,64% 65%,77% 65%,78% 40%,91% 40%,92% 0,100% 0,100% 100%,0 100%);pointer-events:none}.hero-inner{min-height:615px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:26px 39px}.hero-date{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;font-size:14px;color:var(--cyan);background:#160929;border-left:3px solid var(--cyan);padding:5px 13px;margin:0 0 15px;text-transform:uppercase}.hero-date span+span{color:var(--white)}
+.billboard{position:relative;width:min(100%,565px);filter:drop-shadow(11px 13px 0 #0b071be8) drop-shadow(0 0 20px #39ff1433);color:#0d190c;isolation:isolate;background:var(--green);clip-path:polygon(25px 0,96% 0,100% 6%,100% 85%,97% 85%,97% 92%,91% 100%,0 100%,0 22px);padding:22px 30px 26px}.billboard::before{content:"";position:absolute;z-index:-1;inset:8px;border:1px solid #144b12;clip-path:var(--cut)}.billboard::after{content:"";position:absolute;right:28px;top:25px;width:75px;height:18px;background:repeating-linear-gradient(90deg,#111c11 0 2px,transparent 2px 5px,#111c11 5px 6px,transparent 6px 11px,#111c11 11px 15px,transparent 15px 18px);pointer-events:none}.billboard:focus-within{box-shadow:inset 0 0 0 6px #080a0e}.billboard .poster-label{font:16px/1.1 var(--mono);text-transform:uppercase;letter-spacing:.105em;margin-bottom:8px}.billboard h1{font:700 clamp(48px,6.55vw,95px)/.79 var(--headline);letter-spacing:-.055em;text-transform:uppercase;margin-block:10px 13px;overflow-wrap:anywhere}.billboard .course-caption{font-size:17px;font-weight:700}.clock-line{display:flex;gap:12px;align-items:center;margin-top:13px;border-block:1px solid #267821;padding:8px 0}.clock-line .mono{width:7ch;line-height:1.05;font-size:14px}.clock{font:800 clamp(25px,3.6vw,52px)/1 Orbitron,system-ui,sans-serif;letter-spacing:-.055em;white-space:nowrap}.due-line{font-size:15px;margin-top:6px}.hero-button,.action{position:relative;isolation:isolate;border:0;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:8px 15px}.hero-button{margin-top:12px;color:var(--green)}.hero-button::before,.action::before{content:"";z-index:-1;position:absolute;inset:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 8px);background:#111b10}.billboard a:focus-visible{outline-color:#191027}.hero-button:hover{color:var(--yellow)}.dash-band{height:13px;background:repeating-linear-gradient(120deg,#271248 0 4px,transparent 4px 10px);border-bottom:2px solid #4b246d;opacity:.85}
+.street-grid{padding-block:27px 48px;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:28px 38px;align-items:start}.street-sign{min-width:0;position:relative}.sign-title{position:relative;isolation:isolate;display:flex;gap:12px;align-items:center;padding:7px 20px 7px 13px;font:700 clamp(29px,3.6vw,52px)/.92 var(--headline);letter-spacing:-.03em;text-transform:uppercase;min-height:54px}.sign-title::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--sign-color,var(--cyan));clip-path:polygon(0 0,calc(100% - 26px) 0,100% 22px,100% 100%,9px 100%,9px 77%,0 77%)}.sign-title::after{content:"";width:31px;height:20px;margin-left:auto;flex:none;background:repeating-linear-gradient(135deg,currentColor 0 2px,transparent 2px 6px);opacity:.48}.sign-title{color:var(--ink)}.recent-list{border:1px solid #469491;border-top:0;padding:7px 13px;background:repeating-linear-gradient(0deg,#160b2b 0 3px,#190d30 3px 4px)}.course-index .sign-title{--sign-color:var(--pink)}.course-index .sign-title::before{clip-path:polygon(15px 0,100% 0,100% 80%,calc(100% - 20px) 100%,0 100%,0 15px)}.course-list{padding:3px 0 0 11px;border-left:4px double var(--pink);background:#220f3c}.course-row{border-bottom:1px solid #684778;padding:8px 9px 8px 0}.course-row:last-child{border:0}.course-row a{font-size:17px;font-weight:700;text-underline-offset:3px;text-decoration-color:var(--accent)}.course-row a:hover{color:var(--accent)}.course-line{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.track{font:14px var(--mono);color:var(--accent);white-space:nowrap}.course-meta{display:flex;flex-wrap:wrap;gap:0 13px;font-size:14px;color:var(--muted)}.deadline-sign{grid-column:1/-1;border:1px solid #94754e;border-top:5px solid var(--yellow);padding:11px 15px 0;background:#1e1031}.deadline-sign h2,.instruction h2,.upload h2{font:700 38px/.9 var(--headline);color:var(--yellow);letter-spacing:-.035em}.deadline-list{margin-top:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.deadline-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #685070}.deadline-row a{font-weight:700}.deadline-row small{display:block;color:var(--muted);font-size:14px}.deadline-date{font:15px var(--mono);text-align:right;color:var(--yellow)}.past{grid-column:1/-1;border-bottom:1px dashed var(--pink);border-top:1px dashed var(--pink);padding:12px 15px;background:#240d39}.past summary,.topic summary{cursor:pointer}.past summary{font-size:18px;font-weight:700}.past ul{padding:7px 0 0 21px;color:var(--muted)}
+.file-row{display:grid;grid-template-columns:39px minmax(0,1fr) auto;gap:11px;align-items:center;padding:9px 0;min-width:0}.file-row+.file-row{border-top:1px solid #563b6b}.file-art{display:grid;place-items:center;width:39px;height:41px;align-self:start;color:var(--file-color,var(--cyan));border:1px solid currentColor;background:#160c28;clip-path:polygon(0 0,78% 0,100% 20%,100% 100%,0 100%)}.file-art svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.file-copy{min-width:0;overflow-wrap:anywhere}.file-name{font-size:16px;line-height:1.3;font-weight:700;display:block}.file-meta{font:14px/1.3 var(--mono);color:var(--muted);margin-top:3px}.file-meta strong{color:var(--cyan);font-weight:400}.action{color:var(--cyan);border-block:1px solid #527982;padding:5px 10px;min-height:38px;font-size:16px;white-space:nowrap}.action::before{background:#292047}.action:hover{color:var(--yellow)}.action.primary{color:var(--ink);border:0}.primary::before{background:var(--green)}.primary:hover{color:var(--ink)}.primary:hover::before{background:var(--yellow)}
+.sub-hero{position:relative;isolation:isolate;min-height:282px;display:grid;align-items:end;overflow:hidden;background:var(--night)}.sub-hero::after{height:11px;background:var(--sign,var(--cyan))}.sub-hero .city-frame>svg{inset:-10% 0 -25% 23%;width:79%;height:135%;opacity:.8}.sub-hero .city-frame::after{position:absolute;content:"";inset:0;background:linear-gradient(90deg,#170a32 18%,#170a32e8 42%,#170a3200 87%),linear-gradient(0deg,#170a32 0%,transparent 62%)}.sub-heading{position:relative;padding-block:23px 23px}.sub-heading h1{font:700 clamp(51px,7.25vw,107px)/.83 var(--headline);letter-spacing:-.045em;text-transform:uppercase;max-width:13ch;overflow-wrap:anywhere;margin:10px 0 12px}.sub-heading .mono{color:var(--sign,var(--cyan));font-size:15px}.breadcrumb{display:inline-block;margin-bottom:7px;text-underline-offset:4px;color:var(--muted)}.breadcrumb:hover{color:var(--cyan)}.sub-hero.task{--sign:var(--pink)}.sub-heading h1:hover,.billboard h1:hover{animation:glitch .27s steps(3,end) 1}
+.course-content,.task-grid{padding-top:23px;padding-bottom:40px}.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,245px);gap:12px;padding:12px 16px;background:#301655;border:2px solid #6be3eb;border-left:7px double var(--cyan)}.field{display:grid;gap:3px;font-weight:700}.field input,.field select{width:100%;height:42px;border:1px solid #8b6aa5;background:#180b2e;border-radius:0;padding:5px 9px}.result-count{margin:8px 0 12px;font-size:14px;color:var(--muted)}.topic{border-bottom:2px solid #9164a8;background:#1d0d36;margin-bottom:13px}.topic summary{display:flex;align-items:center;gap:12px;padding:6px 12px;list-style:none;position:relative;isolation:isolate;color:var(--white);background:#351955;border-left:4px solid var(--cyan)}.topic summary::-webkit-details-marker{display:none}.topic summary::after{content:"+";margin-left:auto;color:var(--cyan);font:24px var(--mono)}.topic[open] summary::after{content:"−"}.topic-number{font:700 28px/1 var(--headline);color:var(--cyan)}.topic summary strong{font-size:18px}.topic-list{padding:0 14px}.course-empty{padding:16px;border-left:3px solid var(--pink);background:#2a1248}
+.task-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}.instruction{position:relative;background:#2a1443;border:2px solid #ae5696;border-left:10px double var(--pink);padding:18px 19px 22px}.instruction h2{color:#ff91c7;margin-bottom:12px}.instruction p{font-size:16px;max-width:64ch}.instruction p+p{margin-top:11px}.upload{padding:17px 16px;background:#201138;border:2px solid #508d8f;border-top:5px solid var(--cyan)}.upload h2{color:var(--cyan);margin-bottom:10px}.upload dl{display:grid;gap:9px;margin-bottom:14px}.upload dt{font:14px var(--mono);color:var(--muted)}.upload dd{font-weight:700}.drop-zone{display:grid;gap:8px;justify-items:start;padding:12px;border:1px dashed var(--cyan);background:#150b27;overflow-wrap:anywhere}.drop-zone input{max-width:100%;min-width:0}.drop-zone.dragging{background:#29434c;border-style:solid}.status{color:var(--cyan);overflow-wrap:anywhere;margin-top:8px}.toast{position:fixed;z-index:5;inset:auto 16px 16px auto;max-width:min(380px,calc(100% - 32px));padding:10px 14px;background:#19102d;border:1px solid var(--cyan);box-shadow:4px 4px #014e56}.toast:empty{display:none}
+@keyframes arrive{from{opacity:.55;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes glitch{0%,100%{text-shadow:none;transform:none}30%{text-shadow:3px 0 #eb238b,-3px 0 #52eeee;transform:translateX(2px)}68%{text-shadow:-2px 1px #eb238b,3px -1px #52eeee;transform:translateX(-1px)}}@keyframes drift{from{transform:translateX(-19px)}to{transform:translateX(30px)}}@keyframes rainfall{to{transform:translate(-46px,164px)}}.page.enter .entrance{animation:arrive .35s ease-out both}.page.shift h1{animation:glitch .29s steps(3,end) 1}.mist{animation:drift 23s ease-in-out infinite alternate}.rain{animation:rainfall 12s linear infinite}
+@media(max-width:1000px){.shell{width:calc(100% - 64px)}.identity .cycle{display:none}.city-hero,.hero-inner{min-height:578px}.city-frame>svg{width:107%;inset-inline:-3.5%}.billboard{width:min(100%,499px)}.billboard h1{font-size:clamp(48px,8vw,86px)}.street-grid{gap:22px}}
+@media(max-width:720px){.shell{width:calc(100% - 32px)}.top-inner{gap:8px;flex-wrap:wrap;padding-top:10px}.brand{font-size:16px;gap:7px}.brand svg{width:28px;height:28px}.identity{margin-left:auto}.main-nav{order:3;width:100%;margin:0 0 7px}.main-nav a{flex:1;text-align:center;padding:8px 6px}.city-hero,.hero-inner{min-height:0}.hero-inner{padding:167px 0 27px}.city-hero .city-frame>svg{inset:-25px auto auto;left:-73%;width:177%;height:420px;max-width:none}.city-hero .city-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1b0b3b 3%,#1b0b3b 24%,transparent 69%)}.hero-date{margin-bottom:9px;font-size:13px;padding:4px 7px;gap:1px 8px}.billboard{padding:16px 19px 19px;max-width:472px}.billboard::after{width:44px;height:13px;top:19px;right:19px}.billboard h1{font-size:clamp(48px,12vw,74px);margin-block:9px 9px;max-width:10ch}.billboard .poster-label{font-size:14px}.clock{font-size:clamp(25px,7.3vw,50px)}.clock-line{margin-top:8px}.hero-button{margin-top:8px}.street-grid,.task-grid{grid-template-columns:minmax(0,1fr)}.street-grid{padding-top:16px;gap:19px}.sign-title{min-height:44px}.recent-list{padding-inline:8px}.file-row{grid-template-columns:32px minmax(0,1fr) auto;gap:7px}.file-art{width:32px;height:36px}.file-art svg{width:22px;height:22px}.action{padding-inline:5px}.deadline-list{grid-template-columns:1fr}.deadline-row{gap:8px}.sub-hero{min-height:233px}.sub-hero .city-frame>svg{inset:-10% 0 -21% 5%;width:106%;height:131%}.sub-hero .city-frame::after{background:linear-gradient(90deg,#170a32e0,#170a3270),linear-gradient(0deg,#170a32 0%,transparent 85%)}.filters{grid-template-columns:minmax(0,1fr);gap:7px;padding:9px 11px}.topic-list{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.city-frame>svg{transform:none!important}}
+</style>
+</head>
+<body>
+<a href="#contenido" class="skip">Saltar al contenido</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="cielo" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#210946"/><stop offset=".51" stop-color="#70358e"/><stop offset=".77" stop-color="#ca559b"/><stop offset="1" stop-color="#fb9e91"/></linearGradient>
+  <linearGradient id="asfalto" x2="0" y2="1"><stop stop-color="#7c437e"/><stop offset=".38" stop-color="#251640"/><stop offset="1" stop-color="#110b25"/></linearGradient>
+  <radialGradient id="resplandor"><stop stop-color="#ffa597" stop-opacity=".69"/><stop offset="1" stop-color="#e559b2" stop-opacity="0"/></radialGradient>
+  <linearGradient id="charco" x2="0" y2="1"><stop stop-color="#67fcf4" stop-opacity=".06"/><stop offset=".65" stop-color="#67fcf4" stop-opacity=".42"/><stop offset="1" stop-color="#67fcf4" stop-opacity=".08"/></linearGradient>
+  <pattern id="cristales" width="16" height="24" patternUnits="userSpaceOnUse"><path d="M1 0v24M0 21h16" stroke="#151028" opacity=".65"/><path d="M4 4h8v11H4z" fill="#9a71b7" opacity=".21"/><path d="M5 5h5v1H5" fill="#ffabbd" opacity=".38"/></pattern>
+  <pattern id="rayado" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h7" stroke="#0d0725" opacity=".21"/></pattern>
+  <pattern id="lluvia" width="230" height="164" patternUnits="userSpaceOnUse" patternTransform="skewX(-15)"><path d="M17 8v26m66 15v19m79-60v38m46 22v11M54 117v13m80-22v36m56-18v22M11 104v19m92-25v8" stroke="#cbe4ff" stroke-width="1" opacity=".27"/></pattern>
+</defs>
+<symbol id="avenida" viewBox="0 0 1440 620">
+  <path fill="url(#cielo)" d="M0 0h1440v620H0z"/>
+  <ellipse cx="980" cy="318" rx="465" ry="265" fill="url(#resplandor)"/>
+  <circle cx="983" cy="133" r="85" fill="#ffa1bb" opacity=".86"/>
+  <path d="M903 107h160m-164 9h166m-166 55h162m-153 13h142m-126 12h110" stroke="#8d4691" stroke-width="3" opacity=".6"/>
+  <path d="M690 89h183m-70 9h212m38 51h196M625 221h219m185-10h282M728 234h508" stroke="#ffa0bf" stroke-width="2" opacity=".3"/>
+  <g id="city-distance"></g>
+  <path class="mist" d="M-40 374q210-34 415 6t446-13 430 1 261 6v28q-117 25-274 4t-373 10-440 0-465 6z" fill="#fa91bf" opacity=".13"/>
+  <path d="M0 402h1440v218H0z" fill="url(#asfalto)"/>
+  <path d="M908 400 418 620H0V445l665-45m358 0 417 74v146h-155L997 400" fill="#170f32"/>
+  <path d="m910 401-513 219M1000 401l264 219M837 422h200m-248 20h281m-347 26h398m-480 33h539m-686 61h771" fill="none" stroke="#b66797" stroke-width="2" opacity=".62"/>
+  <path d="M807 439 667 486l-74 13 79-28 97-30zm224-20 103 50 16 9-16-1-119-59zm-69-14 6 36 19 48-11 84-16 47h60l-23-92 6-34-24-53-12-34z" fill="url(#charco)"/>
+  <path d="m1133 447 71 17 185 91-74-10-73-42-74-27zm-361 11L593 542l-125 40 118-58 33-4 81-41z" fill="#ff2e97" opacity=".36"/>
+  <path d="m1067 469 27 17m19 9 64 41m-165-16 28 81m-210-80-98 56m358-55 70 52m-202-74-12 90m-63-35-32 44m19-73-24 28m-8-63-52 18" stroke="#5bfbf4" stroke-width="3" opacity=".53"/>
+  <path d="m921 440-13 11m-24 25-12 13m-26 27-20 21m-31 33-27 30m231-150 7 11m12 24 11 18m12 19 12 21" stroke="#ffff9e" stroke-width="3" opacity=".58"/>
+  <g id="city-front"></g>
+  <path d="M-42 35Q452 254 797 127T1486 41M-16 14Q402 223 780 110T1484 67M-19 80Q376 277 742 156T1486 86m-119-100q-119 134-288 204t-356 41" stroke="#140b2b" stroke-width="4" fill="none"/>
+  <path d="M-20 116Q281 269 583 223T1450 132m-480 140q-121 46-260 12t-211 0" stroke="#27113b" stroke-width="2" fill="none"/>
+  <path d="M92 84v86m1194-72v83M749 126v35m400-35v30" stroke="#130b24" stroke-width="3"/>
+  <g id="city-signs"></g>
+  <path class="mist" d="M-40 503q183-34 443 11t502-15 374 2 232-6v25q-140 28-296 17t-405 8-478-12-372 7z" fill="#8a82c8" opacity=".12"/>
+  <path class="rain" d="M-200-164h1900v910H-200z" fill="url(#lluvia)"/>
+  <path fill="url(#rayado)" opacity=".45" d="M0 0h1440v620H0z"/>
+</symbol>
+</svg>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M9 1h30v8H13l-4 4v13l4 4h25v8H9l-8-8V9z"/><path fill="currentColor" d="M17 15h21v9H17z"/><path fill="#ff2e97" d="M29 26h10v3H29z"/></svg><span>Ciudad<br>nocturna</span></a>
+    <nav class="main-nav" aria-label="Vistas principales"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#curso" data-nav="curso" data-course="0">Curso</a><a href="#tarea" data-nav="tarea" data-task="0">Tarea</a></nav>
+    <div class="identity"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="5" r="3"/><path d="M3 18v-2a7 7 0 0 1 14 0v2z"/></svg>Estudiante <span class="cycle mono">2026-II</span></div>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <section id="inicio" class="page" aria-labelledby="poster-title">
+    <div class="city-hero">
+      <div class="city-frame"><svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#avenida"/></svg></div>
+      <div class="shell hero-inner entrance">
+        <p class="hero-date mono"><span>Ciclo 2026-II / Semana 08</span><span>Jue 15 oct 2026 · 20:40</span></p>
+        <div class="billboard" id="next-delivery"></div>
+      </div>
+    </div>
+    <div class="dash-band" aria-hidden="true"></div>
+    <div class="shell street-grid">
+      <section class="street-sign" aria-labelledby="recent-heading">
+        <h2 class="sign-title" id="recent-heading">Subido recientemente</h2>
+        <ul id="recent-files" class="recent-list"></ul>
+      </section>
+      <section class="street-sign course-index" aria-labelledby="my-courses">
+        <h2 class="sign-title" id="my-courses">Mis cursos</h2>
+        <ul id="course-list" class="course-list"></ul>
+      </section>
+      <section class="street-sign deadline-sign" aria-labelledby="deadlines-heading">
+        <h2 id="deadlines-heading">Entregas</h2>
+        <ul class="deadline-list" id="deadline-list"></ul>
+      </section>
+      <details class="past"><summary>Ciclos anteriores</summary><ul><li>Taller de Cuento</li><li>Filosofía Antigua</li></ul></details>
+    </div>
+  </section>
+  <section id="curso" class="page" aria-labelledby="course-title" hidden>
+    <header class="sub-hero">
+      <div class="city-frame"><svg viewBox="395 25 1045 365" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#avenida" width="1440" height="620"/></svg></div>
+      <div class="shell sub-heading entrance">
+        <a class="breadcrumb" href="#inicio">← Inicio</a>
+        <p class="mono" id="course-caption"></p>
+        <h1 id="course-title"></h1>
+      </div>
+    </header>
+    <div class="shell course-content">
+      <section class="filters" aria-label="Búsqueda de materiales">
+        <label class="field">Buscar materiales<input id="search" type="search" placeholder="Ej. árboles de decisión" autocomplete="off"></label>
+        <label class="field">Tipo de archivo<select id="file-type"><option value="">Todos los tipos</option></select></label>
+      </section>
+      <p id="result-count" class="result-count mono" role="status"></p>
+      <div id="topics"></div>
+    </div>
+  </section>
+  <section id="tarea" class="page" aria-labelledby="task-title" hidden>
+    <header class="sub-hero task">
+      <div class="city-frame"><svg viewBox="560 72 880 345" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#avenida" width="1440" height="620"/></svg></div>
+      <div class="shell sub-heading entrance">
+        <a class="breadcrumb" id="task-back" href="#curso" data-course="0">← Curso</a>
+        <p class="mono" id="task-caption"></p>
+        <h1 id="task-title"></h1>
+      </div>
+    </header>
+    <div class="shell task-grid">
+      <section class="instruction" aria-labelledby="instruction-heading"><h2 id="instruction-heading">Instrucciones</h2><div id="instructions"></div></section>
+      <section class="upload" aria-labelledby="upload-heading">
+        <h2 id="upload-heading">Tu entrega</h2>
+        <dl><div><dt>Fecha límite</dt><dd id="task-date"></dd></div><div><dt>Estado de entrega</dt><dd id="task-state"></dd></div></dl>
+        <form id="submission" class="drop-zone">
+          <label for="file"><strong>Subir archivo</strong></label>
+          <p class="muted">Arrastra un archivo o selecciónalo. La entrega es simulada.</p>
+          <input type="file" id="file">
+          <button id="send" class="action primary" type="submit" disabled>Enviar entrega</button>
+        </form>
+        <p id="upload-status" class="status" role="status" tabindex="-1"></p>
+      </section>
+    </div>
+  </section>
+  <p id="download-status" class="toast" role="status"></p>
+</main>
+<script>
+"use strict";
+const materials = [
+  [0,1,"Introducción al aprendizaje automático","PDF","1,2 MB","2026-08-24","T"],
+  [0,1,"Entorno de trabajo en Python","IPYNB","84 KB","2026-08-27","P"],
+  [0,2,"Preparación de datos","PPTX","3,4 MB","2026-08-31","T"],
+  [0,2,"Datos de viviendas","CSV","218 KB","2026-09-03","P"],
+  [0,2,"Limpieza y tratamiento de valores faltantes","IPYNB","196 KB","2026-09-04","P"],
+  [0,3,"Regresión lineal simple y múltiple","PDF","1,6 MB","2026-09-07","T"],
+  [0,3,"Ejercicios de regresión lineal","DOCX","144 KB","2026-09-10","P"],
+  [0,4,"Regresión logística","PPTX","2,8 MB","2026-09-14","T"],
+  [0,4,"Clasificación de clientes","IPYNB","310 KB","2026-09-17","P"],
+  [0,4,"Datos para clasificación","Carpeta","640 KB","2026-09-18","P"],
+  [0,5,"Métricas de clasificación","PDF","968 KB","2026-09-21","T"],
+  [0,5,"Matriz de confusión y curva ROC","XLSX","112 KB","2026-09-24","P"],
+  [0,6,"Validación cruzada y selección de modelos","PDF","1,4 MB","2026-09-28","T"],
+  [0,6,"Comparación de modelos con validación cruzada","IPYNB","233 KB","2026-10-01","P"],
+  [0,7,"Regularización Ridge y Lasso","PPTX","2,1 MB","2026-10-05","T"],
+  [0,7,"Guía de regularización","DOCX","126 KB","2026-10-08","P"],
+  [0,7,"Datos de consumo eléctrico","CSV","322 KB","2026-10-09","P"],
+  [0,8,"Árboles de decisión","PDF","1,8 MB","2026-10-12","T"],
+  [0,8,"Práctica de árboles de decisión","IPYNB","264 KB","2026-10-14","P"],
+  [0,8,"Datos de la práctica de árboles","CSV","156 KB","2026-10-15","P"],
+  [1,2,"Distribuciones muestrales","PDF","820 KB","2026-09-01","T"],
+  [1,4,"Simulación del teorema central del límite","IPYNB","203 KB","2026-09-17","P"],
+  [1,6,"Estimación puntual","PPTX","1,7 MB","2026-09-29","T"],
+  [1,8,"Sesgo y consistencia","PDF","924 KB","2026-10-13","T"],
+  [2,1,"Misión, visión y objetivos","PDF","712 KB","2026-08-25","T"],
+  [2,5,"Análisis del entorno","PPTX","2,4 MB","2026-09-22","T"],
+  [2,8,"Plantilla de matriz FODA","DOCX","96 KB","2026-10-14","T"],
+  [3,3,"Elementos del balance general","PDF","1,1 MB","2026-09-09","T"],
+  [3,6,"Ejemplo de flujo de caja","XLSX","175 KB","2026-09-30","T"],
+  [3,8,"Lectura sobre estados financieros","PDF","740 KB","2026-10-12","T"]
+].map(([course, week, name, type, size, date, track], id) => ({ id, course, week, name, type, size, date, track }));
+
+const tasks = [
+  { course:0, week:8, name:"Trabajo encargado 2", date:"2026-10-16", time:"23:59", short:"Mañana, 23:59", instructions:[
+    "Entrena un árbol de decisión con los datos de la práctica de la semana 8. Separa los datos en conjuntos de entrenamiento y prueba, y compara dos profundidades del árbol.",
+    "Incluye en tu cuaderno de Jupyter el código, la matriz de confusión y una breve explicación de qué modelo elegirías. Sube el cuaderno en formato IPYNB."
+  ] },
+  { course:1, week:9, name:"Propiedades de estimadores", date:"2026-10-19", time:"18:00", short:"Lun 19 oct, 18:00", instructions:[
+    "Compara el sesgo y la varianza de los dos estimadores presentados en clase. Entrega en PDF tus cálculos y una interpretación breve."
+  ] },
+  { course:2, week:9, name:"Matriz FODA", date:"2026-10-23", time:"23:59", short:"Vie 23 oct, 23:59", instructions:[
+    "Completa la plantilla de la semana 8 para la organización elegida en clase. Justifica cada elemento de la matriz y sube el documento."
+  ] },
+  { course:3, week:8, name:"Control de lectura", date:"2026-10-15", time:"18:00", short:"Ya entregado", submitted:true, instructions:[
+    "Resume la lectura sobre estados financieros y explica qué información aporta el balance general. Presenta tu respuesta en un solo archivo."
+  ] }
+];
+
+const courses = [
+  { name:"Robótica Aplicada", tracks:"T+P", color:"#66fbfa" },
+  { name:"Astronomía General", tracks:"T+P", color:"#ffa1ce" },
+  { name:"Diseño de Ciudades", tracks:"T", color:"#fff169" },
+  { name:"Historia del Cine", tracks:"T", color:"#d1b1ff" },
+  { name:"Teoría Musical", tracks:"T+P", color:"#39ff14" }
+];
+
+const byId = id => document.getElementById(id);
+const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const months = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const weekdays = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const now = Date.parse("2026-10-15T20:40:00-05:00");
+const today = "2026-10-15";
+const pad = value => String(value).padStart(2, "0");
+const sortedFiles = [...materials].sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
+const types = ["PDF", "IPYNB", "CSV", "PPTX", "DOCX", "XLSX", "Carpeta"];
+const icons = {
+  PDF: ['#ffa1ce','<path d="M6 3h8l4 4v14H6zM14 3v5h4M8 16c3-1 5-4 4-6-1 0-2 2 0 4 2 2 4 2 4 1-1-1-5-1-8 1z"/>'],
+  IPYNB: ['#ffad7f','<rect x="6" y="3" width="13" height="18" rx="1"/><path d="M4 7h4m-4 5h4m-4 5h4m3-8-2 2 2 2m3-4 2 2-2 2m-3 4h5"/>'],
+  CSV: ['#fff169','<path d="M4 5h16v14H4zm0 5h16M4 15h16M9 5v14m6-14v14"/><path d="M6 7.5h1m4 0h1m5 0h1" stroke-width="2"/>'],
+  PPTX: ['#ffaeaa','<path d="M3 4h18v12H3zm9 12v5m-4 0 4-3 4 3M7 12l3-4 3 3 4-4"/>'],
+  DOCX: ['#a8cbff','<path d="M5 3h10l4 4v14H5zM15 3v5h4M8 11h8m-8 3h8m-8 3h5"/>'],
+  XLSX: ['#9bff83','<path d="M4 4h16v16H4zM4 9h16m-9 0v11m4-11v11m-4-6h9M6 12l3 5m0-5-3 5"/>'],
+  Carpeta: ['#e6c0ff','<path d="M3 6h7l2 3h9v11H3zM3 12h18"/>'],
+  Tarea: ['#ffa1ce','<path d="M8 4H5v17h14V4h-3M8 3h8v4H8zm0 10 2 2 5-5m-6 8h7"/>']
+};
+const svg = (body, box = "0 0 24 24") => '<svg viewBox="' + box + '" aria-hidden="true">' + body + '</svg>';
+let activeCourse = 0;
+let activeTask = 0;
+let activePage = "";
+let selectedFile = null;
+let noticeTimer;
+
+function shortDate(date) {
+  const [, month, day] = date.split("-");
+  return Number(day) + " " + months[Number(month) - 1];
+}
+
+function dueLabel(task, full = false) {
+  if (task.submitted && !full) return "Ya entregado";
+  if (!full && task.date === "2026-10-16") return "Mañana, " + task.time;
+  const day = weekdays[new Date(task.date + "T12:00:00Z").getUTCDay()];
+  return day + " " + shortDate(task.date) + (full ? " 2026" : "") + ", " + task.time;
+}
+
+function taskTime(task, full = false) {
+  if (task.submitted && !full) return "Ya entregado";
+  return '<time datetime="' + task.date + 'T' + task.time + '-05:00">' + dueLabel(task, full) + '</time>';
+}
+
+function nextFor(course = null) {
+  return tasks.find(task => !task.submitted && (course === null || task.course === course));
+}
+
+function countdown(task) {
+  const minutes = Math.max(0, Math.floor((Date.parse(task.date + "T" + task.time + ":00-05:00") - now) / 60000));
+  const days = Math.floor(minutes / 1440);
+  const hours = Math.floor(minutes % 1440 / 60);
+  return days + " d " + pad(hours) + " h " + pad(minutes % 60) + " m";
+}
+
+function fileIcon(type) {
+  const [color, body] = icons[type];
+  return '<span class="file-art" aria-hidden="true" style="--file-color:' + color + '">' + svg(body) + '</span>';
+}
+
+function fileRow(item, includeCourse = false) {
+  const origin = includeCourse ? courses[item.course].name + " / " : "";
+  const date = '<time datetime="' + item.date + '">' + shortDate(item.date) + '</time>';
+  return '<li class="file-row">' + fileIcon(item.type) +
+    '<div class="file-copy"><span class="file-name">' + item.name + '</span>' +
+    '<p class="file-meta">' + origin + '<strong>' + item.type + '</strong> / ' + item.size + ' / ' + date +
+    (includeCourse ? '' : ' / ' + (item.track === "T" ? "Teoría" : "Práctica")) +
+    (item.date === today ? ' / <strong>Hoy</strong>' : '') + '</p></div>' +
+    '<button type="button" class="action" data-file="' + item.id + '" aria-label="Descargar ' + item.name + '">Descargar</button></li>';
+}
+
+function taskLink(task, label, className = "") {
+  return '<a href="#tarea" class="' + className + '" data-task="' + tasks.indexOf(task) + '">' + label + '</a>';
+}
+
+function renderHome() {
+  const next = nextFor();
+  byId("next-delivery").innerHTML = next ?
+    '<p class="poster-label">Próxima entrega</p><h1 id="poster-title">' + next.name + '</h1>' +
+    '<p class="course-caption">' + courses[next.course].name + '</p>' +
+    '<div class="clock-line"><span class="mono">Tiempo restante</span><span class="clock">' + countdown(next) + '</span></div>' +
+    '<p class="due-line">Fecha límite: ' + taskTime(next) + '</p>' +
+    taskLink(next, 'Ver tarea <span aria-hidden="true">↗</span>', "hero-button") :
+    '<p class="poster-label">Entregas</p><h1 id="poster-title">Al día</h1><p class="course-caption">Todas las tareas están entregadas.</p>';
+  byId("recent-files").innerHTML = sortedFiles.slice(0, 6).map(item => fileRow(item, true)).join("");
+  byId("course-list").innerHTML = courses.map((course, index) => {
+    const latest = sortedFiles.find(item => item.course === index);
+    const due = nextFor(index);
+    return '<li class="course-row" style="--accent:' + course.color + '"><div class="course-line">' +
+      '<a href="#curso" data-course="' + index + '">' + course.name + '</a><span class="track" aria-label="' +
+      (course.tracks === "T+P" ? "Teoría y práctica" : "Teoría") + '">' + course.tracks + '</span></div>' +
+      '<p class="course-meta"><span>' + (latest ? 'Última subida: <time datetime="' + latest.date + '">' +
+      shortDate(latest.date) + '</time>' : 'Sin materiales') + '</span><span>' +
+      (due ? 'Próxima entrega: ' + taskTime(due) : 'Sin entregas pendientes') + '</span></p></li>';
+  }).join("");
+  byId("deadline-list").innerHTML = tasks.map(task =>
+    '<li class="deadline-row"><div>' + taskLink(task, task.name) + '<small>' + courses[task.course].name +
+    '</small></div><div class="deadline-date">' + taskTime(task) + '</div></li>'
+  ).join("");
+}
+
+function renderCourseHeader() {
+  const course = courses[activeCourse];
+  byId("course-title").textContent = course.name;
+  byId("course-caption").textContent = "Ciclo 2026-II / " + (course.tracks === "T+P" ? "Teoría y práctica" : "Teoría");
+  const select = byId("file-type");
+  select.replaceChildren(new Option("Todos los tipos", ""));
+  const available = new Set(materials.filter(item => item.course === activeCourse).map(item => item.type));
+  types.filter(type => available.has(type)).forEach(type => select.add(new Option(type, type)));
+  byId("search").value = "";
+}
+
+function renderTopics() {
+  const query = normalize(byId("search").value.trim());
+  const type = byId("file-type").value;
+  const filtered = Boolean(query || type);
+  const results = materials.filter(item => item.course === activeCourse &&
+    (!type || item.type === type) && normalize(item.name).includes(query));
+  const assignments = filtered ? [] : tasks.filter(task => task.course === activeCourse);
+  const sections = [...new Set([...results, ...assignments].map(item => item.week))].sort((a,b) => b-a);
+  byId("result-count").textContent = results.length + (results.length === 1 ? " material" : " materiales");
+  byId("topics").innerHTML = sections.map(week => {
+    const files = results.filter(item => item.week === week).map(item => fileRow(item)).join("");
+    const work = assignments.filter(task => task.week === week).map(task =>
+      '<li class="file-row">' + fileIcon("Tarea") + '<div class="file-copy"><span class="file-name">' +
+      task.name + '</span><p class="file-meta">Tarea / ' + taskTime(task) + '</p></div>' +
+      taskLink(task, "Ver tarea", "action") + '</li>').join("");
+    return '<details class="topic" open><summary><span class="topic-number" aria-hidden="true">' +
+      pad(week) + '</span><strong>Tema ' + week + '</strong></summary><ul class="topic-list">' + files + work + '</ul></details>';
+  }).join("") || '<p class="course-empty">' + (filtered ?
+    'No se encontraron materiales. Prueba con otro nombre o tipo.' :
+    'Este curso aún no tiene materiales ni entregas.') + '</p>';
+}
+
+function renderTask() {
+  const task = tasks[activeTask];
+  byId("task-back").dataset.course = task.course;
+  byId("task-caption").textContent = courses[task.course].name + " / Tema " + task.week;
+  byId("task-title").textContent = task.name;
+  byId("instructions").innerHTML = task.instructions.map(paragraph => '<p>' + paragraph + '</p>').join("");
+  byId("task-date").innerHTML = taskTime(task, true);
+  byId("task-state").textContent = task.submitted ? "Entregado" : "Pendiente";
+  byId("submission").hidden = Boolean(task.submitted);
+  byId("file").value = "";
+  byId("send").disabled = true;
+  byId("upload-status").textContent = task.filename ? "Entrega simulada: " + task.filename : "";
+  selectedFile = null;
+}
+
+function route(focus = false) {
+  const requested = location.hash.slice(1);
+  const page = ["inicio","curso","tarea"].includes(requested) ? requested : "inicio";
+  const state = history.state || {};
+  const course = courses[state.course] ? state.course : 0;
+  const task = tasks[state.task] ? state.task : 0;
+  if (page === "curso" && (activePage !== page || activeCourse !== course)) {
+    activeCourse = course;
+    renderCourseHeader();
+    renderTopics();
+  }
+  if (page === "tarea" && (activePage !== page || activeTask !== task)) {
+    activeTask = task;
+    renderTask();
+  }
+  document.querySelectorAll(".page").forEach(section => {
+    section.hidden = section.id !== page;
+    section.classList.remove("enter", "shift");
+  });
+  document.querySelectorAll("[data-nav]").forEach(link => {
+    if (link.dataset.nav === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  byId(page).classList.add("enter");
+  if (focus) {
+    byId(page).classList.add("shift");
+    window.scrollTo(0, 0);
+    byId("contenido").focus({preventScroll:true});
+  }
+  activePage = page;
+  document.title = "Ciudad nocturna · " + ({ inicio:"Inicio", curso:courses[activeCourse].name, tarea:tasks[activeTask].name })[page];
+}
+
+function download(item) {
+  const content = [item.name, courses[item.course].name, "Tema " + item.week,
+    item.type + " / " + item.size, "Subido el " + item.date, "", "Ficha de un material ficticio de la maqueta."].join("\n");
+  const url = URL.createObjectURL(new Blob([content], {type:"text/plain;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = item.name + " - ficha de muestra.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  byId("download-status").textContent = "Ficha de muestra descargada: " + item.name;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { byId("download-status").textContent = ""; }, 4500);
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-file]");
+  if (button) download(materials[Number(button.dataset.file)]);
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (link.hash === "#contenido") {
+    event.preventDefault();
+    byId("contenido").focus();
+    return;
+  }
+  const state = {course:Number(link.dataset.course || 0), task:Number(link.dataset.task || 0)};
+  event.preventDefault();
+  const previous = history.state || {};
+  if (location.hash !== link.hash || (previous.course || 0) !== state.course || (previous.task || 0) !== state.task) {
+    history.pushState(state, "", link.hash);
+    route(true);
+  }
+});
+
+function stageFile(file) {
+  selectedFile = file || null;
+  byId("send").disabled = !selectedFile;
+  byId("upload-status").textContent = selectedFile ? "Archivo seleccionado: " + selectedFile.name : "";
+}
+const submission = byId("submission");
+submission.addEventListener("dragover", event => {
+  event.preventDefault();
+  submission.classList.add("dragging");
+});
+submission.addEventListener("dragleave", event => {
+  if (!submission.contains(event.relatedTarget)) submission.classList.remove("dragging");
+});
+submission.addEventListener("drop", event => {
+  event.preventDefault();
+  submission.classList.remove("dragging");
+  byId("file").value = "";
+  stageFile(event.dataTransfer.files[0]);
+});
+submission.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!selectedFile) return;
+  const task = tasks[activeTask];
+  task.submitted = true;
+  task.filename = selectedFile.name;
+  renderTask();
+  renderHome();
+  byId("upload-status").focus();
+});
+byId("file").addEventListener("change", event => stageFile(event.target.files[0]));
+byId("search").addEventListener("input", renderTopics);
+byId("file-type").addEventListener("change", renderTopics);
+window.addEventListener("popstate", () => route(true));
+window.addEventListener("hashchange", () => {
+  if (location.hash.slice(1) !== activePage) route(true);
+});
+
+function drawCity() {
+  let seed = 371;
+  const random = max => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return Math.floor(seed / 4294967296 * max);
+  };
+  const rect = (x,y,w,h,color,opacity = 1) =>
+    '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + color + '" opacity="' + opacity + '"/>';
+  const path = (d,color,stroke = "none",width = 1) =>
+    '<path d="' + d + '" fill="' + color + '" stroke="' + stroke + '" stroke-width="' + width + '"/>';
+  function tower(x, width, top, base, depth, face, side, edge, step) {
+    const right = x + width;
+    const roof = 'M' + x + ' ' + top + 'h' + width + 'l' + depth + ' -18h-' + width + 'z';
+    let mark = path('M' + right + ' ' + top + 'l' + depth + ' -18v' + (base-top+18) + 'l-' + depth + ' 14z', side, edge);
+    mark += path(roof, face, edge) + rect(x,top,width,base-top,face) + rect(x,top,width,base-top,"url(#cristales)");
+    mark += path('M' + x + ' ' + base + 'V' + top + 'h' + width + 'v' + (base-top), "none", edge);
+    for (let y = top + 12; y < base - 11; y += step) {
+      for (let column = x + 8; column < right - 10; column += 12) {
+        if (random(5) < 2) continue;
+        const lights = ["#f293b8","#6ec6e6","#8273c2","#ffc988","#c088db"];
+        mark += rect(column,y,3+random(6),2+random(6),lights[random(lights.length)],.28+random(52)/100);
+      }
+    }
+    for (let y = top + 39; y < base - 12; y += 61) {
+      mark += rect(x,y,width,3,side,.9) + path('M' + right + ' ' + y + 'l' + depth + ' -14', "none", edge);
+    }
+    if (width > 47) {
+      const mast = x + Math.round(width * .65);
+      mark += path('M' + mast + ' ' + top + 'v-28m-9 9h18m-14 8h10', "none", side, 2) + rect(mast-1,top-30,3,3,"#ff76a7");
+    }
+    return mark;
+  }
+
+  let distant = "";
+  for (let x = -18; x < 1460; x += 31 + random(22)) {
+    const width = 24 + random(37);
+    const top = 206 + random(154);
+    distant += tower(x,width,top,401,7,"#684175","#4f3168","#94649b",17);
+  }
+  distant += '<g opacity=".88">';
+  for (const [x,width,top] of [[512,84,182],[598,48,240],[659,67,120],[724,61,210],[775,69,258],[853,44,292],[1035,52,257],[1100,73,184],[1211,67,111],[1344,100,92]]) {
+    distant += tower(x,width,top,420,17,"#4b2a6a","#321b51","#aa648e",16);
+  }
+  byId("city-distance").innerHTML = distant + '</g>';
+
+  let foreground = "";
+  const towers = [
+    [-6,150,105,494,27,"#25123d","#100e29","#a44e86"],
+    [149,101,174,460,24,"#352051","#191333","#bc6697"],
+    [281,121,84,465,34,"#382050","#1e1136","#a85c90"],
+    [424,83,206,444,20,"#3f2556","#24143c","#6b4a88"],
+    [609,75,249,435,18,"#352351","#211438","#79558e"],
+    [712,77,236,446,19,"#3b245c","#25163e","#b372a7"],
+    [815,47,304,426,14,"#503066","#352047","#bf7aa5"],
+    [1040,74,277,441,22,"#462667","#29183f","#a374a8"],
+    [1111,82,197,456,27,"#39225e","#221331","#996a9e"],
+    [1217,91,152,479,39,"#432263","#211038","#a45a95"],
+    [1330,110,49,535,44,"#32154b","#1a092c","#ca5ca0"]
+  ];
+  for (const [x,width,top,base,depth,face,side,edge] of towers) {
+    foreground += tower(x,width,top,base,depth,face,side,edge,15);
+  }
+  foreground += path("M711 339 814 362 1040 352 1130 327v13l-90 31-226 9-103-24z","#221138","#b163a3",2);
+  foreground += path("M716 345 814 370 1040 361 1127 333","none","#ff6ea5",1);
+  foreground += path("M1115 442h53l25 17v14h-105v-12zm-318-7h32l15 13v11h-60v-10z","#272246","#a078b1");
+  foreground += path("M1092 464h23m54 0h17m-400-11h13m34 0h7","none","#fff6a3",3);
+  foreground += path("M1218 486v-88l-37-26h-27m-405 91v-76l44-29h24","none","#211133",4);
+  foreground += path("M1148 372h23M791 359h24","none","#66fbfa",3);
+  foreground += path("M850 619l44-82 36-29 26-5 20 5 40 42 36 69z","#0e0b21","#452c59",2);
+  foreground += path("M893 564l37-45 26-4 19 4 39 45-57-17z","#322144","#694572",2);
+  foreground += path("M878 589h43m69 0h39","none","#fa3c99",5);
+  foreground += path("M875 595h52m56 0h52","none","#fe7bad",1);
+  byId("city-front").innerHTML = foreground;
+
+  const signs = [
+    [734,155,35,218,-2,"#39ff14","ROBÓTICA APLICADA"],
+    [840,221,32,202,1,"#66fbfa","ASTRONOMÍA GENERAL"],
+    [1053,148,35,237,2,"#ff6cb5","DISEÑO DE CIUDADES"],
+    [1143,212,32,220,-2,"#fff169","HISTORIA DEL CINE"],
+    [1279,128,36,217,2,"#86f1fb","TEORÍA MUSICAL"]
+  ];
+  byId("city-signs").innerHTML = signs.map(([x,y,width,height,tilt,color,name]) =>
+    '<g transform="translate(' + x + ' ' + y + ') rotate(' + tilt + ')">' +
+    path("M-12 10h20m-20 22h20m-20 " + (height-13) + "h20","none","#26162f",4) +
+    rect(-4,-4,width+8,height+8,color,.21) +
+    path("M0 0h" + (width-6) + "l6 7v" + (height-7) + "h-" + width + "z","#1c1030",color,2) +
+    path("M4 8h" + (width-9) + "m-" + (width-9) + " " + (height-16) + "h" + (width-9),"none",color) +
+    '<text x="' + (width/2) + '" y="' + (height/2) + '" transform="rotate(90 ' + (width/2) + ' ' + (height/2) +
+    ')" dominant-baseline="central" text-anchor="middle" fill="' + color +
+    '" font-family="Rajdhani, system-ui, sans-serif" font-weight="700" font-size="15" letter-spacing="1">' +
+    name + '</text></g>'
+  ).join("");
+}
+
+const canParallax = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+const hero = document.querySelector(".city-hero");
+hero.addEventListener("pointermove", event => {
+  if (!canParallax.matches) return;
+  const bounds = hero.getBoundingClientRect();
+  hero.style.setProperty("--pan-x", ((event.clientX - bounds.left) / bounds.width - .5) * 19 + "px");
+  hero.style.setProperty("--pan-y", ((event.clientY - bounds.top) / bounds.height - .5) * 13 + "px");
+});
+hero.addEventListener("pointerleave", () => {
+  hero.style.removeProperty("--pan-x");
+  hero.style.removeProperty("--pan-y");
+});
+drawCity();
+renderHome();
+route();
+</script>
+</body>
+</html>

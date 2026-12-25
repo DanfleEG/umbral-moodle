@@ -1,0 +1,75 @@
+/* Páginas del aula que Umbral no redibuja: solo estilo sobre el HTML de Moodle. Los !important ganan al tema del aula y a los colores pegados por los profesores. */
+html.umbral-marco {
+  --fondo:#020709; --panel:#081316; --alto:#10282c; --texto:#f1f9f7; --suave:#bfd5d4; --linea:#2e5054; --borde:#618789;
+  --enlace:#a5f6f3; --accion:#ffb066; --sobre-accion:#1a0d04; --radio:20px; --titulo:Rajdhani,system-ui,sans-serif;
+  color-scheme:dark;
+}
+html.umbral.umbral-marco { background:var(--fondo)!important; }
+html.umbral-marco[data-umbral-tema="ciudad"] {
+  --fondo:#000; --panel:#050505; --alto:#16161a; --texto:#fff; --suave:#ccc; --linea:#404046; --borde:#999;
+  --enlace:#00f0ff; --accion:#fcee0a; --sobre-accion:#000; --radio:0px;
+}
+html.umbral-marco [data-umbral-oculto] { display:none!important; }
+html.umbral-marco > body {
+  margin:0!important; padding:0 0 130px!important; background:none!important; color:var(--texto)!important;
+  font:16px/1.6 Chakra,system-ui,sans-serif!important; min-width:0!important;
+}
+html.umbral-marco [data-umbral-paso] {
+  display:block!important; float:none!important; position:static!important; width:auto!important; max-width:none!important; min-height:0!important;
+  margin:0!important; padding:0!important; border:0!important; background:none!important; box-shadow:none!important;
+}
+html.umbral-marco #region-main {
+  display:block; float:none!important; box-sizing:border-box; width:min(calc(100% - 128px),1296px)!important; min-height:0!important;
+  margin:32px auto 0!important; padding:28px!important; overflow-wrap:anywhere;
+  background:var(--panel)!important; border:1px solid var(--borde)!important; border-radius:var(--radio)!important; box-shadow:none!important;
+
+  /* Todo hereda; quedan fuera los marcos, imágenes y vídeos. */
+  & :not(img,iframe,video,object,embed,svg,svg *,option) { color:inherit!important; background-color:transparent!important; text-shadow:none!important; font-family:inherit!important; }
+  & .fa, & [class^="icon-"] { font-family:FontAwesome!important; }
+  & :is(h1,h2,h3,h4,h5,h6,legend) { font-family:var(--titulo)!important; font-weight:700; line-height:1.15; margin:.9em 0 .45em; border-color:var(--linea)!important; }
+  & h2 { font-size:32px; } & h3 { font-size:26px; } & :is(h4,legend) { font-size:21px; } & :is(h5,h6) { font-size:18px; }
+  & :is(small,.dimmed_text,.muted,.author,.modified,.text-muted) { color:var(--suave)!important; font-size:14px; }
+  & a:not(.btn) { color:var(--enlace)!important; text-decoration:underline; text-underline-offset:3px; }
+  & a:not(.btn):hover { color:var(--accion)!important; }
+  & :focus-visible { outline:3px solid #fff!important; outline-offset:2px; }
+
+  & :is(.forumheaderlist,.generaltable) { width:100%; margin-top:16px; }
+  & table { max-width:100%; border-collapse:collapse; }
+  & :is(th,td) { padding:10px 12px; border:0!important; border-bottom:1px solid var(--linea)!important; vertical-align:top; }
+  & th { background-color:var(--alto)!important; text-align:left; }
+  & tr:hover > td { background-color:var(--alto)!important; }
+  & :is(.no-overflow,.table-responsive,.flexible-wrap) { overflow-x:auto; }
+  & :is(img,video) { max-width:100%; height:auto; }
+  & :is(iframe,object,embed) { max-width:100%; border:0; }
+  & :is(.resourcecontent,.resourceworkaround) :is(iframe,object,embed) { width:100%; min-height:75vh; }
+
+  & :is(.generalbox,.forumpost,.box.quizinfo,.well,.card,fieldset,.alert,.foldertree) {
+    margin:0 0 18px; padding:16px 18px!important; border:1px solid var(--linea)!important; border-radius:calc(var(--radio)*.6)!important; box-shadow:none!important;
+  }
+  & fieldset { min-width:0; } /* si no, el campo más ancho lo desborda en el móvil */
+  & .generalbox .generalbox { padding:0!important; border:0!important; }
+  & :is(.forumpost .header,.forumpost .topic) { border:0!important; }
+  & .forumpost .subject { font:700 21px/1.2 var(--titulo)!important; }
+  & .indent { margin-left:clamp(10px,2vw,28px); }
+  & .alert { border-left:5px solid var(--accion)!important; }
+
+  & :is(input:not([type=checkbox],[type=radio],[type=image],[type=hidden],[type=submit],[type=button],[type=reset]),select,textarea,.editor_atto_content) {
+    box-sizing:border-box; min-height:42px; height:auto; max-width:100%; padding:8px 12px; background-color:#000!important; border:1px solid var(--borde)!important; border-radius:calc(var(--radio)*.4); box-shadow:none!important;
+  }
+  & :is(.btn,button:not(.editor_atto_toolbar *),input:is([type=submit],[type=button],[type=reset])) {
+    min-height:42px; height:auto; padding:8px 20px; font-weight:700; text-decoration:none; cursor:pointer;
+    background:none!important; color:var(--accion)!important; border:2px solid var(--accion)!important; border-radius:calc(var(--radio)*2)!important; box-shadow:none!important;
+  }
+  & :is(.btn,button:not(.editor_atto_toolbar *),input:is([type=submit],[type=button],[type=reset])):is(:hover,:focus),
+  & :is(.btn-primary,input[type=submit]) { background:var(--accion)!important; color:var(--sobre-accion)!important; }
+  & input[name=cancel] { margin-left:10px; background:none!important; color:var(--accion)!important; }
+  & :is(button,input,select,.btn):disabled { opacity:.55; cursor:default; }
+  /* Sus iconos son oscuros: la barra se queda clara. */
+  & :is(.editor_atto_toolbar,.fp-toolbar,.fp-btn-add,.fp-btn-mkdir) { background-color:#dfe9e8!important; color:#111!important; }
+  & :is(.filemanager-container,.fp-content,.dndupload-message) { border-color:var(--borde)!important; }
+}
+/* Los diálogos de Moodle (selector de archivos, confirmaciones) van aparte y conservan su aspecto claro. */
+html.umbral-marco > body > :is(.moodle-dialogue-base,.yui3-widget,.file-picker) { color:#222; color-scheme:light; }
+@media (max-width:1120px) { html.umbral-marco #region-main { width:calc(100% - 78px)!important; } }
+@media (max-width:900px) { html.umbral-marco #region-main { width:calc(100% - 52px)!important; } }
+@media (max-width:740px) { html.umbral-marco #region-main { width:calc(100% - 34px)!important; padding:16px!important; margin-top:18px!important; } }

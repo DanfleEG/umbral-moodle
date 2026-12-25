@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio | Aula virtual</title>
+<style>
+@font-face { font-family: Chakra; src: url("../fuentes/chakra-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Chakra; src: url("../fuentes/chakra-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Chakra; src: url("../fuentes/chakra-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Orbitron; src: url("../fuentes/orbitron.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Oxanium; src: url("../fuentes/oxanium.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Rajdhani; src: url("../fuentes/rajdhani-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Rajdhani; src: url("../fuentes/rajdhani-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Rajdhani; src: url("../fuentes/rajdhani-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Share Tech Mono"; src: url("../fuentes/sharetechmono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --base: #07080e; --ink: #0d1020; --panel: #111526; --line: #344a62; --edge: #71889f;
+  --text: #eff8ff; --muted: #b7c7dc; --cyan: #00f0ff; --pink: #ff2a6d; --rose: #ff8ab5;
+  --mono: "Share Tech Mono", ui-monospace, monospace;
+  --head: Rajdhani, "Arial Narrow", system-ui, sans-serif;
+  --angular: Oxanium, system-ui, sans-serif;
+  font: 16px/1.5 Chakra, system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text); overflow-wrap: anywhere;
+  background: radial-gradient(ellipse at 83% 33%, #23102b55, transparent 44%), var(--base);
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(0deg, #4e9dd10e 0 1px, transparent 1px 5px);
+}
+[hidden] { display: none !important; }
+button, select, input { font: inherit; }
+button, select, summary { cursor: pointer; }
+a { color: var(--cyan); text-underline-offset: .22em; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.02; }
+h1, h2 { font-family: var(--head); font-weight: 700; }
+h3 { font-size: 1.125rem; }
+.stack { list-style: none; padding: 0; margin: 0; }
+.meta, .mono, .chip { font: 1rem/1.3 var(--mono); }
+.meta { color: var(--muted); }
+.urgent, .fresh { color: var(--rose); }
+.wrap { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
+.skip { position: absolute; z-index: 8; top: 8px; left: 12px; padding: 10px; background: var(--base); }
+.skip:not(:focus) { clip-path: inset(50%); }
+.top {
+  background: #090c16; position: relative;
+  border-bottom: 1px solid #148298; box-shadow: 0 2px 16px #00f0ff20;
+}
+.top::after {
+  content: ""; position: absolute; inset: auto 0 -4px;
+  height: 3px; background: linear-gradient(90deg, var(--cyan) 0 10%, transparent 10% 83%, var(--pink) 83% 97%, transparent 97%);
+}
+.top .wrap { display: flex; align-items: center; min-height: 68px; gap: clamp(18px, 5vw, 75px); }
+.brand { display: flex; gap: 10px; align-items: center; color: var(--text); font: 800 1.03rem/1 Orbitron, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .07em; }
+.brand-mark { width: 29px; height: 29px; flex: none; color: var(--cyan); filter: drop-shadow(0 0 6px #00f0ff80); }
+.nav { display: flex; gap: 7px; }
+.nav a {
+  position: relative; min-height: 42px; display: grid; place-items: center; padding: 0 17px; color: var(--muted);
+  text-decoration: none; font: 700 1.12rem/1 var(--head); letter-spacing: .06em; text-transform: uppercase;
+}
+.nav a[aria-current] { color: var(--cyan); background: linear-gradient(100deg, #00f0ff26, #00f0ff06); }
+.nav a[aria-current]::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 3px;
+  background: var(--cyan); clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+.profile { margin-left: auto; color: var(--muted); display: flex; align-items: center; gap: 9px; font: 600 1.1rem/1 var(--head); }
+.profile::before { content: ""; width: 10px; height: 10px; border: 1px solid var(--rose); transform: rotate(45deg); }
+main { padding-block: 20px 60px; min-height: 75vh; }
+.hero {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: stretch;
+  min-height: 475px; border-inline: 1px solid #377088; background: #080b16;
+  box-shadow: -9px 0 33px #00f0ff18, 9px 0 34px #ff2a6d21;
+}
+.hero::before, .hero::after, .lede::before, .lede::after {
+  content: ""; position: absolute; z-index: 2; inset-inline: -1px; height: 9px; pointer-events: none;
+}
+.hero::before, .lede::before {
+  top: 0; background: linear-gradient(90deg, var(--cyan), #385568 56%, var(--pink));
+  clip-path: polygon(0 0, 23% 0, calc(23% + 8px) 70%, 62% 70%, calc(62% + 8px) 0, 100% 0, 100% 25%, calc(62% + 9px) 25%, 62% 100%, 23% 100%, calc(23% - 2px) 25%, 0 25%);
+}
+.hero::after, .lede::after {
+  bottom: 0; background: linear-gradient(90deg, var(--pink), #434f72 36%, var(--cyan));
+  clip-path: polygon(0 70%, 39% 70%, calc(39% + 7px) 0, 79% 0, calc(79% + 7px) 70%, 100% 70%, 100% 100%, 79% 100%, calc(79% - 4px) 24%, calc(39% + 8px) 24%, 39% 100%, 0 100%);
+}
+.scene-field { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.scene-field svg { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 78% center; }
+.scene-field::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, #080a14 0%, #090b17ed 32%, #090b174f 57%, transparent 72%);
+}
+.scene-field::after {
+  content: ""; position: absolute; z-index: 1; inset: -18% 0 auto; height: 15%;
+  background: linear-gradient(transparent, #00f0ff12 89%, #00f0ff35 92%, transparent);
+  animation: sweep 16s linear infinite;
+}
+.scene-field .orbit { transform-origin: 845px 226px; animation: rotate-ring 49s linear infinite; }
+.scene-field .shard { transform-origin: 845px 225px; animation: levitate 8s ease-in-out infinite alternate; }
+@keyframes sweep { to { transform: translateY(800%); } }
+@keyframes rotate-ring { to { transform: rotate(360deg); } }
+@keyframes levitate { from { transform: translateY(-4px); } to { transform: translateY(6px); } }
+.hero-copy { align-self: center; padding: 35px 0 37px clamp(24px, 4.4vw, 62px); z-index: 1; }
+.rail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-bottom: 13px; }
+.tag {
+  position: relative; isolation: isolate; color: #0a111a; padding: 4px 11px 4px 8px; display: inline-block;
+  font: 700 1rem/1 var(--head); letter-spacing: .07em; text-transform: uppercase;
+}
+.tag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cyan); clip-path: polygon(0 0, 83% 0, 100% 35%, 100% 100%, 0 100%); }
+.rail .meta { font-size: .875rem; }
+.flag {
+  display: inline-flex; align-items: center; gap: 9px; color: var(--rose); letter-spacing: .12em;
+  text-transform: uppercase; font: 700 1.2rem/1 var(--head);
+}
+.flag::before { content: ""; width: 19px; height: 8px; background: repeating-linear-gradient(120deg, var(--pink) 0 3px, transparent 3px 6px); }
+.hero-title {
+  position: relative; width: fit-content; max-width: 100%; margin: 8px 0 10px; overflow: clip;
+  padding: .08em .045em .1em 0; font: 700 clamp(52px, 7.55vw, 112px)/.76 var(--head);
+  text-transform: uppercase; letter-spacing: -.045em; text-shadow: 2px 1px #007d92, -2px -1px #9d2158;
+}
+.ghost {
+  position: absolute; inset: .08em 0 .1em 0; color: #dffeff;
+  text-shadow: -3px 0 var(--pink), 3px 0 var(--cyan); pointer-events: none;
+  clip-path: polygon(0 31%, 100% 31%, 100% 35%, 0 35%, 0 69%, 100% 69%, 100% 73%, 0 73%);
+  transform: translateX(2px);
+}
+.hero-title:hover .ghost, .arrival .ghost { animation: splice 390ms steps(1, end) 1; }
+.lede h1:hover, .arrival .lede h1 { animation: split-shadow 350ms steps(1, end) 1; }
+@keyframes split-shadow {
+  0%, 70% { text-shadow: 2px 1px #006879, -2px -1px #862450; }
+  28% { text-shadow: 5px 2px #0097aa, -5px -1px #b12860; }
+  48% { text-shadow: -3px 1px #007e90, 3px -1px #9b2457; }
+}
+@keyframes splice {
+  0%, 68% { transform: translateX(2px); }
+  22% { transform: translateX(6px); clip-path: polygon(0 40%, 100% 40%, 100% 47%, 0 47%); }
+  43% { transform: translateX(-5px); clip-path: polygon(0 61%, 100% 61%, 100% 65%, 0 65%); }
+}
+.arrival { animation: arrival 400ms ease-out both; }
+@keyframes arrival { from { transform: translateY(6px); opacity: .85; } to { transform: none; opacity: 1; } }
+.hero-course { font-weight: 600; }
+.countdown { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 19px; margin-top: 19px; }
+.timer-label { color: var(--muted); text-transform: uppercase; font-size: .875rem; }
+.digits { color: var(--cyan); font: 750 clamp(24px, 3.25vw, 44px)/1.15 Orbitron, system-ui, sans-serif; text-shadow: 0 0 17px #00f0ff51; white-space: nowrap; }
+.digits small { font: 600 .54em/1 var(--angular); }
+.deadline { color: var(--rose); font-family: var(--mono); margin-top: 2px; }
+.action {
+  position: relative; isolation: isolate; display: inline-flex; gap: 8px; align-items: center; justify-content: center; width: fit-content;
+  min-height: 38px; padding: 6px 12px; border: 1px solid var(--edge);
+  background: #101c2a; color: var(--cyan); font-weight: 700; text-decoration: none;
+}
+.action:hover { border-color: var(--cyan); background: #183649; }
+.primary { border: 0; background: transparent; color: #080e18; min-height: 44px; padding-inline: 16px 20px; filter: drop-shadow(0 0 8px #00f0ff50); }
+.primary::before {
+  content: ""; background: var(--cyan); position: absolute; inset: 0; z-index: -1;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+.primary:hover { background: transparent; }
+.primary:hover::before { background: #adfaff; }
+.hero-aside { position: relative; min-width: 0; }
+.hero-terminal {
+  position: absolute; right: 4.3%; bottom: 11%; width: min(220px, 46%); min-height: 89px; padding: 11px 12px 10px;
+  border: 1px solid #00d8ff; border-left: 4px solid var(--cyan);
+  background: repeating-linear-gradient(0deg, #4b83a416 0 1px, transparent 1px 5px), #080e1aee;
+  box-shadow: 7px 7px 0 #180d25, 8px 8px 0 #b2336b, 0 0 20px #00f0ff5e;
+}
+.hero-terminal .meta { font-size: .875rem; }
+.hero-terminal strong { display: block; color: var(--cyan); font: 700 1.35rem/1.1 var(--head); }
+.terminal-top { top: 9%; bottom: auto; right: 8%; min-height: 0; width: auto; border-color: #bd527a; border-left-color: var(--pink); box-shadow: 4px 4px 0 #0d263d, 5px 5px 0 #127994; }
+.barcode {
+  width: 68px; height: 13px; display: inline-block; color: var(--cyan);
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 5px, transparent 5px 6px, currentColor 6px 9px, transparent 9px 12px, currentColor 12px 13px, transparent 13px 17px);
+}
+.hero-terminal .barcode { margin-top: 7px; }
+.section { margin-top: 32px; }
+.section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 13px; }
+.section-head h2, .results-title { font-size: clamp(34px, 4vw, 57px); text-transform: uppercase; letter-spacing: -.025em; }
+.section-head::before {
+  content: ""; flex: 0 0 18px; height: 24px;
+  background: linear-gradient(135deg, var(--pink) 0 38%, transparent 38% 50%, var(--cyan) 50% 68%, transparent 68%);
+}
+.section-head::after {
+  content: ""; flex: 1 1 35px; height: 11px; min-width: 18px; margin-left: 5px;
+  background: linear-gradient(90deg, var(--cyan), #495e7f 55%, var(--pink));
+  clip-path: polygon(0 85%, 12% 85%, calc(12% + 8px) 0, calc(100% - 24px) 0, calc(100% - 15px) 60%, 100% 60%, 100% 100%, calc(100% - 16px) 100%, calc(100% - 25px) 18%, calc(12% + 9px) 18%, 12% 100%, 0 100%);
+}
+.recent-row {
+  display: grid; align-items: center; grid-template-columns: 94px minmax(0, 1.38fr) minmax(0, 1fr) minmax(0, .52fr) auto;
+  gap: 11px; padding: 7px 14px; min-height: 59px; background: #0d1525;
+  border-bottom: 1px solid #304360; border-inline: 1px solid #365872;
+}
+.recent-row:nth-child(even) { background: #141428; }
+.recent-row:first-child { border-top: 1px solid #5793a9; }
+.recent-row:last-child { border-bottom-color: #a84672; }
+.recent-course a { color: #a6edff; }
+.recent-row .action, .material .action { justify-self: end; }
+.file-name { font-size: 1rem; font-weight: 700; }
+.file-kind { display: inline-flex; align-items: center; gap: 6px; color: var(--file-color, var(--cyan)); font: 1rem/1 var(--mono); }
+.file-icon { width: 26px; height: 28px; flex: none; }
+.file-kind[data-type="PDF"], .file-kind[data-type="PPTX"] { --file-color: var(--rose); }
+.file-kind[data-type="IPYNB"] { --file-color: #e1aaff; }
+.file-kind[data-type="CSV"], .file-kind[data-type="XLSX"] { --file-color: #82ffcb; }
+.course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.course-card {
+  position: relative; isolation: isolate; padding: 19px 18px 15px; display: grid; gap: 10px; align-content: space-between;
+  color: var(--text); text-decoration: none; background: linear-gradient(135deg, #122538, #161225);
+  border: 1px solid #53849b; border-top: 0; box-shadow: inset 0 -3px #152e45;
+}
+.course-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 9px; background: var(--cyan);
+  clip-path: polygon(0 0, 40% 0, calc(40% + 8px) 70%, 100% 70%, 100% 88%, calc(40% + 7px) 88%, 40% 24%, 0 24%);
+}
+.course-card:nth-child(even)::before { background: var(--pink); transform: scaleX(-1); }
+.course-card h3 { color: var(--cyan); text-decoration: underline; text-underline-offset: .23em; font-family: var(--angular); }
+.course-card:hover { border-color: var(--cyan); background: #182a40; }
+.course-card dl div { display: flex; flex-wrap: wrap; gap: 1px 7px; }
+.course-card dd { color: var(--text); }
+.agenda li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .8fr) 90px; align-items: center; gap: 9px; padding: 10px 13px; background: #131021; border-bottom: 1px solid #523452; }
+.agenda li:first-child { border-top: 1px solid #8c486b; }
+.agenda li strong a { display: inline-block; min-height: 24px; }
+.archive { margin-top: 23px; border-block: 1px solid #49677b; padding: 8px 14px; background: #111a28; }
+.archive ul { margin: 4px 0 8px; padding-left: 24px; }
+.archive summary { color: var(--cyan); font-weight: 600; width: fit-content; padding-block: 4px; }
+.crumb { display: flex; gap: 8px 17px; flex-wrap: wrap; margin-bottom: 12px; }
+.crumb a { min-height: 29px; display: inline-flex; align-items: center; }
+.lede {
+  isolation: isolate; position: relative; overflow: hidden;
+  min-height: 178px; display: flex; flex-direction: column; justify-content: center;
+  padding: 22px clamp(17px, 4vw, 46px); border-inline: 1px solid #41738c; background: #080b16;
+  margin-bottom: 21px;
+}
+.lede h1 { z-index: 1; max-width: 24ch; margin-top: 5px; font: 750 clamp(36px, 5.7vw, 81px)/.98 var(--head); letter-spacing: -.035em; text-shadow: 2px 1px #006879, -2px -1px #862450; }
+.lede p { z-index: 1; }
+.lede .scene-field::before { background: linear-gradient(90deg, #080a14 3%, #080a14e8 36%, #080a1484 70%, #080a1420); }
+.lede .scene-field svg { position: absolute; inset: -31% 0 auto; height: 178%; }
+.controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; padding: 13px 15px; border-inline: 3px double var(--cyan); background: #15192b; margin-bottom: 22px; }
+.controls label { display: grid; gap: 5px; font-weight: 600; }
+.controls input, .controls select { width: 100%; min-width: 0; min-height: 43px; padding: 7px 9px; color: var(--text); background: #090d19; border: 1px solid var(--edge); }
+.controls input::placeholder { color: var(--muted); }
+.result-count { margin: 5px 0 14px; }
+.course-deliveries { margin-top: 27px; }
+.course-deliveries li { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 13px; background: #131021; border-bottom: 1px solid #523452; }
+.topic { margin-bottom: 13px; }
+.topic summary {
+  list-style: none; min-height: 40px; display: flex; align-items: center; gap: 11px; padding: 6px 14px;
+  border-left: 3px solid var(--cyan); border-bottom: 1px solid #3c6681;
+  background: linear-gradient(90deg, #172d42, #151126 85%); font: 700 1.25rem/1.15 var(--head);
+}
+.topic summary::-webkit-details-marker { display: none; }
+.topic summary::before { content: ""; width: 8px; height: 8px; flex: none; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(-45deg); }
+.topic[open] summary::before { transform: rotate(45deg); }
+.topic summary span { color: var(--cyan); }
+.material {
+  display: grid; grid-template-columns: 100px minmax(0, 1.25fr) minmax(0, .8fr) auto; align-items: center; gap: 10px;
+  padding: 6px 12px; border-bottom: 1px solid #31465b; background: #101829;
+}
+.material:nth-child(even) { background: #141428; }
+.task-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 15px; }
+.task-panel {
+  padding: 21px; background: #10182a; border: 1px solid #4c6c83; border-top: 3px solid var(--cyan);
+  box-shadow: inset 0 0 0 3px #090e1a;
+}
+.task-panel:nth-child(2) { border-top-color: var(--pink); background: #181225; }
+.task-panel h2 { font-size: clamp(30px, 3.3vw, 44px); margin-bottom: 10px; }
+.task-panel ol { margin: 0; padding-left: 24px; font-size: 1rem; }
+.task-panel li + li { margin-top: 8px; }
+.task-panel dt { color: var(--muted); }
+.task-panel dd { margin: 2px 0 13px; font-weight: 700; }
+.upload { grid-column: 1 / -1; }
+.drop {
+  border: 1px dashed var(--edge); padding: 15px; margin-top: 11px;
+  background: repeating-linear-gradient(135deg, #4d97bc15 0 1px, transparent 1px 8px), #0b1422;
+}
+.drop.drag { border-color: var(--cyan); background-color: #1b3850; }
+.drop label { display: block; margin-bottom: 5px; font-weight: 600; }
+.drop input { display: block; width: 100%; max-width: 100%; color: var(--muted); padding-block: 3px; }
+.drop input::file-selector-button { background: #172c40; border: 1px solid var(--edge); color: var(--text); font: inherit; min-height: 37px; margin-right: 7px; cursor: pointer; }
+.drop p { margin-top: 7px; }
+.upload .action { margin-top: 12px; }
+.action:disabled { color: var(--muted); cursor: default; filter: none; }
+.action:disabled::before { background: #29374a; }
+.notice { position: fixed; right: 16px; bottom: 16px; max-width: min(430px, calc(100% - 32px)); z-index: 3; }
+.notice:not(:empty) { background: #111c2c; border: 1px solid var(--cyan); padding: 12px; box-shadow: 3px 3px 0 #a13464; }
+footer { border-top: 1px solid #48657b; color: var(--muted); padding-block: 16px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 13px; }
+@media (max-width: 1000px) {
+  .wrap { width: calc(100% - 52px); }
+  .hero { min-height: 430px; }
+}
+@media (max-width: 730px) {
+  .wrap { width: calc(100% - 32px); }
+  .top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding-top: 11px; }
+  .brand { font-size: .94rem; }
+  .brand-mark { width: 24px; height: 24px; }
+  .nav { grid-row: 2; grid-column: 1 / -1; }
+  .nav a { min-height: 37px; padding-inline: 11px; }
+  .profile { grid-column: 2; grid-row: 1; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { padding: 25px 15px 2px; }
+  .hero-title { font-size: clamp(50px, 11vw, 82px); }
+  .hero-aside { min-height: 230px; }
+  .hero > .scene-field { inset: auto 0 0; height: 70%; }
+  .hero > .scene-field svg { width: 178%; height: 100%; margin-left: -65%; }
+  .hero > .scene-field::before { background: linear-gradient(#080b16, #080b1644 37%, transparent 68%); }
+  .hero-terminal { bottom: 9%; right: 5%; width: min(162px, 43%); padding: 7px 8px; min-height: 0; }
+  .hero-terminal strong { font-size: 1.16rem; }
+  .terminal-top { top: 19%; bottom: auto; left: 5%; right: auto; width: auto; }
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recent-row { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 3px 7px; padding: 7px 9px; }
+  .recent-row .file-kind { grid-column: 1; grid-row: 1; }
+  .recent-row .file-name { grid-column: 2 / -1; grid-row: 1; }
+  .recent-course { grid-column: 2 / -1; grid-row: 2; }
+  .recent-row .meta { grid-column: 1 / 3; grid-row: 3; }
+  .recent-row .action { grid-column: 3; grid-row: 3; }
+  .agenda li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+  .agenda li > :first-child, .agenda li > :nth-child(2) { grid-column: 1 / -1; }
+  .material { grid-template-columns: 82px minmax(0, 1fr) auto; gap: 4px 7px; padding: 6px 8px; }
+  .material .file-name { grid-column: 2 / -1; }
+  .material .meta { grid-column: 1 / 3; }
+  .material .action { grid-row: 2; grid-column: 3; }
+  .task-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .course-grid, .controls { grid-template-columns: minmax(0, 1fr); }
+  .countdown { gap: 7px 12px; }
+  .countdown .action { min-height: 40px; }
+  .lede .scene-field svg { width: 200%; margin-left: -90%; }
+  .task-panel { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+<defs>
+  <linearGradient id="horizon" x2="0" y2="1">
+    <stop stop-color="#0a1020"/><stop offset=".61" stop-color="#190e2a"/><stop offset=".66" stop-color="#271634"/><stop offset="1" stop-color="#070a14"/>
+  </linearGradient>
+  <radialGradient id="aura">
+    <stop stop-color="#dffcff" stop-opacity=".66"/><stop offset=".19" stop-color="#00e8ff" stop-opacity=".54"/>
+    <stop offset=".54" stop-color="#227df4" stop-opacity=".23"/><stop offset=".78" stop-color="#ff2a6d" stop-opacity=".10"/><stop offset="1" stop-color="#06e4ff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="glass" x2=".75" y2="1">
+    <stop stop-color="#c7ffff" stop-opacity=".88"/><stop offset=".36" stop-color="#21ebff" stop-opacity=".40"/>
+    <stop offset=".75" stop-color="#332680" stop-opacity=".60"/><stop offset="1" stop-color="#ff2a6d" stop-opacity=".86"/>
+  </linearGradient>
+  <linearGradient id="ring" x2="1" y2=".6"><stop stop-color="#00f0ff"/><stop offset=".48" stop-color="#647cff"/><stop offset="1" stop-color="#ff2a6d"/></linearGradient>
+  <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#2eefff" stop-opacity="0"/><stop offset=".6" stop-color="#9dfbff" stop-opacity=".44"/><stop offset="1" stop-color="#ff2a6d" stop-opacity="0"/></linearGradient>
+  <pattern id="hash-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+    <path d="M26 0H0V26 M11 13h4m-2-2v4" fill="none" stroke="#69b3dc" stroke-width=".7" opacity=".43"/>
+  </pattern>
+  <pattern id="etch" width="6" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 0H6" stroke="#abf9ff" stroke-width="1" opacity=".48"/>
+  </pattern>
+  <pattern id="diagonals" width="9" height="9" patternUnits="userSpaceOnUse">
+    <path d="M-3 3 3-3M0 9 9 0M6 12l6-6" stroke="#4feafa" stroke-opacity=".35" stroke-width="1.4"/>
+  </pattern>
+  <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5" result="blurred"/>
+    <feMerge><feMergeNode in="blurred"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <path id="reactor-shell" d="M845 111 930 162 971 245 913 322 816 345 736 279 742 181Z"/>
+  <symbol id="core-scene" viewBox="0 0 1240 490">
+    <path d="M0 0h1240v490H0z" fill="url(#horizon)"/>
+    <path d="M0 0h1240v490H0z" fill="url(#hash-grid)" opacity=".37"/>
+    <ellipse cx="840" cy="238" rx="367" ry="230" fill="url(#aura)"/>
+    <g fill="#16162b" fill-opacity=".75" stroke="#557292" stroke-width="1">
+      <path d="M477 337v-80h42v-24h18v-32h30v46h39v29h25v-53h26v-55h13v-29h26v23h19v112h37v63Z"/>
+      <path d="M970 337v-82h34v-27h24v-41h19v36h27v-79h23v-16h27v22h22v58h31v-36h19v18h24v-42h20v189Z"/>
+    </g>
+    <g fill="none" stroke="#55b6d0" stroke-width="1" opacity=".49">
+      <path d="M493 265v56m9-56v56m12-56v56m19-64v64m12-92v92m11-99v99m35-56v56m55-78v78m16-89v89m10-141v141m14-136v136m13-137v137m23-46v46"/>
+      <path d="M981 264v58m13-58v58m25-88v88m13-88v88m18-89v89m12-90v90m24-158v158m13-156v156m13-153v153m14-149v149m10-143v143m19-106v106m23-124v124m12-124v124m33-145v145"/>
+    </g>
+    <path d="M0 337H1240V490H0Z" fill="#090b1b" opacity=".74"/>
+    <g fill="none" stroke="#35cbef" opacity=".36">
+      <path d="M0 338h1240M0 348h1240M0 362h1240M0 381h1240M0 407h1240M0 446h1240M0 489h1240"/>
+      <path d="M755 326 108 490m662-164L289 490m496-164L444 490m360-164L575 490m246-164L691 490m147-164L798 490m57-164 52 164m-36-164 142 164m-123-164 248 164M908 326l330 164m-312-164 314 117m-295-117 295 83"/>
+    </g>
+    <g fill="none" stroke-linecap="square">
+      <path d="M462 104h84l43 43h69m-170 9h47l20 20h88m-49 112h62l36-36m-159 84h103l25-25h44m381-66h50l32-32h63m-104-92h-46l-33 33h-64m119 148h-60l-29-29h-48" stroke="#18e7ff" stroke-width="1.4"/>
+      <path d="M504 123h36l45 45h40m480-55h-108l-32 32m144 162h65l31-31h35m-567-28h-61l-34-34h-76m149 163h76l29-29" stroke="#ff438d" stroke-width="1.5"/>
+      <path d="M525 67h107l34 34h87m-99 300h85m215-22h90l39 38h134" stroke="#808bde" stroke-width="1" stroke-dasharray="3 6"/>
+      <path d="M546 78v18m-9-9h18m637 18v20m-10-10h20M659 349v18m-9-9h18m390 40v20m-10-10h20" stroke="#c8f7ff" opacity=".8"/>
+      <path d="M541 60h76m403 34h79m-63 307h97M490 296h80" stroke="url(#ring)" stroke-width="4" stroke-dasharray="1 4 2 3 3 4"/>
+    </g>
+    <g fill="none" stroke="url(#ring)">
+      <path d="M688 135v-42h42l38-38h57m44 0h63l38 38h35v43m0 168v46h-35l-43 43h-55m-53 0h-54l-40-40h-37v-40" stroke-width="2"/>
+      <path d="M695 131v-31h29m274 31v-31h-28M696 322v24h29m272-26v23h-28" stroke-width=".9"/>
+      <ellipse cx="845" cy="374" rx="173" ry="39" opacity=".65"/>
+      <ellipse cx="845" cy="374" rx="134" ry="27" stroke-width="2" stroke-dasharray="42 7 15 5 75 8"/>
+      <ellipse cx="845" cy="374" rx="99" ry="18" opacity=".78"/>
+      <path d="M702 388h80m124 0h76m-230-33h38m108 0h41" stroke-width="2"/>
+    </g>
+    <path d="M824 42h41l52 332q-72 25-144 0Z" fill="url(#beam)" opacity=".42"/>
+    <path d="M845 47v343M664 226h363" stroke="#acfdff" opacity=".55" stroke-dasharray="2 5"/>
+    <g transform="rotate(-18 845 226)" fill="none">
+      <ellipse cx="845" cy="226" rx="204" ry="65" stroke="#00efff" stroke-width="1" opacity=".6"/>
+      <ellipse cx="845" cy="226" rx="194" ry="55" stroke="url(#ring)" stroke-width="3" stroke-dasharray="99 12 25 12 110 32 38 21"/>
+      <ellipse cx="845" cy="226" rx="217" ry="71" stroke="#f548a2" stroke-dasharray="3 7" opacity=".64"/>
+    </g>
+    <g class="orbit" fill="none">
+      <circle cx="845" cy="226" r="159" stroke="#60cfff" stroke-width="8" pathLength="360" stroke-dasharray="1 3" opacity=".67"/>
+      <circle cx="845" cy="226" r="151" stroke="#75ffff" stroke-width="2" pathLength="360" stroke-dasharray="33 16 11 17 60 48 29 42 61 43" opacity=".9"/>
+      <circle cx="845" cy="226" r="168" stroke="#ff2a6d" stroke-width="2" pathLength="360" stroke-dasharray="55 21 8 85 44 19 7 121"/>
+      <path d="M845 53v15m0 316v15m-173-173h15m316 0h15" stroke="#fafbff" stroke-width="2"/>
+    </g>
+    <g class="shard">
+      <use href="#reactor-shell" transform="translate(-7 5)" fill="none" stroke="#ff2a6d" stroke-width="2" opacity=".84"/>
+      <use href="#reactor-shell" transform="translate(5 -4)" fill="none" stroke="#3ff7ff" stroke-width="2" opacity=".83"/>
+      <use href="#reactor-shell" fill="#16183c" stroke="url(#ring)" stroke-width="2.6" filter="url(#halo)"/>
+      <g stroke="url(#ring)" stroke-width="1.3">
+        <path d="M845 111 930 162 871 205 786 172Z" fill="url(#glass)"/>
+        <path d="M930 162 971 245 912 277 871 205Z" fill="#276fb5" fill-opacity=".77"/>
+        <path d="M971 245 913 322 912 277Z" fill="#af245e" fill-opacity=".73"/>
+        <path d="M913 322 816 345 838 284 912 277Z" fill="#351f69"/>
+        <path d="M816 345 736 279 838 284Z" fill="#245099"/>
+        <path d="M736 279 742 181 786 172 799 243Z" fill="#159aab" fill-opacity=".60"/>
+        <path d="M742 181 845 111 786 172Z" fill="#00bacc" fill-opacity=".40"/>
+        <path d="M786 172 871 205 912 277 838 284 799 243Z" fill="url(#glass)"/>
+      </g>
+      <use href="#reactor-shell" fill="url(#etch)" opacity=".61"/>
+      <path d="M847 163 902 222 867 292 805 240Z" fill="#26eaff" fill-opacity=".25" stroke="#c6fbff" stroke-width="2"/>
+      <path d="M848 180 879 224 857 269 827 233Z" fill="#bafaff" fill-opacity=".7" stroke="#e9ffff" stroke-width="2.5" filter="url(#halo)"/>
+      <path d="M850 197 867 226 854 255 839 232Z" fill="#f0ffff"/>
+      <path d="M742 181h30m145 35h46m-218 36h31m134 19h37m-142 21h32m1-154h42" stroke="#f0feff" stroke-width="2" stroke-dasharray="7 3" opacity=".74"/>
+      <path d="M717 204h72m121 28h63m-231 65h38" stroke="#ff2a6d" stroke-width="3" opacity=".86"/>
+      <path d="M719 207h44m193 27h39m-252 66h17" stroke="#00f0ff" stroke-width="2"/>
+    </g>
+    <g fill="none">
+      <path d="M1044 166c36 54-24 112-162 145-113 27-201 21-229-12" stroke="url(#ring)" stroke-width="3" filter="url(#halo)"/>
+      <path d="M1036 177c24 42-38 98-152 125-116 28-194 20-225-8" stroke="#b0f7ff" stroke-width="1.1" stroke-dasharray="2 5"/>
+      <path d="M603 189l18 13-17 19-16-15Zm443-37 13 20-18 11-9-21Zm-32 154 19 8-15 20-14-13Zm-320 6 16 12-11 14-13-8Z" fill="#0b3c61" stroke="#28ddff"/>
+      <path d="M569 234h52v25h-52zm472-91h62v20h-62zm-59 185h65v17h-65zm-299-193h41v27h-41z" fill="url(#diagonals)" stroke="#9fd4ea" stroke-opacity=".58"/>
+    </g>
+    <g fill="#d4feff">
+      <path d="M730 129h4v4h-4zm301 72h4v4h-4zm-92 152h4v4h-4zm-182-16h3v3h-3zm-169-166h3v3h-3zm575 68h3v3h-3zm-106 75h4v4h-4zm-237-247h4v4h-4z"/>
+      <path d="M575 207h24v2h-24zm462 30h30v2h-30zm12 18h13v2h-13zm-355 20h22v2h-22z" fill="#ff5498"/>
+    </g>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 30 30">
+    <path d="M15 1 28 8v14l-13 7L2 22V8Z M15 5l9 5v10l-9 5-9-5V10Z M11 14l4-5 4 5-4 7Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M0 15h9m12 0h9" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+  <symbol id="file-pdf" viewBox="0 0 28 30">
+    <path d="M4 2h14l6 6v20H4ZM18 2v6h6M7 22c1-4 9-5 11-3s-4 4-6-1c-3-6 2-9 2-5 0 3-5 10-7 9Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="file-ipynb" viewBox="0 0 28 30">
+    <path d="M6 3h18v24H6ZM3 8h5M3 14h5M3 20h5M13 11l-3 4 3 4m5-8 3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+  </symbol>
+  <symbol id="file-csv" viewBox="0 0 28 30">
+    <path d="M4 2h15l5 5v21H4ZM19 2v5h5M8 11h2m4 0h2m4 0h1M8 17h2m4 0h2m4 0h1M8 23h2m4 0h2m4 0h1M11 19l-1 2m7-2-1 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="file-pptx" viewBox="0 0 28 30">
+    <path d="M3 4h22v17H3Zm11 17v6m-5 0h10M6 17l5-5 4 2 6-6m-4 0h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="file-docx" viewBox="0 0 28 30">
+    <path d="M5 2h13l6 6v20H5ZM18 2v6h6M9 12h11M9 16h11M9 20h11M9 24h7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="file-xlsx" viewBox="0 0 28 30">
+    <path d="M3 4h22v22H3ZM3 10h22M3 15h22M3 20h22M10 10v16m7-16v16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M10 15h7v5h-7z" fill="currentColor" opacity=".56"/>
+  </symbol>
+  <symbol id="file-carpeta" viewBox="0 0 28 30">
+    <path d="M3 7h8l3 3h11v15H3Zm0 6h22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+</defs>
+</svg>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>Aula virtual</div>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#curso" data-course="0">Curso</a>
+      <a href="#tarea" data-task="0">Tarea</a>
+    </nav>
+    <div class="profile">Estudiante</div>
+  </div>
+</header>
+<main class="wrap" id="contenido" tabindex="-1"></main>
+<footer><div class="wrap mono">Ciclo 2026-II / Semana 8 <span class="barcode" aria-hidden="true"></span></div></footer>
+<div class="notice mono" role="status" id="notice"></div>
+<script>
+'use strict';
+const courses = [
+  ['Robótica Aplicada', 'Teoría y práctica'],
+  ['Astronomía General', 'Teoría y práctica'],
+  ['Diseño de Ciudades', 'Teoría'],
+  ['Historia del Cine', 'Teoría'],
+  ['Teoría Musical', 'Teoría y práctica']
+];
+const materials = [
+  [0, 1, 'Introducción al aprendizaje automático', 'PDF', '1,2 MB', '2026-08-24', 'T'],
+  [0, 1, 'Entorno de trabajo con Python', 'IPYNB', '84 KB', '2026-08-27', 'P'],
+  [0, 2, 'Preparación y limpieza de datos', 'PPTX', '2,4 MB', '2026-08-31', 'T'],
+  [0, 2, 'Datos de viviendas', 'CSV', '310 KB', '2026-09-02', 'P'],
+  [0, 2, 'Guía de limpieza de datos', 'DOCX', '62 KB', '2026-09-03', 'P'],
+  [0, 3, 'Regresión lineal', 'PDF', '960 KB', '2026-09-07', 'T'],
+  [0, 3, 'Ajuste de una regresión lineal', 'IPYNB', '146 KB', '2026-09-10', 'P'],
+  [0, 4, 'Regresión logística', 'PPTX', '1,8 MB', '2026-09-14', 'T'],
+  [0, 4, 'Datos de clasificación binaria', 'CSV', '205 KB', '2026-09-16', 'P'],
+  [0, 4, 'Ejercicios de clasificación', 'PDF', '524 KB', '2026-09-17', 'P'],
+  [0, 5, 'Árboles de decisión', 'PDF', '1,4 MB', '2026-09-21', 'T'],
+  [0, 5, 'Entrenamiento y poda de árboles', 'IPYNB', '228 KB', '2026-09-24', 'P'],
+  [0, 6, 'Bosques aleatorios', 'PPTX', '3,1 MB', '2026-09-28', 'T'],
+  [0, 6, 'Ejemplos de ensambles', 'Carpeta', '2,8 MB', '2026-10-01', 'P'],
+  [0, 7, 'Validación cruzada', 'PDF', '890 KB', '2026-10-05', 'T'],
+  [0, 7, 'Comparación de modelos', 'IPYNB', '316 KB', '2026-10-07', 'P'],
+  [0, 7, 'Resultados de validación', 'XLSX', '51 KB', '2026-10-08', 'P'],
+  [0, 8, 'Métricas de clasificación', 'PDF', '1,6 MB', '2026-10-12', 'T'],
+  [0, 8, 'Plantilla de evaluación', 'XLSX', '46 KB', '2026-10-13', 'P'],
+  [0, 8, 'Práctica de matriz de confusión', 'IPYNB', '248 KB', '2026-10-15', 'P'],
+  [1, 7, 'Método de máxima verosimilitud', 'PPTX', '1,7 MB', '2026-10-07', 'T'],
+  [1, 8, 'Sesgo y varianza de estimadores', 'PDF', '780 KB', '2026-10-15', 'T'],
+  [2, 7, 'Análisis del entorno', 'PDF', '640 KB', '2026-10-06', 'T'],
+  [2, 8, 'Plantilla de matriz FODA', 'DOCX', '94 KB', '2026-10-14', 'T'],
+  [3, 7, 'Lectura sobre estados financieros', 'PDF', '830 KB', '2026-10-09', 'T'],
+  [3, 8, 'Ejercicios de flujo de caja', 'XLSX', '72 KB', '2026-10-14', 'T']
+].map(([course, week, name, type, size, date, source], id) => ({id, course, week, name, type, size, date, source}));
+const tasks = [
+  {course: 0, name: 'Trabajo encargado 2', due: '2026-10-16T23:59:00-05:00', file: '.pdf',
+    steps: ['Entrena una regresión logística y un árbol de decisión con los mismos datos de clasificación binaria.', 'Compara la precisión y la exhaustividad de ambos modelos. Incluye sus matrices de confusión.', 'Explica qué modelo elegirías y entrega el informe en un PDF.']},
+  {course: 1, name: 'Propiedades de estimadores', due: '2026-10-19T18:00:00-05:00', file: '.pdf',
+    steps: ['Calcula el sesgo y la varianza de los dos estimadores estudiados en clase.', 'Compara sus errores cuadráticos medios y entrega el desarrollo en PDF.']},
+  {course: 2, name: 'Matriz FODA', due: '2026-10-23T23:59:00-05:00', file: '.docx',
+    steps: ['Completa la plantilla con las fortalezas, oportunidades, debilidades y amenazas del caso revisado en clase.', 'Justifica los factores elegidos y entrega la matriz en un documento de Word.']},
+  {course: 3, name: 'Control de lectura', due: '2026-10-14T23:59:00-05:00', file: '.pdf', submitted: true,
+    steps: ['Resume las diferencias entre el balance general y el estado de resultados.', 'Incluye un ejemplo de una partida de cada estado y entrega tus respuestas en PDF.']}
+];
+const today = '2026-10-15';
+const now = Date.parse(today + 'T20:40:00-05:00');
+const main = document.querySelector('main');
+const notice = document.querySelector('#notice');
+const dayFormat = new Intl.DateTimeFormat('es-PE', {day: 'numeric', month: 'short', timeZone: 'America/Lima'});
+const dueFormat = new Intl.DateTimeFormat('es-PE', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Lima'});
+const dateText = date => dayFormat.format(new Date(date + 'T12:00:00-05:00'));
+const uploaded = material => '<time datetime="' + material.date + '">' + dateText(material.date) + '</time>';
+const dueText = task => dueFormat.format(new Date(task.due));
+const deadline = task => '<time datetime="' + task.due + '">' + dueText(task) + '</time>';
+const sourceText = material => material.source === 'T' ? 'Teoría' : 'Práctica';
+const statusText = task => task.submitted ? 'Entregado' : 'Pendiente';
+const courseLink = (i, name = courses[i][0]) => '<a href="#curso" data-course="' + i + '">' + name + '</a>';
+const taskLink = i => '<a href="#tarea" data-task="' + i + '">' + tasks[i].name + '</a>';
+const downloadButton = material => '<button class="action" type="button" data-download="' + material.id + '" aria-label="Descargar: ' + material.name + '" title="Descargar ficha de muestra">Descargar</button>';
+const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es');
+let noticeTimer;
+let activeView;
+
+const uniqueTypes = ['PDF', 'IPYNB', 'CSV', 'PPTX', 'DOCX', 'XLSX', 'Carpeta'];
+const primaryTopics = [
+  'Introducción al aprendizaje automático', 'Preparación de datos', 'Regresión lineal', 'Clasificación',
+  'Árboles de decisión', 'Métodos de ensamble', 'Validación cruzada', 'Evaluación de clasificadores'
+];
+const otherTopics = [
+  null,
+  {7: 'Máxima verosimilitud', 8: 'Propiedades de estimadores'},
+  {7: 'Análisis del entorno', 8: 'Matriz FODA'},
+  {7: 'Estados financieros', 8: 'Flujo de caja'}
+];
+const sectionName = (course, week) => course === 0 ? primaryTopics[week - 1] : otherTopics[course]?.[week];
+const scene = () => '<div class="scene-field" aria-hidden="true"><svg viewBox="0 0 1240 490" focusable="false"><use href="#core-scene"/></svg></div>';
+const fileKind = m => '<span class="file-kind" data-type="' + m.type + '"><svg class="file-icon" viewBox="0 0 28 30" aria-hidden="true" focusable="false"><use href="#file-' + m.type.toLowerCase() + '"/></svg>' + m.type + '</span>';
+
+function courseCard(index) {
+  const [name, parts] = courses[index];
+  const latest = recentMaterials.find(m => m.course === index);
+  const nextTask = tasks.find(task => task.course === index && !task.submitted);
+  return `<a class="course-card" href="#curso" data-course="${index}">
+    <h3>${name}</h3><p>${parts}</p>
+    <dl class="meta">
+      <div><dt>Última subida</dt><dd>${latest ? uploaded(latest) : 'Sin contenido aún'}</dd></div>
+      <div><dt>Próxima entrega</dt><dd>${nextTask ? deadline(nextTask) : 'Sin entregas pendientes'}</dd></div>
+    </dl>
+  </a>`;
+}
+
+const recentMaterials = [...materials].sort((a, b) => b.date.localeCompare(a.date));
+
+function renderHome() {
+  const next = tasks.find(task => !task.submitted);
+  const recent = recentMaterials.slice(0, 4);
+  let hero = '';
+  if (next) {
+    const minutes = Math.floor((Date.parse(next.due) - now) / 60000);
+    const hours = Math.floor(minutes / 60);
+    const remainder = String(minutes % 60).padStart(2, '0');
+    hero = `<section class="hero" aria-labelledby="next-title">
+      ${scene()}
+      <div class="hero-copy">
+        <div class="rail"><h1 class="tag" tabindex="-1">Inicio</h1>
+          <p class="meta"><time datetime="${today}T20:40:00-05:00">Jue 15 oct 2026 · 20:40</time></p>
+        </div>
+        <p class="flag">Próxima entrega</p>
+        <h2 id="next-title" class="hero-title">${next.name}<span class="ghost" aria-hidden="true">${next.name}</span></h2>
+        <p class="hero-course">${courseLink(next.course)}</p>
+        <div class="countdown">
+          <div>
+            <p class="timer-label mono">Tiempo restante</p>
+            <p class="digits">${hours} <small>h</small> ${remainder} <small>min</small></p>
+            <p class="deadline"><time datetime="${next.due}">${next.due.startsWith('2026-10-16') ? 'Mañana, 23:59' : dueText(next)}</time></p>
+          </div>
+          <a class="action primary" href="#tarea" data-task="${tasks.indexOf(next)}">Ver tarea <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-aside">
+        <div class="hero-terminal terminal-top"><p class="meta">Ciclo 2026-II</p><strong>Semana 8</strong></div>
+        <div class="hero-terminal"><p class="meta">${courses[next.course][1]}</p><strong>${statusText(next)}</strong><span class="barcode" aria-hidden="true"></span></div>
+      </div>
+    </section>`;
+  }
+  main.innerHTML = `${hero || `<header class="lede">${scene()}<h1 tabindex="-1">Inicio</h1><p class="meta">Sin entregas pendientes</p></header>`}
+  <section class="section" aria-labelledby="recent-title">
+    <div class="section-head"><h2 id="recent-title">Subido recientemente</h2></div>
+    <ul class="stack">${recent.map(m => `<li class="recent-row">
+      ${fileKind(m)}<span class="file-name">${m.name}</span>
+      <span class="recent-course">${courseLink(m.course)}</span>
+      <span class="meta">${m.date === today ? '<span class="fresh">Nuevo</span> · ' : ''}${uploaded(m)}</span>
+      ${downloadButton(m)}
+    </li>`).join('')}</ul>
+  </section>
+  <section class="section" aria-labelledby="courses-title">
+    <div class="section-head"><h2 id="courses-title">Mis cursos</h2></div>
+    <div class="course-grid">${courses.map((_, index) => courseCard(index)).join('')}</div>
+  </section>
+  <section class="section" aria-labelledby="agenda-title">
+    <div class="section-head"><h2 id="agenda-title">Entregas</h2></div>
+    <ul class="agenda stack">${tasks.map((task, i) => `<li>
+      <strong>${taskLink(i)}</strong><span>${courses[task.course][0]}</span>
+      <span class="meta">${deadline(task)}</span>
+      <span class="${task === next ? 'urgent' : 'meta'}">${statusText(task)}</span>
+    </li>`).join('')}</ul>
+  </section>
+  <details class="archive"><summary>Ciclos anteriores</summary><ul><li>Taller de Cuento</li><li>Filosofía Antigua</li></ul></details>`;
+}
+
+function renderCourse(index) {
+  const [name, parts] = courses[index];
+  const available = recentMaterials.filter(m => m.course === index);
+  const types = uniqueTypes.filter(type => available.some(m => m.type === type));
+  const assignments = tasks.filter(task => task.course === index);
+  main.innerHTML = `<nav class="crumb" aria-label="Ruta de navegación"><a href="#inicio">‹ Volver a Inicio</a></nav>
+    <header class="lede">
+      ${scene()}<p class="meta">Ciclo 2026-II / Semana 8</p>
+      <h1 tabindex="-1">${name}</h1><p>${parts}</p>
+    </header>
+    <div class="controls">
+      <label>Buscar materiales<input type="search" id="search" placeholder="Nombre, tema o tipo" ${available.length ? '' : 'disabled'}></label>
+      <label>Tipo de material<select id="type" ${available.length ? '' : 'disabled'}><option value="">Todos los tipos</option>${types.map(type => '<option>' + type + '</option>').join('')}</select></label>
+    </div>
+    <section aria-labelledby="results-title">
+      <h2 id="results-title" class="results-title">Materiales del curso</h2>
+      <p id="result-count" class="result-count meta" role="status"></p>
+      <div id="materials"></div>
+    </section>
+    ${assignments.length ? `<section class="course-deliveries" aria-labelledby="course-deliveries">
+      <div class="section-head"><h2 id="course-deliveries">Entregas del curso</h2></div>
+      <ul class="stack">${assignments.map(task => `<li>${taskLink(tasks.indexOf(task))} <span class="meta">${deadline(task)} · ${statusText(task)}</span></li>`).join('')}</ul>
+    </section>` : ''}`;
+  const search = main.querySelector('#search');
+  const type = main.querySelector('#type');
+  const resultCount = main.querySelector('#result-count');
+  const resultList = main.querySelector('#materials');
+
+  function updateResults() {
+    const query = normalize(search.value.trim());
+    const results = available.filter(m =>
+      (!type.value || m.type === type.value) &&
+      normalize([m.name, m.type, 'Tema ' + m.week, 'Semana ' + m.week, sectionName(index, m.week), sourceText(m)].join(' ')).includes(query)
+    );
+    resultCount.textContent = !available.length ? 'Este curso aún no tiene materiales.' :
+      !results.length ? 'No se encontraron materiales.' :
+      results.length === 1 ? '1 material' : results.length + ' materiales';
+    const sections = Map.groupBy(results, m => m.week);
+    resultList.innerHTML = [...sections].map(([week, files], i) => `<details class="topic" ${i === 0 || query || type.value ? 'open' : ''}>
+      <summary><span>Tema ${week}</span> ${sectionName(index, week)}</summary>
+      <ul class="stack">${files.map(m => `<li class="material">
+        ${fileKind(m)}<span class="file-name">${m.name}</span>
+        <span class="meta">${sourceText(m)} · ${m.size} · ${uploaded(m)}${m.date === today ? ' · <span class="fresh">Nuevo</span>' : ''}</span>
+        ${downloadButton(m)}
+      </li>`).join('')}</ul>
+    </details>`).join('');
+  }
+
+  search.addEventListener('input', updateResults);
+  type.addEventListener('change', updateResults);
+  updateResults();
+}
+function renderTask(index) {
+  const task = tasks[index];
+  const urgent = !task.submitted && Date.parse(task.due) - now < 36 * 3600000;
+  main.innerHTML = `<nav class="crumb" aria-label="Ruta de navegación">
+    <a href="#inicio">‹ Volver a Inicio</a>${courseLink(task.course, 'Ver curso')}
+  </nav>
+  <header class="lede">
+    ${scene()}<p class="meta">${courses[task.course][0]}</p>
+    <h1 tabindex="-1">${task.name}</h1>
+  </header>
+  <div class="task-grid">
+    <section class="task-panel cut">
+      <h2>Instrucciones</h2>
+      <ol>${task.steps.map(step => '<li>' + step + '</li>').join('')}</ol>
+    </section>
+    <section class="task-panel cut">
+      <h2>Detalles de la entrega</h2>
+      <dl>
+        <dt>Fecha límite</dt><dd class="${urgent ? 'urgent' : ''}">${deadline(task)}</dd>
+        <dt>Estado</dt><dd id="task-status" aria-live="polite">${statusText(task)}</dd>
+      </dl>
+    </section>
+    ${task.submitted ? '' : `<section class="task-panel cut upload">
+      <h2>Subir archivo</h2>
+      <p>Entrega simulada. El archivo se queda en tu dispositivo.</p>
+      <form id="upload-form">
+        <div id="drop" class="drop">
+          <label for="file">Elige un archivo ${task.file.slice(1).toUpperCase()}</label>
+          <input id="file" type="file" accept="${task.file}" aria-describedby="file-status">
+          <p class="meta" id="file-status" role="status">También puedes arrastrarlo aquí.</p>
+        </div>
+        <button type="submit" class="action primary" disabled>Simular entrega</button>
+      </form>
+    </section>`}
+  </div>`;
+  if (task.submitted) return;
+
+  const form = document.querySelector('#upload-form');
+  const fileInput = document.querySelector('#file');
+  const fileStatus = document.querySelector('#file-status');
+  const submit = form.querySelector('button');
+  const drop = document.querySelector('#drop');
+  let selected = null;
+
+  function selectFile(files) {
+    const file = files[0];
+    selected = files.length === 1 && file.name.toLowerCase().endsWith(task.file) ? file : null;
+    fileStatus.textContent = selected ? 'Archivo listo: ' + selected.name :
+      file ? 'Elige un solo archivo ' + task.file.slice(1).toUpperCase() + '.' : 'También puedes arrastrarlo aquí.';
+    if (!selected) fileInput.value = '';
+    if (file && !selected) fileInput.setAttribute('aria-invalid', 'true');
+    else fileInput.removeAttribute('aria-invalid');
+    submit.disabled = !selected;
+  }
+  fileInput.addEventListener('change', () => selectFile(fileInput.files));
+  drop.addEventListener('dragover', event => {
+    event.preventDefault();
+    if (!task.submitted) drop.classList.add('drag');
+  });
+  drop.addEventListener('dragleave', event => {
+    if (!drop.contains(event.relatedTarget)) drop.classList.remove('drag');
+  });
+  drop.addEventListener('drop', event => {
+    event.preventDefault();
+    if (task.submitted) return;
+    drop.classList.remove('drag');
+    fileInput.value = '';
+    selectFile(event.dataTransfer.files);
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!selected) return;
+    task.submitted = true;
+    document.querySelector('#task-status').textContent = statusText(task);
+    fileStatus.textContent = 'Entrega simulada: ' + selected.name;
+    fileInput.disabled = true;
+    submit.disabled = true;
+  });
+}
+
+function renderRoute(focus = false) {
+  const hash = location.hash;
+  if (hash === '#contenido') return;
+  const route = hash === '#curso' ? 'curso' : hash === '#tarea' ? 'tarea' : 'inicio';
+  const index = history.state?.index ?? 0;
+  const key = route + ':' + index;
+  if (activeView === key) return;
+  activeView = key;
+  for (const link of document.querySelectorAll('.nav a')) {
+    if (link.hash === '#' + route) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  notice.textContent = '';
+  if (route === 'curso') renderCourse(index);
+  else if (route === 'tarea') renderTask(index);
+  else renderHome();
+  main.classList.remove('arrival');
+  void main.offsetWidth;
+  main.classList.add('arrival');
+  const title = main.querySelector('h1');
+  document.title = title.textContent + ' | Aula virtual';
+  if (focus) {
+    window.scrollTo(0, 0);
+    title.focus({preventScroll: true});
+  }
+}
+
+document.addEventListener('click', event => {
+  const skip = event.target.closest('.skip');
+  if (skip) {
+    event.preventDefault();
+    main.focus();
+    return;
+  }
+  const routeLink = event.target.closest('a[data-course], a[data-task]');
+  if (routeLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+    event.preventDefault();
+    const index = Number(routeLink.dataset.course ?? routeLink.dataset.task);
+    if (location.hash !== routeLink.hash || (history.state?.index ?? 0) !== index) {
+      history.pushState({index}, '', routeLink.hash);
+      renderRoute(true);
+    }
+  }
+  const button = event.target.closest('[data-download]');
+  if (!button) return;
+  const material = materials[Number(button.dataset.download)];
+  const sample = ['Ficha de muestra', material.name, courses[material.course][0], 'Semana ' + material.week,
+    sourceText(material), material.type + ' · ' + material.size, 'Subido el ' + dateText(material.date)].join('\n');
+  const url = URL.createObjectURL(new Blob([sample], {type: 'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = material.name + ' - ficha de muestra.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notice.textContent = 'Descarga iniciada: ficha de muestra de «' + material.name + '».';
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { notice.textContent = ''; }, 4500);
+});
+window.addEventListener('hashchange', () => renderRoute(true));
+window.addEventListener('popstate', () => renderRoute(true));
+renderRoute();
+</script>
+</body>
+</html>

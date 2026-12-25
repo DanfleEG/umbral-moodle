@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio | Aula virtual</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #090d17;
+  --panel: #111a2a;
+  --line: #334259;
+  --control: #687b92;
+  --text: #f0f4fc;
+  --muted: #b0bfd3;
+  --yellow: #edff50;
+  --cyan: #71e8ff;
+  --red: #ff858b;
+  --display: "Arial Narrow", "Aptos Narrow", "Roboto Condensed", "Liberation Sans Narrow", system-ui, sans-serif;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*, *::after, *::before { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 74% 5%, #172237, transparent 52%), var(--bg);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+a { color: var(--cyan); text-underline-offset: .22em; }
+button, select, input { font: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; z-index: 3; top: 8px; left: 12px; padding: 10px; background: var(--bg); }
+.skip:not(:focus) { clip-path: inset(50%); }
+.wrap { width: min(1232px, calc(100% - 80px)); margin-inline: auto; }
+.top { background: #0b111d; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 40px; min-height: 70px; }
+.brand { display: flex; align-items: center; gap: 11px; font: 800 24px/1 var(--display); text-transform: uppercase; }
+.brand::before {
+  content: ""; width: 23px; height: 24px; background: var(--yellow);
+  clip-path: polygon(0 30%, 30% 0, 100% 0, 100% 24%, 38% 24%, 24% 38%, 24% 100%, 0 100%, 0 62%, 45% 62%, 60% 46%, 100% 46%, 100% 70%, 70% 100%, 45% 100%, 45% 76%, 62% 76%, 74% 62%, 0 62%);
+}
+.nav { display: flex; gap: 25px; align-self: stretch; }
+.nav a { display: flex; align-items: center; border-bottom: 3px solid transparent; padding: 3px 4px 0; color: var(--muted); text-decoration: none; font-weight: 650; }
+.nav a[aria-current] { border-color: var(--yellow); color: var(--yellow); }
+.profile { margin-left: auto; color: var(--muted); display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.profile::before { content: ""; width: 10px; height: 10px; border: 1px solid var(--cyan); transform: rotate(45deg); }
+main { padding-block: 27px 58px; min-height: 75vh; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, .hero-title { font-family: var(--display); font-weight: 900; line-height: .99; }
+h1 { font-size: clamp(42px, 5vw, 65px); letter-spacing: -.035em; }
+h2 { font-size: clamp(29px, 3.3vw, 42px); letter-spacing: -.025em; }
+h3 { font-size: 18px; line-height: 1.25; }
+.mono, .meta, .chip { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 14px; }
+.meta { color: var(--muted); }
+.heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 22px; }
+.heading .meta { padding-bottom: 2px; }
+.heading .meta strong { color: var(--yellow); }
+.home-title { text-transform: uppercase; }
+.section { margin-top: 35px; }
+.section-head { display: flex; align-items: center; gap: 13px; margin-bottom: 15px; }
+.section-head::before { content: ""; width: 7px; height: 23px; background: var(--yellow); transform: skew(-13deg); flex: none; }
+.section-head::after { content: ""; height: 1px; flex: 1; background: var(--line); margin-left: 8px; }
+.cut { position: relative; isolation: isolate; --edge: var(--line); --surface: var(--panel); --corner: 16px; }
+.cut::before, .cut::after { content: ""; position: absolute; z-index: -1; pointer-events: none; clip-path: polygon(0 0, calc(100% - var(--corner)) 0, 100% var(--corner), 100% 100%, var(--corner) 100%, 0 calc(100% - var(--corner))); }
+.cut::before { inset: 0; background: var(--edge); }
+.cut::after { inset: 1px; background: var(--surface); }
+.hero {
+  --edge: var(--yellow);
+  --surface: linear-gradient(112deg, #192435 0%, #121b2c 55%, #222925 100%);
+  --corner: 29px;
+  display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch;
+  padding: 26px 31px; min-height: 274px;
+}
+.hero-copy { align-self: center; }
+.flag { display: inline-flex; align-items: center; gap: 8px; color: var(--red); font-size: 14px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.flag::before { content: ""; height: 8px; width: 8px; background: currentColor; transform: rotate(45deg); margin-inline: 2px; }
+.hero-title { margin: 11px 0 8px; font-size: clamp(41px, 5.25vw, 75px); text-transform: uppercase; letter-spacing: -.04em; }
+.hero-copy > p { color: var(--muted); font-size: 17px; }
+.action {
+  border: 1px solid var(--control); background: #111b2b; color: var(--cyan);
+  padding: 8px 13px; min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 750; text-decoration: none;
+}
+.action:hover { border-color: var(--cyan); background: #22364b; }
+.primary { background: var(--yellow); color: var(--bg); border-color: var(--yellow); }
+.primary:hover { background: #f6ff9c; border-color: #f6ff9c; }
+.hero .action { margin-top: 18px; padding-inline: 16px; }
+.timer {
+  position: relative; display: grid; place-content: center; text-align: center; min-height: 198px;
+  color: var(--yellow); isolation: isolate; padding: 20px 12px;
+  border-left: 1px solid #687649;
+  background-image: linear-gradient(#a7bd5120 1px, transparent 1px), linear-gradient(90deg, #a7bd5120 1px, transparent 1px);
+  background-size: 22px 22px; background-position: center;
+}
+.timer::before, .timer::after {
+  content: ""; position: absolute; width: 19px; height: 19px; pointer-events: none;
+}
+.timer::before { top: 0; right: 0; border: solid var(--yellow); border-width: 2px 2px 0 0; }
+.timer::after { bottom: 0; left: 0; border: solid var(--yellow); border-width: 0 0 2px 2px; }
+.timer p { margin: 0; }
+.timer .timer-label { color: var(--red); text-transform: uppercase; font-weight: 750; letter-spacing: .08em; }
+.timer .digits { font: 900 clamp(40px, 5.1vw, 75px)/1.03 var(--display); letter-spacing: -.03em; margin-block: 6px 8px; }
+.timer .deadline { color: var(--text); }
+.stack { list-style: none; padding: 0; margin: 0; }
+.recent-row {
+  display: grid; grid-template-columns: 76px minmax(180px, 1.3fr) minmax(155px, 1fr) 126px auto;
+  align-items: center; gap: 12px; padding: 7px 13px; min-height: 58px; border: 1px solid var(--line); border-bottom: 0; background: #101827;
+}
+.recent-row:last-child { border-bottom: 1px solid var(--line); }
+.recent-row:nth-child(even) { background: #141e2e; }
+.recent-row .action { justify-self: end; }
+.file-name { font-weight: 750; }
+.recent-course { color: var(--muted); }
+.chip { color: var(--cyan); display: inline-block; width: fit-content; max-width: 100%; padding: 2px 7px; border: 1px solid var(--line); background: #0d1523; }
+.fresh { color: var(--yellow); }
+.course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.course-card { min-height: 104px; display: grid; gap: 7px; padding: 16px; align-content: center; }
+a.course-card { text-decoration: none; }
+a.course-card:hover { --edge: var(--cyan); }
+a.course-card h3 { text-decoration: underline; text-underline-offset: .2em; }
+.course-card:first-child { --edge: #7b873e; }
+.archive { margin-top: 14px; padding: 10px 13px; border: 1px solid var(--line); }
+.archive summary { cursor: pointer; width: fit-content; color: var(--cyan); }
+.archive ul { margin-bottom: 0; padding-left: 23px; }
+.agenda li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.crumb { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 19px; }
+.crumb a { display: inline-flex; align-items: center; min-height: 28px; }
+.course-heading { margin-bottom: 20px; }
+.course-heading p { margin-top: 10px; }
+.course-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: start; }
+.weeks { padding: 14px; }
+.weeks h2 { font-size: 29px; margin: 4px 0 13px; }
+.week-grid { display: grid; gap: 5px; }
+.week { min-height: 44px; text-align: left; color: var(--text); background: #0d1523; border: 1px solid var(--control); padding-inline: 11px; }
+.week[aria-pressed="true"] { color: var(--bg); background: var(--yellow); border-color: var(--yellow); font-weight: 750; }
+.week:disabled { cursor: default; color: var(--muted); }
+.controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+.controls label { display: grid; gap: 5px; font-size: 14px; font-weight: 650; }
+.controls input, .controls select { width: 100%; min-width: 0; min-height: 46px; padding: 8px 11px; border: 1px solid var(--control); color: var(--text); background: #0d1523; }
+.controls input::placeholder { color: var(--muted); }
+.results-title { margin-bottom: 5px; }
+.result-count { margin-bottom: 12px; }
+.material-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.material { padding: 15px; display: grid; gap: 8px; justify-items: start; align-content: start; }
+.material .action { align-self: end; }
+.course-deliveries { margin-top: 24px; }
+.course-deliveries ul { margin-top: 10px; }
+.course-deliveries li { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); }
+.task-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 15px; margin-top: 19px; }
+.task-panel { padding: 21px; }
+.task-panel h2 { font-size: 32px; margin-bottom: 12px; }
+.task-panel ol { padding-left: 24px; margin-bottom: 0; }
+.task-panel li + li { margin-top: 6px; }
+.task-panel dl { margin: 0; }
+.task-panel dt { color: var(--muted); }
+.task-panel dd { margin: 3px 0 13px; font-weight: 700; }
+.urgent { color: var(--red); }
+.upload { grid-column: 1 / -1; }
+.drop { border: 1px dashed var(--control); padding: 16px; margin-top: 12px; background: #0c1422; }
+.drop.drag { border-color: var(--cyan); background: #20364a; }
+.drop label { display: block; margin-bottom: 5px; font-weight: 650; }
+.drop input { display: block; width: 100%; max-width: 100%; color: var(--muted); padding-block: 4px; }
+.drop input::file-selector-button { background: #21324a; border: 1px solid var(--control); color: var(--text); font: inherit; min-height: 36px; margin-right: 8px; cursor: pointer; }
+.drop p { margin-top: 6px; }
+.upload .action { margin-top: 12px; }
+.action:disabled { background: #273344; border-color: var(--control); color: var(--muted); cursor: default; }
+.notice { position: fixed; right: 18px; bottom: 18px; max-width: min(430px, calc(100% - 36px)); z-index: 2; }
+.notice:not(:empty) { padding: 12px 14px; background: #182639; border: 1px solid var(--cyan); color: var(--text); }
+footer { padding-block: 19px; border-top: 1px solid var(--line); color: var(--muted); }
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 44px); }
+  .hero { padding: 23px; }
+  .recent-row { grid-template-columns: 68px minmax(0, 1.1fr) minmax(0, 1fr) 96px auto; gap: 9px; }
+}
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 32px); }
+  .top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding-top: 12px; }
+  .brand { font-size: 21px; }
+  .nav { grid-row: 2; grid-column: 1 / -1; gap: 21px; min-height: 43px; }
+  .profile { grid-column: 2; grid-row: 1; }
+  main { padding-top: 20px; }
+  .heading { margin-bottom: 16px; }
+  .hero { grid-template-columns: 1fr; gap: 19px; padding: 17px; }
+  .hero-title { max-width: 12ch; }
+  .timer { min-height: 125px; padding-block: 13px; border: 1px solid #687649; }
+  .section { margin-top: 28px; }
+  .recent-row { grid-template-columns: 65px minmax(0, 1fr) auto; padding: 9px; gap: 3px 8px; }
+  .recent-row .chip { grid-column: 1; grid-row: 1; }
+  .recent-row .file-name { grid-column: 2 / -1; grid-row: 1; }
+  .recent-course { grid-column: 2 / -1; grid-row: 2; }
+  .recent-row .meta { grid-column: 1 / 3; grid-row: 3; }
+  .recent-row .action { grid-column: 3; grid-row: 3; }
+  .course-grid, .task-grid, .course-body { grid-template-columns: 1fr; }
+  .course-card { min-height: 84px; }
+  .agenda li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+  .agenda li > :first-child, .agenda li > :nth-child(2) { grid-column: 1 / -1; }
+  .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .week { text-align: center; padding-inline: 2px; font-size: 14px; }
+}
+@media (max-width: 430px) {
+  .controls, .material-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Aula virtual</div>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#curso" data-course="0">Curso</a>
+      <a href="#tarea" data-task="0">Tarea</a>
+    </nav>
+    <div class="profile">Estudiante</div>
+  </div>
+</header>
+<main class="wrap" id="contenido" tabindex="-1"></main>
+<footer><div class="wrap mono">Ciclo 2026-II / Semana 8</div></footer>
+<div class="notice mono" role="status" id="notice"></div>
+<script>
+'use strict';
+const courses = [
+  ['Robótica Aplicada', 'Teoría y práctica'],
+  ['Astronomía General', 'Teoría y práctica'],
+  ['Diseño de Ciudades', 'Teoría'],
+  ['Historia del Cine', 'Teoría'],
+  ['Teoría Musical', 'Teoría y práctica']
+];
+const materials = [
+  [0, 1, 'Introducción al aprendizaje automático', 'PDF', '1,2 MB', '2026-08-24', 'T'],
+  [0, 1, 'Entorno de trabajo con Python', 'IPYNB', '84 KB', '2026-08-27', 'P'],
+  [0, 2, 'Preparación y limpieza de datos', 'PPTX', '2,4 MB', '2026-08-31', 'T'],
+  [0, 2, 'Datos de viviendas', 'CSV', '310 KB', '2026-09-02', 'P'],
+  [0, 2, 'Guía de limpieza de datos', 'DOCX', '62 KB', '2026-09-03', 'P'],
+  [0, 3, 'Regresión lineal', 'PDF', '960 KB', '2026-09-07', 'T'],
+  [0, 3, 'Ajuste de una regresión lineal', 'IPYNB', '146 KB', '2026-09-10', 'P'],
+  [0, 4, 'Regresión logística', 'PPTX', '1,8 MB', '2026-09-14', 'T'],
+  [0, 4, 'Datos de clasificación binaria', 'CSV', '205 KB', '2026-09-16', 'P'],
+  [0, 4, 'Ejercicios de clasificación', 'PDF', '524 KB', '2026-09-17', 'P'],
+  [0, 5, 'Árboles de decisión', 'PDF', '1,4 MB', '2026-09-21', 'T'],
+  [0, 5, 'Entrenamiento y poda de árboles', 'IPYNB', '228 KB', '2026-09-24', 'P'],
+  [0, 6, 'Bosques aleatorios', 'PPTX', '3,1 MB', '2026-09-28', 'T'],
+  [0, 6, 'Ejemplos de ensambles', 'Carpeta', '2,8 MB', '2026-10-01', 'P'],
+  [0, 7, 'Validación cruzada', 'PDF', '890 KB', '2026-10-05', 'T'],
+  [0, 7, 'Comparación de modelos', 'IPYNB', '316 KB', '2026-10-07', 'P'],
+  [0, 7, 'Resultados de validación', 'XLSX', '51 KB', '2026-10-08', 'P'],
+  [0, 8, 'Métricas de clasificación', 'PDF', '1,6 MB', '2026-10-12', 'T'],
+  [0, 8, 'Plantilla de evaluación', 'XLSX', '46 KB', '2026-10-13', 'P'],
+  [0, 8, 'Práctica de matriz de confusión', 'IPYNB', '248 KB', '2026-10-15', 'P'],
+  [1, 7, 'Método de máxima verosimilitud', 'PPTX', '1,7 MB', '2026-10-07', 'T'],
+  [1, 8, 'Sesgo y varianza de estimadores', 'PDF', '780 KB', '2026-10-15', 'T'],
+  [2, 7, 'Análisis del entorno', 'PDF', '640 KB', '2026-10-06', 'T'],
+  [2, 8, 'Plantilla de matriz FODA', 'DOCX', '94 KB', '2026-10-14', 'T'],
+  [3, 7, 'Lectura sobre estados financieros', 'PDF', '830 KB', '2026-10-09', 'T'],
+  [3, 8, 'Ejercicios de flujo de caja', 'XLSX', '72 KB', '2026-10-14', 'T']
+].map(([course, week, name, type, size, date, source], id) => ({id, course, week, name, type, size, date, source}));
+const tasks = [
+  {course: 0, name: 'Trabajo encargado 2', due: '2026-10-16T23:59:00-05:00', file: '.pdf',
+    steps: ['Entrena una regresión logística y un árbol de decisión con los mismos datos de clasificación binaria.', 'Compara la precisión y la exhaustividad de ambos modelos. Incluye sus matrices de confusión.', 'Explica qué modelo elegirías y entrega el informe en un PDF.']},
+  {course: 1, name: 'Propiedades de estimadores', due: '2026-10-19T18:00:00-05:00', file: '.pdf',
+    steps: ['Calcula el sesgo y la varianza de los dos estimadores estudiados en clase.', 'Compara sus errores cuadráticos medios y entrega el desarrollo en PDF.']},
+  {course: 2, name: 'Matriz FODA', due: '2026-10-23T23:59:00-05:00', file: '.docx',
+    steps: ['Completa la plantilla con las fortalezas, oportunidades, debilidades y amenazas del caso revisado en clase.', 'Justifica los factores elegidos y entrega la matriz en un documento de Word.']},
+  {course: 3, name: 'Control de lectura', due: '2026-10-14T23:59:00-05:00', file: '.pdf', submitted: true,
+    steps: ['Resume las diferencias entre el balance general y el estado de resultados.', 'Incluye un ejemplo de una partida de cada estado y entrega tus respuestas en PDF.']}
+];
+const today = '2026-10-15';
+const now = Date.parse(today + 'T20:40:00-05:00');
+const main = document.querySelector('main');
+const notice = document.querySelector('#notice');
+const dayFormat = new Intl.DateTimeFormat('es-PE', {day: 'numeric', month: 'short', timeZone: 'America/Lima'});
+const dueFormat = new Intl.DateTimeFormat('es-PE', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Lima'});
+const dateText = date => dayFormat.format(new Date(date + 'T12:00:00-05:00'));
+const uploaded = material => '<time datetime="' + material.date + '">' + dateText(material.date) + '</time>';
+const dueText = task => dueFormat.format(new Date(task.due));
+const deadline = task => '<time datetime="' + task.due + '">' + dueText(task) + '</time>';
+const sourceText = material => material.source === 'T' ? 'Teoría' : 'Práctica';
+const statusText = task => task.submitted ? 'Entregado' : 'Pendiente';
+const courseLink = (i, name = courses[i][0]) => '<a href="#curso" data-course="' + i + '">' + name + '</a>';
+const taskLink = i => '<a href="#tarea" data-task="' + i + '">' + tasks[i].name + '</a>';
+const downloadButton = material => '<button class="action" type="button" data-download="' + material.id + '" aria-label="Descargar: ' + material.name + '" title="Descargar ficha de muestra">Descargar</button>';
+const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es');
+let noticeTimer;
+let activeView;
+
+function renderHome() {
+  const next = tasks.reduce((first, task) => !task.submitted && (!first || task.due < first.due) ? task : first, null);
+  const recent = [...materials].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+  let hero = '';
+  if (next) {
+    const minutes = Math.floor((Date.parse(next.due) - now) / 60000);
+    const timeLeft = Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0') + ' min';
+    hero = `<section class="hero cut" aria-labelledby="next-title">
+      <div class="hero-copy">
+        <p><span class="flag">Próxima entrega</span></p>
+        <h2 id="next-title" class="hero-title">${next.name}</h2>
+        <p>${courseLink(next.course)}</p>
+        <a class="action primary" href="#tarea" data-task="${tasks.indexOf(next)}">Ver tarea <span aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+      <div class="timer">
+        <p class="timer-label mono">Tiempo restante</p>
+        <p class="digits">${timeLeft}</p>
+        <p class="deadline mono"><time datetime="${next.due}">${next.due.startsWith('2026-10-16') ? 'Mañana, 23:59' : dueText(next)}</time></p>
+      </div>
+    </section>`;
+  }
+  main.innerHTML = `<div class="heading">
+    <h1 class="home-title" tabindex="-1">Inicio</h1>
+    <p class="meta"><strong>Semana 8</strong> / <time datetime="${today}T20:40:00-05:00">Jue 15 oct 2026 · 20:40</time></p>
+  </div>
+  ${hero}
+  <section class="section" aria-labelledby="recent-title">
+    <div class="section-head"><h2 id="recent-title">Subido recientemente</h2></div>
+    <ul class="stack">${recent.map(m => `<li class="recent-row">
+      <span class="chip">${m.type}</span><span class="file-name">${m.name}</span>
+      <span class="recent-course">${courseLink(m.course)}</span>
+      <span class="meta">${m.date === today ? '<span class="fresh">Nuevo</span> · ' : ''}${uploaded(m)}</span>
+      ${downloadButton(m)}
+    </li>`).join('')}</ul>
+  </section>
+  <section class="section" aria-labelledby="courses-title">
+    <div class="section-head"><h2 id="courses-title">Mis cursos</h2></div>
+    <div class="course-grid">${courses.map(([name, parts], i) => `<a class="course-card cut" href="#curso" data-course="${i}">
+      <h3>${name}</h3><p class="meta">${parts}${materials.some(m => m.course === i) ? '' : ' · Sin contenido aún'}</p>
+    </a>`).join('')}</div>
+    <details class="archive"><summary>Ciclos anteriores</summary><ul><li>Taller de Cuento</li><li>Filosofía Antigua</li></ul></details>
+  </section>
+  <section class="section" aria-labelledby="agenda-title">
+    <div class="section-head"><h2 id="agenda-title">Entregas</h2></div>
+    <ul class="agenda stack">${tasks.map((task, i) => `<li>
+      <strong>${taskLink(i)}</strong><span>${courses[task.course][0]}</span>
+      <span class="meta">${deadline(task)}</span>
+      <span class="${task === next ? 'urgent' : 'meta'}">${statusText(task)}</span>
+    </li>`).join('')}</ul>
+  </section>`;
+}
+
+function renderCourse(index) {
+  const [name, parts] = courses[index];
+  const available = materials.filter(material => material.course === index);
+  const types = [...new Set(available.map(material => material.type))].sort((a, b) => a.localeCompare(b, 'es'));
+  const assignments = tasks.filter(task => task.course === index);
+  let week = 8;
+  main.innerHTML = `<nav class="crumb" aria-label="Ruta de navegación"><a href="#inicio">‹ Volver a Inicio</a></nav>
+    <header class="course-heading"><h1 tabindex="-1">${name}</h1><p class="meta">${parts} / Ciclo 2026-II</p></header>
+    <div class="course-body">
+      <nav class="weeks cut" aria-labelledby="weeks-title">
+        <h2 id="weeks-title">Semanas</h2>
+        <div class="week-grid">${Array.from({length: 8}, (_, i) => `<button type="button" class="week" data-week="${i + 1}" aria-pressed="${i + 1 === week}" ${available.length ? '' : 'disabled'}>Semana ${i + 1}</button>`).join('')}</div>
+      </nav>
+      <section aria-labelledby="results-title">
+        <div class="controls">
+          <label>Buscar materiales<input type="search" id="search" placeholder="Nombre, tipo o tema" ${available.length ? '' : 'disabled'}></label>
+          <label>Tipo de material<select id="type" ${available.length ? '' : 'disabled'}><option value="">Todos los tipos</option>${types.map(type => '<option>' + type + '</option>').join('')}</select></label>
+        </div>
+        <h2 id="results-title" class="results-title">Semana 8</h2>
+        <p id="result-count" class="result-count meta" role="status"></p>
+        <ul id="materials" class="material-grid stack"></ul>
+        ${assignments.length ? `<section class="course-deliveries" aria-labelledby="course-deliveries">
+          <h2 id="course-deliveries">Entregas del curso</h2>
+          <ul class="stack">${assignments.map(task => `<li>${taskLink(tasks.indexOf(task))} <span class="meta">${deadline(task)} · ${statusText(task)}</span></li>`).join('')}</ul>
+        </section>` : ''}
+      </section>
+    </div>`;
+  const search = document.querySelector('#search');
+  const type = document.querySelector('#type');
+  const weekButtons = main.querySelectorAll('[data-week]');
+
+  function updateResults() {
+    const query = normalize(search.value.trim());
+    const allWeeks = Boolean(query);
+    const results = available.filter(m =>
+      (allWeeks || m.week === week) &&
+      (!type.value || m.type === type.value) &&
+      normalize([m.name, m.type, 'Semana ' + m.week, sourceText(m)].join(' ')).includes(query)
+    ).sort((a, b) => b.date.localeCompare(a.date));
+    for (const button of weekButtons) {
+      button.setAttribute('aria-pressed', String(!allWeeks && Number(button.dataset.week) === week));
+    }
+    document.querySelector('#results-title').textContent = allWeeks ? 'Resultados en todas las semanas' : 'Semana ' + week;
+    document.querySelector('#result-count').textContent = !available.length ? 'Este curso aún no tiene materiales.' :
+      results.length === 0 ? 'No se encontraron materiales.' :
+      results.length === 1 ? '1 material' : results.length + ' materiales';
+    document.querySelector('#materials').innerHTML = results.map(m => `<li class="material cut">
+      <span class="chip">${m.type}</span><h3>${m.name}</h3>
+      <p class="meta">${sourceText(m)} · ${m.size} · ${uploaded(m)}${allWeeks ? ' · Semana ' + m.week : ''}</p>
+      ${m.date === today ? '<span class="mono fresh">Nuevo</span>' : ''}
+      ${downloadButton(m)}
+    </li>`).join('');
+  }
+  for (const button of weekButtons) {
+    button.addEventListener('click', () => {
+      week = Number(button.dataset.week);
+      search.value = '';
+      updateResults();
+    });
+  }
+  search.addEventListener('input', updateResults);
+  type.addEventListener('change', updateResults);
+  updateResults();
+}
+
+function renderTask(index) {
+  const task = tasks[index];
+  const urgent = !task.submitted && Date.parse(task.due) - now < 36 * 3600000;
+  main.innerHTML = `<nav class="crumb" aria-label="Ruta de navegación">
+    <a href="#inicio">‹ Volver a Inicio</a>${courseLink(task.course, 'Ver curso')}
+  </nav>
+  <header class="course-heading">
+    <h1 tabindex="-1">${task.name}</h1>
+    <p class="meta">${courses[task.course][0]}</p>
+  </header>
+  <div class="task-grid">
+    <section class="task-panel cut">
+      <h2>Instrucciones</h2>
+      <ol>${task.steps.map(step => '<li>' + step + '</li>').join('')}</ol>
+    </section>
+    <section class="task-panel cut">
+      <h2>Detalles de la entrega</h2>
+      <dl>
+        <dt>Fecha límite</dt><dd class="${urgent ? 'urgent' : ''}">${deadline(task)}</dd>
+        <dt>Estado</dt><dd id="task-status" aria-live="polite">${statusText(task)}</dd>
+      </dl>
+    </section>
+    ${task.submitted ? '' : `<section class="task-panel cut upload">
+      <h2>Subir archivo</h2>
+      <p>Entrega simulada. El archivo se queda en tu dispositivo.</p>
+      <form id="upload-form">
+        <div id="drop" class="drop">
+          <label for="file">Elige un archivo ${task.file.slice(1).toUpperCase()}</label>
+          <input id="file" type="file" accept="${task.file}" aria-describedby="file-status">
+          <p class="meta" id="file-status" role="status">También puedes arrastrarlo aquí.</p>
+        </div>
+        <button type="submit" class="action primary" disabled>Simular entrega</button>
+      </form>
+    </section>`}
+  </div>`;
+  if (task.submitted) return;
+
+  const form = document.querySelector('#upload-form');
+  const fileInput = document.querySelector('#file');
+  const fileStatus = document.querySelector('#file-status');
+  const submit = form.querySelector('button');
+  const drop = document.querySelector('#drop');
+  let selected = null;
+
+  function selectFile(files) {
+    const file = files[0];
+    selected = files.length === 1 && file.name.toLowerCase().endsWith(task.file) ? file : null;
+    fileStatus.textContent = selected ? 'Archivo listo: ' + selected.name :
+      file ? 'Elige un solo archivo ' + task.file.slice(1).toUpperCase() + '.' : 'También puedes arrastrarlo aquí.';
+    if (!selected) fileInput.value = '';
+    if (file && !selected) fileInput.setAttribute('aria-invalid', 'true');
+    else fileInput.removeAttribute('aria-invalid');
+    submit.disabled = !selected;
+  }
+  fileInput.addEventListener('change', () => selectFile(fileInput.files));
+  drop.addEventListener('dragover', event => {
+    event.preventDefault();
+    if (!task.submitted) drop.classList.add('drag');
+  });
+  drop.addEventListener('dragleave', event => {
+    if (!drop.contains(event.relatedTarget)) drop.classList.remove('drag');
+  });
+  drop.addEventListener('drop', event => {
+    event.preventDefault();
+    if (task.submitted) return;
+    drop.classList.remove('drag');
+    fileInput.value = '';
+    selectFile(event.dataTransfer.files);
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!selected) return;
+    task.submitted = true;
+    document.querySelector('#task-status').textContent = statusText(task);
+    fileStatus.textContent = 'Entrega simulada: ' + selected.name;
+    fileInput.disabled = true;
+    submit.disabled = true;
+  });
+}
+
+function renderRoute(focus = false) {
+  const hash = location.hash;
+  if (hash === '#contenido') return;
+  const route = hash === '#curso' ? 'curso' : hash === '#tarea' ? 'tarea' : 'inicio';
+  const index = history.state?.index ?? 0;
+  const key = route + ':' + index;
+  if (activeView === key) return;
+  activeView = key;
+  for (const link of document.querySelectorAll('.nav a')) {
+    if (link.hash === '#' + route) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  notice.textContent = '';
+  if (route === 'curso') renderCourse(index);
+  else if (route === 'tarea') renderTask(index);
+  else renderHome();
+  const title = main.querySelector('h1');
+  document.title = title.textContent + ' | Aula virtual';
+  if (focus) {
+    window.scrollTo(0, 0);
+    title.focus({preventScroll: true});
+  }
+}
+
+document.addEventListener('click', event => {
+  const skip = event.target.closest('.skip');
+  if (skip) {
+    event.preventDefault();
+    main.focus();
+    return;
+  }
+  const routeLink = event.target.closest('a[data-course], a[data-task]');
+  if (routeLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+    event.preventDefault();
+    const index = Number(routeLink.dataset.course ?? routeLink.dataset.task);
+    if (location.hash !== routeLink.hash || (history.state?.index ?? 0) !== index) {
+      history.pushState({index}, '', routeLink.hash);
+      renderRoute(true);
+    }
+  }
+  const button = event.target.closest('[data-download]');
+  if (!button) return;
+  const material = materials[Number(button.dataset.download)];
+  const sample = ['Ficha de muestra', material.name, courses[material.course][0], 'Semana ' + material.week,
+    sourceText(material), material.type + ' · ' + material.size, 'Subido el ' + dateText(material.date)].join('\n');
+  const url = URL.createObjectURL(new Blob([sample], {type: 'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = material.name + ' - ficha de muestra.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notice.textContent = 'Descarga iniciada: ficha de muestra de «' + material.name + '».';
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { notice.textContent = ''; }, 4500);
+});
+window.addEventListener('hashchange', () => renderRoute(true));
+window.addEventListener('popstate', () => renderRoute(true));
+renderRoute();
+</script>
+</body>
+</html>
